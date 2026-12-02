@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aibo Ge | Network field notes</title><meta name="description" content="Aibo Ge's field notes on reading network measurements.">
+<link rel="stylesheet" href="style.css"></head>
+<body><a class="skip" href="#notes">Skip to field notes</a>
+<header><span>Aibo Ge</span><nav aria-label="Main"><a href="#notes">Field notes</a><a href="https://github.com/Albert7519">GitHub profile</a></nav></header>
+<main><section class="intro"><div><p class="subject">Networking &amp; distributed computing</p><h1>Network<br><em>field notes</em></h1>
+<p class="lede">I’m Aibo Ge. This notebook follows a web request from a hostname to a response, with a question for each step of the journey.</p></div>
+<figure><figcaption>An HTTPS request over TCP</figcaption><ol class="path">
+<li><b>DNS</b><span>Resolve the hostname</span></li><li><b>TCP</b><span>Establish a connection</span></li><li><b>TLS</b><span>Authenticate the server</span></li><li><b>HTTP</b><span>Request a resource</span></li></ol></figure></section>
+<section id="notes"><h2>Reading a measurement</h2>
+<article><h3>Which address did the resolver return?</h3><p>A domain can have several addresses. Recording the resolver and the address used for a test makes the result easier to interpret later.</p></article>
+<article><h3>What made the round trip?</h3><p>Ping times an ICMP echo exchange. Loading a page also takes connection setup, a request and a response. A small ping time alone says little about the full wait.</p></article>
+<article><h3>What does a missing hop tell us?</h3><p>A router can forward traffic without replying to a traceroute probe. An asterisk records a missing reply within the timeout and leaves that hop unidentified.</p></article>
+</section></main><footer><span>Aibo Ge</span><a href="https://github.com/Albert7519">github.com/Albert7519</a></footer></body></html>

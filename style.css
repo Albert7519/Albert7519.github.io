@@ -1,0 +1,25 @@
+:root {color-scheme:light;--ink:#142d36;--accent:#176375;--line:#bac9c7;--paper:#f7f8f4}
+* {box-sizing:border-box}
+body {margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 "Helvetica Neue",Arial,sans-serif}
+header,main,footer {width:min(68rem,90vw);margin:auto}
+header,footer {display:flex;align-items:center;justify-content:space-between;gap:1.2rem;padding:1.2rem 0;border-bottom:1px solid var(--line)}
+header>span {font-weight:700} nav {display:flex;gap:1.5rem}
+a {color:var(--accent);text-decoration-thickness:1px;text-underline-offset:.23em}
+a:focus-visible {outline:3px solid var(--accent);outline-offset:4px}
+.skip {position:absolute;left:1em;top:-5em;background:white;padding:.4em}.skip:focus {top:0}
+.intro {display:grid;grid-template-columns:1.3fr 1fr;gap:4rem;align-items:center;padding:4.2rem 0}
+.subject,figcaption {font: .95rem/1.4 Menlo,monospace;color:var(--accent)}
+h1,h2,h3 {font-family:"STIX Two Text",Georgia,serif;font-weight:500}
+h1 {margin:.15em 0 .22em;font-size:clamp(3.6rem,7vw,6.5rem);line-height:.89;letter-spacing:-.045em}
+h1 em {color:var(--accent)}.lede {font-size:1.15rem;max-width:34em;line-height:1.55}
+figure {margin:0;padding:1.65rem 2rem;background:#e5eeeb;border-left:3px solid var(--accent)}
+figcaption {margin-bottom:1.45rem}.path {padding:0;margin:0;list-style:none}
+.path li {position:relative;display:grid;grid-template-columns:4em auto;gap:.2em;padding:0 0 1.2em 1.8em}
+.path li:before {content:"";position:absolute;left:0;top:.48em;width:.58em;height:.58em;background:var(--accent);border-radius:50%}
+.path li:not(:last-child):after {content:"";position:absolute;left:.27em;width:1px;top:1.05em;height:calc(100% - .57em);background:#759b9b}
+.path li:last-child {padding-bottom:0}
+#notes {border-top:1px solid var(--line);padding:1.6rem 0 2.2rem}h2 {font-size:2.15rem;margin:0 0 .6em}
+article {display:grid;grid-template-columns:.9fr 1.2fr;gap:3rem;border-top:1px solid var(--line);padding:.9rem 0}
+h3 {font-size:1.4rem;margin:0}article p {margin:0;max-width:48em}
+footer {border-top:1px solid var(--line);border-bottom:0;margin-bottom:1rem}
+@media(max-width:47rem){.intro,article{grid-template-columns:1fr;gap:1.4rem}.intro{padding:2.2rem 0}article{gap:.4rem}nav{gap:.85rem}figure{padding:1.2rem}footer{flex-wrap:wrap}}
