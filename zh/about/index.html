@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>关于我 · Aibo Ge</title>
+    <meta
+      name="description"
+      content="我目前在苏州的西交利物浦大学读大三，专业是数据科学与大数据技术。"
+    />
+    <meta name="theme-color" content="#fafaf8" />
+    <link rel="canonical" href="https://albert7519.github.io/zh/about/" />
+    <link rel="alternate" hreflang="en" href="https://albert7519.github.io/about/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://albert7519.github.io/zh/about/" />
+    <meta property="og:title" content="关于我 · Aibo Ge" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://albert7519.github.io/zh/about/" />
+    <meta
+      property="og:description"
+      content="我目前在苏州的西交利物浦大学读大三，专业是数据科学与大数据技术。"
+    />
+    <meta property="og:image" content="https://albert7519.github.io/assets/share.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="apple-touch-icon" href="/assets/mark.png" />
+    <link rel="icon" href="/assets/aibo.svg" type="image/svg+xml" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/dm-sans.woff2" />
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/field.js" defer></script>
+  </head>
+  <body id="top">
+    <a href="#main" class="skip">跳到正文</a>
+    <header class="topbar frame">
+      <a href="/zh/" aria-label="Aibo Ge" class="identity"
+        ><img alt="" width="34" height="32" src="/assets/aibo.svg" /><span>Aibo Ge</span></a
+      >
+      <nav aria-label="主导航">
+        <a href="/zh/#work">作品</a><a href="/zh/about/" aria-current="page">关于</a
+        ><a href="/zh/archive/">索引</a>
+        <a class="out gh" href="https://github.com/Albert7519" aria-label="GitHub"
+          ><span>GitHub</span
+          ><svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+            <path d="M5 19 19 5M6 5h13v13" /></svg></a
+        ><a href="/about/" hreflang="en" lang="en" class="localize" aria-label="Switch to English">EN</a>
+      </nav>
+    </header>
+    <main id="main" class="frame">
+      <div class="bio">
+        <section class="subhero">
+          <h1>关于我<span class="period">.</span></h1>
+          <figure class="hero-art">
+            <canvas
+              id="field"
+              width="1520"
+              height="900"
+              role="img"
+              aria-label="以蓝色点阵绘制的山形"
+            ></canvas>
+            <noscript
+              ><style>
+                .fig-controls,
+                #field,
+                .filters {
+                  display: none;
+                }</style
+              ><img src="/assets/terrain.webp" alt="山形点阵"
+            /></noscript>
+            <figcaption class="fig-controls">
+              <span id="figure-name" aria-live="polite">图 01 / 山形</span>
+              <button type="button" aria-label="上一幅图" id="prev">
+                <svg aria-hidden="true" class="icon left-icon" viewBox="0 0 24 24">
+                  <path d="M21 12H3m7 7-7-7 7-7" />
+                </svg>
+              </button>
+              <button type="button" aria-label="下一幅图" id="next">
+                <svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
+                  <path d="M3 12h18m-7-7 7 7-7 7" />
+                </svg>
+              </button>
+            </figcaption>
+          </figure>
+        </section>
+        <article class="copy">
+          <h2>你好，我是 Aibo。</h2>
+          <p>我目前在苏州的西交利物浦大学读大三，专业是数据科学与大数据技术。</p>
+          <p>
+            高中时，我和一位同学做了一架四旋翼。我负责编写 Windows
+            地面站，直接查看飞行器发回的字节。读数不对时，原始报文给了我们排查问题的起点。
+          </p>
+          <h2>我关心的问题</h2>
+          <p>
+            现在做数据项目时，我依然有这个习惯。如果一个模型拿了第一，我会想知道换个数据划分它还能赢几次。如果滤波去掉了噪声，我也想看看哪些边界跟着消失了。
+          </p>
+          <p>
+            我用 Python
+            做模拟和评估，再把它们做成浏览器里的交互实验。你可以一次改一个条件，直接查看结果。
+          </p>
+          <p>
+            可以先试试
+            <a href="/zh/projects/financial-ml/">金融机器学习实验室</a> ，或者在这里对照两幅图像
+            <a href="/zh/projects/sonovision/">SonoVision</a>。
+          </p>
+          <a href="https://github.com/Albert7519" class="btn"
+            >我的 GitHub<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a>
+        </article>
+      </div>
+    </main>
+    <footer class="bottom frame">
+      <span>© 2026 Aibo Ge</span>
+      <div>
+        <a class="out" href="https://github.com/Albert7519"
+          >GitHub
+          <svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+            <path d="M5 19 19 5M6 5h13v13" /></svg></a
+        ><a href="#top" class="out"
+          >回到顶部<svg aria-hidden="true" class="icon up-icon" viewBox="0 0 24 24">
+            <path d="M12 21V3m-7 7 7-7 7 7" /></svg
+        ></a>
+      </div>
+    </footer>
+  </body>
+</html>

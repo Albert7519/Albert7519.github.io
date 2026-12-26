@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://albert7519.github.io/sitemap.xml

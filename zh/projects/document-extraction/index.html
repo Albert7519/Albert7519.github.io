@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>本地文档字段提取 · Aibo Ge</title>
+    <meta
+      name="description"
+      content="我做了两种文档结构化工具。一种可以边读文档边修订字段模板，另一种通过队列处理耗时的多页任务。"
+    />
+    <meta name="theme-color" content="#fafaf8" />
+    <link rel="canonical" href="https://albert7519.github.io/zh/projects/document-extraction/" />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://albert7519.github.io/projects/document-extraction/"
+    />
+    <link
+      rel="alternate"
+      hreflang="zh-CN"
+      href="https://albert7519.github.io/zh/projects/document-extraction/"
+    />
+    <meta property="og:title" content="本地文档字段提取 · Aibo Ge" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://albert7519.github.io/zh/projects/document-extraction/" />
+    <meta
+      property="og:description"
+      content="我做了两种文档结构化工具。一种可以边读文档边修订字段模板，另一种通过队列处理耗时的多页任务。"
+    />
+    <meta property="og:image" content="https://albert7519.github.io/assets/share.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="apple-touch-icon" href="/assets/mark.png" />
+    <link rel="icon" href="/assets/aibo.svg" type="image/svg+xml" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/dm-sans.woff2" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body id="top">
+    <a href="#main" class="skip">跳到正文</a>
+    <header class="topbar frame">
+      <a href="/zh/" aria-label="Aibo Ge" class="identity"
+        ><img alt="" width="34" height="32" src="/assets/aibo.svg" /><span>Aibo Ge</span></a
+      >
+      <nav aria-label="主导航">
+        <a href="/zh/#work" aria-current="page">作品</a><a href="/zh/about/">关于</a
+        ><a href="/zh/archive/">索引</a>
+        <a class="out gh" href="https://github.com/Albert7519" aria-label="GitHub"
+          ><span>GitHub</span
+          ><svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+            <path d="M5 19 19 5M6 5h13v13" /></svg></a
+        ><a
+          href="/projects/document-extraction/"
+          hreflang="en"
+          lang="en"
+          class="localize"
+          aria-label="Switch to English"
+          >EN</a
+        >
+      </nav>
+    </header>
+    <main id="main" class="frame reading">
+      <a class="back" href="/zh/#work"
+        ><svg aria-hidden="true" class="icon left-icon" viewBox="0 0 24 24">
+          <path d="M21 12H3m7 7-7-7 7-7" /></svg
+        >返回作品</a
+      >
+      <header class="detail">
+        <p class="eyebrow">项目记录 &nbsp;/&nbsp; 多模态系统</p>
+        <h1 class="page-title">本地文档字段提取</h1>
+        <p class="deck">
+          我做了两种文档结构化工具。一种可以边读文档边修订字段模板，另一种通过队列处理耗时的多页任务。
+        </p>
+        <div class="cta-row">
+          <a class="flow" href="https://github.com/Albert7519/LightVLMInvoice"
+            >异步处理源码<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a class="flow" href="https://github.com/Albert7519/LocalLlmOcr"
+            >本地模板编辑器<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a>
+        </div>
+      </header>
+      <figure class="story-figure">
+        <img
+          src="/assets/extraction.webp"
+          width="1500"
+          height="660"
+          alt="从示例文档中提取结构化记录的流程。"
+        />
+        <figcaption>从示例文档中提取结构化记录的流程。</figcaption>
+      </figure>
+      <article class="story">
+        <h2>逐份检查文档</h2>
+        <p>
+          本地 Streamlit
+          应用把可编辑的字段清单放在文档旁边。视觉语言模型给出候选值，用户可以检查结果、修改定义、重新运行，再导出记录。
+        </p>
+        <p>
+          较长的任务分为上传、推理和导出三个环节。FastAPI 接收任务，Celery
+          工作进程逐页处理。浏览器查询进度，完成后提供表格。
+        </p>
+        <h2>评估边界</h2>
+        <p>
+          两个实现展示了人如何参与提取过程。要比较不同类型文档的识别质量，还需标注字段，并制定一致的匹配标准。
+        </p>
+      </article>
+      <a class="nav-next" href="/zh/projects/index-ownership/"
+        ><span>下一个项目</span>指数基金持仓与市场结构
+        <svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
+          <path d="M3 12h18m-7-7 7 7-7 7" /></svg
+      ></a>
+    </main>
+    <footer class="bottom frame">
+      <span>© 2026 Aibo Ge</span>
+      <div>
+        <a class="out" href="https://github.com/Albert7519"
+          >GitHub
+          <svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+            <path d="M5 19 19 5M6 5h13v13" /></svg></a
+        ><a href="#top" class="out"
+          >回到顶部<svg aria-hidden="true" class="icon up-icon" viewBox="0 0 24 24">
+            <path d="M12 21V3m-7 7 7-7 7 7" /></svg
+        ></a>
+      </div>
+    </footer>
+  </body>
+</html>

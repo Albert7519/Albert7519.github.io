@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>同一交易规则在不同时段的表现 · Aibo Ge</title>
+    <meta
+      name="description"
+      content="我用同一条规则重新计算了 Memecoins 比赛的历史得分。连续两个互不重叠的两周窗口分别得到 −21.27 分和 +40.82 分，相差 62.09 分。"
+    />
+    <meta name="theme-color" content="#fafaf8" />
+    <link rel="canonical" href="https://albert7519.github.io/zh/projects/temporal-validation/" />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://albert7519.github.io/projects/temporal-validation/"
+    />
+    <link
+      rel="alternate"
+      hreflang="zh-CN"
+      href="https://albert7519.github.io/zh/projects/temporal-validation/"
+    />
+    <meta property="og:title" content="同一交易规则在不同时段的表现 · Aibo Ge" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://albert7519.github.io/zh/projects/temporal-validation/" />
+    <meta
+      property="og:description"
+      content="我用同一条规则重新计算了 Memecoins 比赛的历史得分。连续两个互不重叠的两周窗口分别得到 −21.27 分和 +40.82 分，相差 62.09 分。"
+    />
+    <meta property="og:image" content="https://albert7519.github.io/assets/share.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="apple-touch-icon" href="/assets/mark.png" />
+    <link rel="icon" href="/assets/aibo.svg" type="image/svg+xml" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/dm-sans.woff2" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body id="top">
+    <a href="#main" class="skip">跳到正文</a>
+    <header class="topbar frame">
+      <a href="/zh/" aria-label="Aibo Ge" class="identity"
+        ><img alt="" width="34" height="32" src="/assets/aibo.svg" /><span>Aibo Ge</span></a
+      >
+      <nav aria-label="主导航">
+        <a href="/zh/#work" aria-current="page">作品</a><a href="/zh/about/">关于</a
+        ><a href="/zh/archive/">索引</a>
+        <a class="out gh" href="https://github.com/Albert7519" aria-label="GitHub"
+          ><span>GitHub</span
+          ><svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+            <path d="M5 19 19 5M6 5h13v13" /></svg></a
+        ><a
+          href="/projects/temporal-validation/"
+          hreflang="en"
+          lang="en"
+          class="localize"
+          aria-label="Switch to English"
+          >EN</a
+        >
+      </nav>
+    </header>
+    <main id="main" class="frame reading">
+      <a class="back" href="/zh/#work"
+        ><svg aria-hidden="true" class="icon left-icon" viewBox="0 0 24 24">
+          <path d="M21 12H3m7 7-7-7 7-7" /></svg
+        >返回作品</a
+      >
+      <header class="detail">
+        <p class="eyebrow">项目记录 &nbsp;/&nbsp; 时间序列验证</p>
+        <h1 class="page-title">同一交易规则在不同时段的表现</h1>
+        <p class="deck">
+          我用同一条规则重新计算了 Memecoins 比赛的历史得分。连续两个互不重叠的两周窗口分别得到 −21.27
+          分和 +40.82 分，相差 62.09 分。
+        </p>
+        <div class="cta-row">
+          <a class="flow" href="https://www.kaggle.com/competitions/memecoins-pump-or-dump/overview"
+            >比赛与评分规则<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a>
+        </div>
+      </header>
+      <figure class="story-figure">
+        <img
+          src="/assets/temporal.webp"
+          width="1440"
+          height="640"
+          alt="37 个滚动窗口使用同一个评分规则。"
+        />
+        <figcaption>37 个滚动窗口使用同一个评分规则。</figcaption>
+      </figure>
+      <article class="story">
+        <h2>移动评估窗口</h2>
+        <p>
+          我把 14 天的窗口每天向前移动一天。37 个窗口的得分在 −57.28 到 +40.82 之间。相邻点共享 13
+          天的样本，因此平滑的曲线可能会造成误导。
+        </p>
+        <p>
+          为了去除重叠，我单独比较了 10 月 27 日到 11 月 9 日、11 月 10 日到 23
+          日两个区间。规则和评分方式都保持不变。
+        </p>
+        <h2>回顾性检验的边界</h2>
+        <p>
+          做出部分选择时，后一个窗口已经可见。要做前瞻性评估，需要先固定选择，再给之后到来的新样本打分。
+        </p>
+      </article>
+      <a class="nav-next" href="/zh/projects/humanoid/"
+        ><span>下一个项目</span>MuJoCo 人形机器人起身训练
+        <svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
+          <path d="M3 12h18m-7-7 7 7-7 7" /></svg
+      ></a>
+    </main>
+    <footer class="bottom frame">
+      <span>© 2026 Aibo Ge</span>
+      <div>
+        <a class="out" href="https://github.com/Albert7519"
+          >GitHub
+          <svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+            <path d="M5 19 19 5M6 5h13v13" /></svg></a
+        ><a href="#top" class="out"
+          >回到顶部<svg aria-hidden="true" class="icon up-icon" viewBox="0 0 24 24">
+            <path d="M12 21V3m-7 7 7-7 7 7" /></svg
+        ></a>
+      </div>
+    </footer>
+  </body>
+</html>

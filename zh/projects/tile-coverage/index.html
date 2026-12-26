@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>周期图案采样 · Aibo Ge</title>
+    <meta
+      name="description"
+      content="在一张不断重复的图案上，固定每次采样的间距可能会漏掉大部分位置。把步长从 3 调到 5，观察覆盖率如何变化。"
+    />
+    <meta name="theme-color" content="#fafaf8" />
+    <link rel="canonical" href="https://albert7519.github.io/zh/projects/tile-coverage/" />
+    <link rel="alternate" hreflang="en" href="https://albert7519.github.io/projects/tile-coverage/" />
+    <link
+      rel="alternate"
+      hreflang="zh-CN"
+      href="https://albert7519.github.io/zh/projects/tile-coverage/"
+    />
+    <meta property="og:title" content="周期图案采样 · Aibo Ge" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://albert7519.github.io/zh/projects/tile-coverage/" />
+    <meta
+      property="og:description"
+      content="在一张不断重复的图案上，固定每次采样的间距可能会漏掉大部分位置。把步长从 3 调到 5，观察覆盖率如何变化。"
+    />
+    <meta property="og:image" content="https://albert7519.github.io/assets/covers/tile-coverage.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="apple-touch-icon" href="/assets/mark.png" />
+    <link rel="icon" href="/assets/aibo.svg" type="image/svg+xml" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/dm-sans.woff2" />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/lab.css" />
+    <script src="/zh/projects/tile-coverage/demo.js" defer></script>
+  </head>
+  <body id="top">
+    <a href="#main" class="skip">跳到正文</a>
+    <header class="topbar frame">
+      <a href="/zh/" aria-label="Aibo Ge" class="identity"
+        ><img alt="" width="34" height="32" src="/assets/aibo.svg" /><span>Aibo Ge</span></a
+      >
+      <nav aria-label="主导航">
+        <a href="/zh/#work" aria-current="page">作品</a><a href="/zh/about/">关于</a
+        ><a href="/zh/archive/">索引</a>
+        <a class="out gh" href="https://github.com/Albert7519" aria-label="GitHub"
+          ><span>GitHub</span
+          ><svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+            <path d="M5 19 19 5M6 5h13v13" /></svg></a
+        ><a
+          href="/projects/tile-coverage/"
+          hreflang="en"
+          lang="en"
+          class="localize"
+          aria-label="Switch to English"
+          >EN</a
+        >
+      </nav>
+    </header>
+    <main id="main" class="frame reading">
+      <a class="back" href="/zh/#work"
+        ><svg aria-hidden="true" class="icon left-icon" viewBox="0 0 24 24">
+          <path d="M21 12H3m7 7-7-7 7-7" /></svg
+        >返回作品</a
+      >
+      <header class="detail">
+        <p class="eyebrow">周期图案采样 &nbsp;/&nbsp; 空间采样</p>
+        <h1 class="page-title">采样 144 次，为什么只看到 16 个位置？</h1>
+        <p class="deck">
+          在一张不断重复的图案上，固定每次采样的间距可能会漏掉大部分位置。把步长从 3 调到
+          5，观察覆盖率如何变化。
+        </p>
+        <div class="cta-row">
+          <a class="flow" href="https://github.com/Albert7519/tile-coverage-lab"
+            >查看源码<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a>
+        </div>
+      </header>
+      <article class="lab">
+        <noscript>请启用 JavaScript 运行交互实验。</noscript>
+        <section aria-labelledby="sampling" class="experiment-box">
+          <div class="topline">
+            <h2 id="sampling">采样网格与图案覆盖</h2>
+            <span class="stamp">12 × 12 周期图案</span>
+          </div>
+          <div class="surface">
+            <div class="visual">
+              <svg
+                aria-label="周期图案的采样位置"
+                class="plot"
+                id="pattern"
+                role="img"
+                viewbox="0 0 640 280"
+              ></svg>
+              <p class="cap">
+                <span class="green">■ 新位置</span>   <span class="yellow">■ 重复</span>□ 未观察
+              </p>
+            </div>
+            <div class="dash">
+              <div class="wide">
+                <label for="shape">行数 × 列数 </label
+                ><select id="shape">
+                  <option value="12">12 × 12</option>
+                  <option value="9">9 × 16</option>
+                  <option value="6">6 × 24</option>
+                  <option value="4">4 × 36</option>
+                </select>
+              </div>
+              <div>
+                <label for="step">步长 <output id="stride"></output></label
+                ><input id="step" max="12" min="1" type="range" value="3" />
+              </div>
+              <div>
+                <label for="origin">起点 <output id="shift"></output></label
+                ><input id="origin" max="11" min="0" type="range" value="0" />
+              </div>
+              <button class="wide" id="reset">重置网格</button>
+            </div>
+          </div>
+          <div aria-live="polite" class="metrics">
+            <div><span>不同位置</span><strong id="unique"></strong></div>
+            <div><span>重复采样</span><strong id="duplicates"></strong></div>
+            <div><span>覆盖率</span><strong id="share"></strong></div>
+          </div>
+        </section>
+        <p class="explain" id="conclusion"></p>
+        <div class="notes">
+          <section>
+            <h2>步长改变了什么？</h2>
+            <p>
+              从 0 出发，步长为 3 时，单轴依次经过 0、3、6、9，然后回到原点。两个轴各有 4
+              个取值，组合起来只有 16 个位置。将步长调到 5，重复之前会遍历整条轴。
+            </p>
+          </section>
+          <section>
+            <h2>平移网格有什么影响？</h2>
+            <p>
+              把起点移动一格。采到的位置总数不变，但能看到图案的另一个子集。周期过短时，即使采样很多次也可能错过整片区域。
+            </p>
+          </section>
+        </div>
+        <details>
+          <summary>计数规则与假设</summary>
+          <p>
+            周期为 p、步长为 s 时，每隔 L = p / gcd(p, s) 步重复一次。r 行 c 列的网格能看到 min(r, L) ×
+            min(c, L)
+            个位置。这里假设点采样、整数平移和严格周期图案。计数只反映覆盖情况，无法判断重建质量。
+          </p>
+        </details>
+        <p class="credit">
+          Aibo Ge · 独立的几何采样实验。图案和统计结果均在浏览器内生成。 交互版由 AI 辅助开发。
+        </p>
+      </article>
+      <a class="nav-next" href="/zh/projects/sonovision/"
+        ><span>下一个项目</span>SonoVision 图像对照
+        <svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
+          <path d="M3 12h18m-7-7 7 7-7 7" /></svg
+      ></a>
+    </main>
+    <footer class="bottom frame">
+      <span>© 2026 Aibo Ge</span>
+      <div>
+        <a class="out" href="https://github.com/Albert7519"
+          >GitHub
+          <svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+            <path d="M5 19 19 5M6 5h13v13" /></svg></a
+        ><a href="#top" class="out"
+          >回到顶部<svg aria-hidden="true" class="icon up-icon" viewBox="0 0 24 24">
+            <path d="M12 21V3m-7 7 7-7 7 7" /></svg
+        ></a>
+      </div>
+    </footer>
+  </body>
+</html>

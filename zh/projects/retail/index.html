@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>生鲜补货模拟器 · Aibo Ge</title>
+    <meta
+      name="description"
+      content="雨天会减少客流，旧货也可能在晚高峰前到期。先选订货量，再确认订单，最后用实际需求核对销售、报废和缺货。"
+    />
+    <meta name="theme-color" content="#fafaf8" />
+    <link rel="canonical" href="https://albert7519.github.io/zh/projects/retail/" />
+    <link rel="alternate" hreflang="en" href="https://albert7519.github.io/projects/retail/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://albert7519.github.io/zh/projects/retail/" />
+    <meta property="og:title" content="生鲜补货模拟器 · Aibo Ge" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://albert7519.github.io/zh/projects/retail/" />
+    <meta
+      property="og:description"
+      content="雨天会减少客流，旧货也可能在晚高峰前到期。先选订货量，再确认订单，最后用实际需求核对销售、报废和缺货。"
+    />
+    <meta property="og:image" content="https://albert7519.github.io/assets/covers/retail.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="apple-touch-icon" href="/assets/mark.png" />
+    <link rel="icon" href="/assets/aibo.svg" type="image/svg+xml" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/dm-sans.woff2" />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/lab.css" />
+    <script src="/zh/projects/retail/demo.js" defer></script>
+  </head>
+  <body id="top">
+    <a href="#main" class="skip">跳到正文</a>
+    <header class="topbar frame">
+      <a href="/zh/" aria-label="Aibo Ge" class="identity"
+        ><img alt="" width="34" height="32" src="/assets/aibo.svg" /><span>Aibo Ge</span></a
+      >
+      <nav aria-label="主导航">
+        <a href="/zh/#work" aria-current="page">作品</a><a href="/zh/about/">关于</a
+        ><a href="/zh/archive/">索引</a>
+        <a class="out gh" href="https://github.com/Albert7519" aria-label="GitHub"
+          ><span>GitHub</span
+          ><svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+            <path d="M5 19 19 5M6 5h13v13" /></svg></a
+        ><a
+          href="/projects/retail/"
+          hreflang="en"
+          lang="en"
+          class="localize"
+          aria-label="Switch to English"
+          >EN</a
+        >
+      </nav>
+    </header>
+    <main id="main" class="frame reading">
+      <a class="back" href="/zh/#work"
+        ><svg aria-hidden="true" class="icon left-icon" viewBox="0 0 24 24">
+          <path d="M21 12H3m7 7-7-7 7-7" /></svg
+        >返回作品</a
+      >
+      <header class="detail">
+        <p class="eyebrow">生鲜补货模拟器 &nbsp;/&nbsp; 决策支持</p>
+        <h1 class="page-title">傍晚六点该补多少货？</h1>
+        <p class="deck">
+          雨天会减少客流，旧货也可能在晚高峰前到期。先选订货量，再确认订单，最后用实际需求核对销售、报废和缺货。
+        </p>
+        <div class="cta-row">
+          <a class="flow" href="https://github.com/Albert7519/retail-decision-studio"
+            >查看源码<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a>
+        </div>
+      </header>
+      <article class="lab">
+        <noscript>请启用 JavaScript 运行交互实验。</noscript>
+        <section aria-labelledby="s1" class="experiment-box">
+          <div class="topline">
+            <h2 id="s1">下午订货台</h2>
+            <span class="stamp">16:00 – 22:00 · 模拟门店</span>
+          </div>
+          <div class="surface">
+            <div class="visual">
+              <p class="cap">
+                预期贡献（元） /<span class="green">● 最优订货量</span>  
+                <span class="yellow">◆ 你的订货量</span>
+              </p>
+              <svg
+                aria-label="不同订货量对应的预期贡献"
+                class="plot"
+                id="curve"
+                role="img"
+                viewbox="0 0 590 236"
+              ></svg>
+              <div>
+                <label class="label" for="order">订货量（份） <output id="qty"></output></label
+                ><input id="order" max="54" min="0" step="1" type="range" value="12" />
+              </div>
+              <div class="options">
+                <button id="best">采用最优数量</button
+                ><button class="cta" id="confirm">确认并复盘</button>
+              </div>
+            </div>
+            <div class="dash">
+              <div class="wide">
+                <label for="product">商品 </label
+                ><select id="product">
+                  <option value="0">盖饭</option>
+                  <option value="1">蔬菜沙拉</option>
+                  <option value="2">双饭团</option>
+                </select>
+                <p class="hint" id="pricing"></p>
+              </div>
+              <div class="wide">
+                <p class="label">客流</p>
+                <div class="options" id="traffic">
+                  <button value="Rain">雨天</button><button value="Normal">正常</button
+                  ><button value="Busy">繁忙</button>
+                </div>
+              </div>
+              <div>
+                <label for="opening">现有库存 <output id="stock"></output></label
+                ><input id="opening" max="24" min="0" type="range" value="12" />
+              </div>
+              <div>
+                <label for="expiring">18 点到期 <output id="old"></output></label
+                ><input id="expiring" max="12" min="0" type="range" value="6" />
+              </div>
+              <div class="wide">
+                <label for="disposal">单份报废成本 <output id="fee"></output></label
+                ><input id="disposal" max="10" min="0" type="range" value="2" />
+              </div>
+            </div>
+          </div>
+          <div aria-live="polite" class="metrics">
+            <div><span>预期贡献</span><strong id="value"></strong></div>
+            <div><span>预计剩余</span><strong id="waste"></strong></div>
+            <div><span>预计缺货</span><strong id="missed"></strong></div>
+          </div>
+        </section>
+        <p class="explain" id="opportunity"></p>
+        <section aria-labelledby="close-title" class="experiment-box" hidden="" id="review">
+          <div class="topline">
+            <h2 id="close-title" tabindex="-1">闭店复盘</h2>
+            <button id="again">修改计划</button>
+          </div>
+          <div class="surface">
+            <div class="visual">
+              <p class="cap" id="receipt"></p>
+              <div class="balance" id="balance"></div>
+              <p class="note" id="reconcile"></p>
+            </div>
+            <div class="dash">
+              <div>
+                <label for="early">到货前需求 <output id="a"></output></label
+                ><input id="early" max="40" min="0" type="range" />
+              </div>
+              <div>
+                <label for="late">到货后需求 <output id="b"></output></label
+                ><input id="late" max="40" min="0" type="range" />
+              </div>
+            </div>
+          </div>
+          <div aria-live="polite" class="metrics">
+            <div><span>实际贡献</span><strong id="actual"></strong></div>
+            <div><span>报废总量</span><strong id="lost"></strong></div>
+            <div><span>未满足需求</span><strong id="miss"></strong></div>
+          </div>
+        </section>
+        <div class="notes">
+          <section>
+            <h2>曲线背后的决策</h2>
+            <p>
+              曲线上的每个点代表一个订货量，从 0 到 54
+              份。模型按概率对前后两个时段所有可能的需求组合加权。晚到的货可以补充晚高峰的库存，却无法挽回
+              18 点前错过的销售。
+            </p>
+          </section>
+          <section>
+            <h2>从下单到闭店</h2>
+            <p>
+              原团队项目把订货、批次保质期、闭店盘点和经营复盘串在一起。这里保留系统建议和店长决策之间的交接。确认订单后可以改变实际需求，看看另一个晚上的结果。
+            </p>
+          </section>
+        </div>
+        <details>
+          <summary>模型假设和计量单位</summary>
+          <p>
+            两段成交量分别服从独立二项分布，机会数随商品变化。雨天成交概率乘以 0.75，繁忙时乘以
+            1.25。旧货先售。18 点先处理到期批次，再接收新货。闭店时剩余商品全部报废。
+          </p>
+          <p>
+            贡献等于销售收入减去新增采购和报废费用，期初库存成本视为沉没成本。报废总量包含两次清理。价格、客流和成本均为示例，未评估真实门店效果。
+          </p>
+        </details>
+        <p class="credit">
+          Aibo Ge ·
+          我担任原团队项目负责人和主要开发者。演示采用独立的双时段模型和模拟参数，未使用门店数据或团队后台。
+          交互版由 AI 辅助开发。
+        </p>
+      </article>
+      <a class="nav-next" href="/zh/projects/model-selection/"
+        ><span>下一个项目</span>模型选择稳定性
+        <svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
+          <path d="M3 12h18m-7-7 7 7-7 7" /></svg
+      ></a>
+    </main>
+    <footer class="bottom frame">
+      <span>© 2026 Aibo Ge</span>
+      <div>
+        <a class="out" href="https://github.com/Albert7519"
+          >GitHub
+          <svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+            <path d="M5 19 19 5M6 5h13v13" /></svg></a
+        ><a href="#top" class="out"
+          >回到顶部<svg aria-hidden="true" class="icon up-icon" viewBox="0 0 24 24">
+            <path d="M12 21V3m-7 7 7-7 7 7" /></svg
+        ></a>
+      </div>
+    </footer>
+  </body>
+</html>

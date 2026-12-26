@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>指数基金持仓与市场结构 · Aibo Ge</title>
+    <meta
+      name="description"
+      content="样本构成的轻微变化让固定效应估计发生了符号反转。我逐只剔除样本中的股票，检查两只基金持仓数据中的敏感性。"
+    />
+    <meta name="theme-color" content="#fafaf8" />
+    <link rel="canonical" href="https://albert7519.github.io/zh/projects/index-ownership/" />
+    <link rel="alternate" hreflang="en" href="https://albert7519.github.io/projects/index-ownership/" />
+    <link
+      rel="alternate"
+      hreflang="zh-CN"
+      href="https://albert7519.github.io/zh/projects/index-ownership/"
+    />
+    <meta property="og:title" content="指数基金持仓与市场结构 · Aibo Ge" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://albert7519.github.io/zh/projects/index-ownership/" />
+    <meta
+      property="og:description"
+      content="样本构成的轻微变化让固定效应估计发生了符号反转。我逐只剔除样本中的股票，检查两只基金持仓数据中的敏感性。"
+    />
+    <meta property="og:image" content="https://albert7519.github.io/assets/share.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="apple-touch-icon" href="/assets/mark.png" />
+    <link rel="icon" href="/assets/aibo.svg" type="image/svg+xml" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/dm-sans.woff2" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body id="top">
+    <a href="#main" class="skip">跳到正文</a>
+    <header class="topbar frame">
+      <a href="/zh/" aria-label="Aibo Ge" class="identity"
+        ><img alt="" width="34" height="32" src="/assets/aibo.svg" /><span>Aibo Ge</span></a
+      >
+      <nav aria-label="主导航">
+        <a href="/zh/#work" aria-current="page">作品</a><a href="/zh/about/">关于</a
+        ><a href="/zh/archive/">索引</a>
+        <a class="out gh" href="https://github.com/Albert7519" aria-label="GitHub"
+          ><span>GitHub</span
+          ><svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+            <path d="M5 19 19 5M6 5h13v13" /></svg></a
+        ><a
+          href="/projects/index-ownership/"
+          hreflang="en"
+          lang="en"
+          class="localize"
+          aria-label="Switch to English"
+          >EN</a
+        >
+      </nav>
+    </header>
+    <main id="main" class="frame reading">
+      <a class="back" href="/zh/#work"
+        ><svg aria-hidden="true" class="icon left-icon" viewBox="0 0 24 24">
+          <path d="M21 12H3m7 7-7-7 7-7" /></svg
+        >返回作品</a
+      >
+      <header class="detail">
+        <p class="eyebrow">项目记录 &nbsp;/&nbsp; 实证金融</p>
+        <h1 class="page-title">指数基金持仓与市场结构</h1>
+        <p class="deck">
+          样本构成的轻微变化让固定效应估计发生了符号反转。我逐只剔除样本中的股票，检查两只基金持仓数据中的敏感性。
+        </p>
+        <div class="cta-row">
+          <a
+            class="flow"
+            href="https://www.sec.gov/Archives/edgar/data/789019/000119312526191507/msft-20260331.htm"
+            >研究使用的 SEC 文件<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a>
+        </div>
+      </header>
+      <figure class="story-figure">
+        <img
+          src="/assets/ownership.webp"
+          width="1440"
+          height="640"
+          alt="剔除英伟达后，估计值由负转正。"
+        />
+        <figcaption>剔除英伟达后，估计值由负转正。</figcaption>
+      </figure>
+      <article class="story">
+        <h2>如何定义指标</h2>
+        <p>
+          我对齐两只基金的披露时间，从最早一期选定五只股票，在五个时期内计算指数基金持有量占两只基金合计持有量的比例。结果变量为下一完整自然月每日最高价与最低价之比的对数均值，以百分点表示。
+        </p>
+        <p>
+          控制股票和时期固定效应后，持仓比例每增加 10 个百分点，估计的价格区间变化为 −0.46
+          个百分点。剔除英伟达变为 +0.31，剔除亚马逊则为 −3.28。
+        </p>
+        <h2>符号变化意味着什么</h2>
+        <p>
+          五只股票和五个时期提供的独立变化有限。这项探索揭示了估计对样本构成的敏感程度。更广泛的研究需要扩大覆盖范围，并以发行在外总股数衡量持股比例。
+        </p>
+      </article>
+      <a class="nav-next" href="/zh/projects/temporal-validation/"
+        ><span>下一个项目</span>同一交易规则在不同时段的表现
+        <svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
+          <path d="M3 12h18m-7-7 7 7-7 7" /></svg
+      ></a>
+    </main>
+    <footer class="bottom frame">
+      <span>© 2026 Aibo Ge</span>
+      <div>
+        <a class="out" href="https://github.com/Albert7519"
+          >GitHub
+          <svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+            <path d="M5 19 19 5M6 5h13v13" /></svg></a
+        ><a href="#top" class="out"
+          >回到顶部<svg aria-hidden="true" class="icon up-icon" viewBox="0 0 24 24">
+            <path d="M12 21V3m-7 7 7-7 7 7" /></svg
+        ></a>
+      </div>
+    </footer>
+  </body>
+</html>

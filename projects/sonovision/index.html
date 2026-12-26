@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SonoVision · Aibo Ge</title>
+    <meta
+      name="description"
+      content="Smoothing an image can hide a thin boundary. Drag the divider to compare the same region before and after filtering, then export both views with their settings. Every pixel comes from a generated test pattern."
+    />
+    <meta name="theme-color" content="#fafaf8" />
+    <link rel="canonical" href="https://albert7519.github.io/projects/sonovision/" />
+    <link rel="alternate" hreflang="en" href="https://albert7519.github.io/projects/sonovision/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://albert7519.github.io/zh/projects/sonovision/" />
+    <meta property="og:title" content="SonoVision · Aibo Ge" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://albert7519.github.io/projects/sonovision/" />
+    <meta
+      property="og:description"
+      content="Smoothing an image can hide a thin boundary. Drag the divider to compare the same region before and after filtering, then export both views with their settings. Every pixel comes from a generated test pattern."
+    />
+    <meta property="og:image" content="https://albert7519.github.io/assets/covers/sonovision.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="apple-touch-icon" href="/assets/mark.png" />
+    <link rel="icon" href="/assets/aibo.svg" type="image/svg+xml" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/dm-sans.woff2" />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/lab.css" />
+    <script src="/projects/sonovision/demo.js" defer></script>
+  </head>
+  <body id="top">
+    <a href="#main" class="skip">Skip to content</a>
+    <header class="topbar frame">
+      <a href="/" aria-label="Aibo Ge" class="identity"
+        ><img alt="" width="34" height="32" src="/assets/aibo.svg" /><span>Aibo Ge</span></a
+      >
+      <nav aria-label="Main">
+        <a href="/#work" aria-current="page">Work</a><a href="/about/">About</a
+        ><a href="/archive/">Archive</a>
+        <a class="out gh" href="https://github.com/Albert7519" aria-label="GitHub"
+          ><span>GitHub</span
+          ><svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+            <path d="M5 19 19 5M6 5h13v13" /></svg></a
+        ><a
+          href="/zh/projects/sonovision/"
+          hreflang="zh-CN"
+          lang="zh-CN"
+          class="localize"
+          aria-label="切换到中文"
+          >中文</a
+        >
+      </nav>
+    </header>
+    <main id="main" class="frame reading">
+      <a class="back" href="/#work"
+        ><svg aria-hidden="true" class="icon left-icon" viewBox="0 0 24 24">
+          <path d="M21 12H3m7 7-7-7 7-7" /></svg
+        >All projects</a
+      >
+      <header class="detail">
+        <p class="eyebrow">SonoVision &nbsp;/&nbsp; Image processing</p>
+        <h1 class="page-title">What disappears with the noise?</h1>
+        <p class="deck">
+          Smoothing an image can hide a thin boundary. Drag the divider to compare the same region before
+          and after filtering, then export both views with their settings. Every pixel comes from a
+          generated test pattern.
+        </p>
+        <div class="cta-row">
+          <a class="flow" href="https://github.com/Albert7519/sonovision-review"
+            >View source<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a>
+        </div>
+      </header>
+      <article class="lab">
+        <noscript>Enable JavaScript to run the interactive experiment.</noscript>
+        <section class="experiment-box" aria-labelledby="s1">
+          <div class="topline">
+            <h2 id="s1">Image comparison</h2>
+            <span class="stamp">Synthetic phantom · demonstration only</span>
+          </div>
+          <div class="surface">
+            <div class="visual">
+              <div class="image-label">
+                <span class="green">Original</span><span class="yellow">Box mean</span>
+              </div>
+              <canvas
+                id="scan"
+                width="1440"
+                height="864"
+                aria-label="A simulated sector with three geometric targets. Original texture on the left, smoothed texture on the right."
+              ></canvas>
+              <p class="cap" id="touch"></p>
+            </div>
+            <div class="dash">
+              <div class="wide">
+                <p class="label">Layout</p>
+                <div class="options" id="mode">
+                  <button value="wipe">Wipe</button><button value="pair">Side by side</button>
+                </div>
+              </div>
+              <div id="slide" class="wide">
+                <label for="split">Divider <output id="percent"></output></label
+                ><input type="range" min="5" max="95" value="48" id="split" />
+              </div>
+              <div class="wide">
+                <label for="radius">Filter radius <output id="rad"></output></label
+                ><input type="range" min="0" max="8" value="2" id="radius" />
+              </div>
+              <div class="wide">
+                <label for="zoom">Inspect a region</label
+                ><select id="zoom">
+                  <option value="all">Entire sector</option>
+                  <option value="left">Left circle · 2×</option>
+                  <option value="right">Right circle · 2×</option>
+                  <option value="lower">Lower circle · 2×</option>
+                </select>
+              </div>
+              <div class="options wide">
+                <button id="reset">Reset</button><button id="save" class="cta">Export PNG</button>
+              </div>
+            </div>
+          </div>
+          <div class="metrics" aria-live="polite">
+            <div><span>Filter window</span><strong id="windowSize"></strong></div>
+            <div><span>Pixels changed</span><strong id="changed"></strong></div>
+            <div><span>Mean |Δ|</span><strong id="diff"></strong></div>
+          </div>
+        </section>
+        <section id="output-preview" class="experiment-box" aria-labelledby="png-title" hidden>
+          <div class="topline">
+            <h2 id="png-title">Export preview · 1520 × 628</h2>
+            <a id="download" download>Save PNG ↓</a>
+          </div>
+          <img
+            id="png"
+            alt="Labelled pair of generated original and filtered panels with the seed, crop and radius"
+          />
+        </section>
+        <p class="explain">
+          The numbers measure full-sector pixel changes on an 8-bit scale. They say nothing about
+          diagnostic quality. Export always includes the original alongside the filtered image.
+        </p>
+        <div class="notes">
+          <section>
+            <h2>The review constraint</h2>
+            <p>
+              The team proposal explored an operator-controlled comparison for ultrasound teaching. My
+              work focused on the React poster, side-by-side presentation and export layout. This version
+              isolates that interaction for an offline review.
+            </p>
+          </section>
+          <section>
+            <h2>Look at the thin rings</h2>
+            <p>
+              Set the radius to zero. The two views should agree exactly. Zoom in on a ring and increase
+              the radius. As the random texture fades, the bright rim also spreads. A more uniform
+              appearance can come at the cost of local detail.
+            </p>
+          </section>
+        </div>
+        <details>
+          <summary>What generated the image?</summary>
+          <p>
+            A seeded field of variable intensity forms a fan with three circular targets. The smoother
+            uses two integral images to average only nonzero pixels within that fan. Both panels share
+            the same crop rectangle. Neither view contains a medical scan. The prototype has no upload
+            control, persistent storage or remote inference endpoint.
+          </p>
+        </details>
+        <p class="credit">
+          Aibo Ge · Team concept, individual presentation and comparison design. This new offline
+          prototype uses a synthetic phantom and a conventional filter. No patient data, model inference
+          or clinical validation. Interactive edition developed with AI assistance.
+        </p>
+      </article>
+      <a class="nav-next" href="/projects/retail/"
+        ><span>Next project</span>Retail Decision Studio
+        <svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
+          <path d="M3 12h18m-7-7 7 7-7 7" /></svg
+      ></a>
+    </main>
+    <footer class="bottom frame">
+      <span>© 2026 Aibo Ge</span>
+      <div>
+        <a class="out" href="https://github.com/Albert7519"
+          >GitHub
+          <svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+            <path d="M5 19 19 5M6 5h13v13" /></svg></a
+        ><a href="#top" class="out"
+          >Back to top<svg aria-hidden="true" class="icon up-icon" viewBox="0 0 24 24">
+            <path d="M12 21V3m-7 7 7-7 7 7" /></svg
+        ></a>
+      </div>
+    </footer>
+  </body>
+</html>

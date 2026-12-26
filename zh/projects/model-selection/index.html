@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>模型选择稳定性 · Aibo Ge</title>
+    <meta
+      name="description"
+      content="在同一组 480 个合成样本上比较四种分类器。12 次划分里，RBF SVM 赢了 10 次，极端随机树赢了 2 次。拖动滑块查看排名，也可以展开下方的五折嵌套验证结果。"
+    />
+    <meta name="theme-color" content="#fafaf8" />
+    <link rel="canonical" href="https://albert7519.github.io/zh/projects/model-selection/" />
+    <link rel="alternate" hreflang="en" href="https://albert7519.github.io/projects/model-selection/" />
+    <link
+      rel="alternate"
+      hreflang="zh-CN"
+      href="https://albert7519.github.io/zh/projects/model-selection/"
+    />
+    <meta property="og:title" content="模型选择稳定性 · Aibo Ge" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://albert7519.github.io/zh/projects/model-selection/" />
+    <meta
+      property="og:description"
+      content="在同一组 480 个合成样本上比较四种分类器。12 次划分里，RBF SVM 赢了 10 次，极端随机树赢了 2 次。拖动滑块查看排名，也可以展开下方的五折嵌套验证结果。"
+    />
+    <meta
+      property="og:image"
+      content="https://albert7519.github.io/assets/covers/model-selection.webp"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="apple-touch-icon" href="/assets/mark.png" />
+    <link rel="icon" href="/assets/aibo.svg" type="image/svg+xml" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/dm-sans.woff2" />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/lab.css" />
+    <script src="/zh/projects/model-selection/demo.js" defer></script>
+  </head>
+  <body id="top">
+    <a href="#main" class="skip">跳到正文</a>
+    <header class="topbar frame">
+      <a href="/zh/" aria-label="Aibo Ge" class="identity"
+        ><img alt="" width="34" height="32" src="/assets/aibo.svg" /><span>Aibo Ge</span></a
+      >
+      <nav aria-label="主导航">
+        <a href="/zh/#work" aria-current="page">作品</a><a href="/zh/about/">关于</a
+        ><a href="/zh/archive/">索引</a>
+        <a class="out gh" href="https://github.com/Albert7519" aria-label="GitHub"
+          ><span>GitHub</span
+          ><svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+            <path d="M5 19 19 5M6 5h13v13" /></svg></a
+        ><a
+          href="/projects/model-selection/"
+          hreflang="en"
+          lang="en"
+          class="localize"
+          aria-label="Switch to English"
+          >EN</a
+        >
+      </nav>
+    </header>
+    <main id="main" class="frame reading">
+      <a class="back" href="/zh/#work"
+        ><svg aria-hidden="true" class="icon left-icon" viewBox="0 0 24 24">
+          <path d="M21 12H3m7 7-7-7 7-7" /></svg
+        >返回作品</a
+      >
+      <header class="detail">
+        <p class="eyebrow">模型选择稳定性 &nbsp;/&nbsp; 机器学习</p>
+        <h1 class="page-title">换一次数据划分，冠军会变吗？</h1>
+        <p class="deck">
+          在同一组 480 个合成样本上比较四种分类器。12 次划分里，RBF SVM 赢了 10 次，极端随机树赢了 2
+          次。拖动滑块查看排名，也可以展开下方的五折嵌套验证结果。
+        </p>
+        <div class="cta-row">
+          <a class="flow" href="https://github.com/Albert7519/split-stability-lab"
+            >查看源码<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a>
+        </div>
+      </header>
+      <article class="lab">
+        <noscript>请启用 JavaScript 运行交互实验。</noscript>
+        <section aria-labelledby="s1" class="experiment-box">
+          <div class="topline">
+            <h2 id="s1">不同划分下的模型排名</h2>
+            <span class="stamp" id="context"></span>
+          </div>
+          <div class="surface">
+            <div class="visual">
+              <p class="cap">内层各折平均精确率（AP）的均值 · 越高越好</p>
+              <div id="ranking"></div>
+              <p class="small" id="axis"></p>
+            </div>
+            <div class="dash">
+              <div class="wide">
+                <label for="seed">划分种子 <output id="current"></output></label>
+                <input id="seed" max="111" min="100" step="1" type="range" value="100" />
+              </div>
+              <div class="wide">
+                <p class="label">12 次划分中的胜出次数</p>
+                <p class="small" id="counts"></p>
+              </div>
+              <p class="note wide" id="info"></p>
+            </div>
+          </div>
+          <div aria-live="polite" class="metrics">
+            <div><span>最高 AP</span><strong id="winning"></strong></div>
+            <div><span>领先第二名</span><strong id="lead"></strong></div>
+            <div><span>外层汇总 AP</span><strong id="outer"></strong></div>
+          </div>
+        </section>
+        <p class="explain" id="caption"></p>
+        <div class="notes">
+          <section>
+            <h2>换种子会改变什么？</h2>
+            <p>
+              固定样本、特征和模型设置。不同的划分会改变模型在训练中看到的样本。当模型得分接近时，排名可能互换。统计胜出次数能揭示单次排名看不到的差异。
+            </p>
+          </section>
+          <section>
+            <h2>为什么有两种 AP？</h2>
+            <p>
+              排名使用选择模型时各验证折 AP
+              的平均值。外层得分汇总了五折中每次留出的样本预测，衡量完整选择流程的表现。查看其他内层划分时，这项分数保持不变。
+            </p>
+          </section>
+        </div>
+        <details>
+          <summary>查看五个外层测试折</summary>
+          <p>
+            同一组 480
+            个合成样本含有缺失特征。每个外层训练集都用三折验证在四类模型中重新选择。中位数填补和标准化都在各自的训练折内拟合。下表列出外层每折的选择结果。
+          </p>
+          <div class="tablebox">
+            <table>
+              <thead>
+                <tr>
+                  <th>折</th>
+                  <th>选中模型</th>
+                  <th>样本数</th>
+                  <th>AP</th>
+                </tr>
+              </thead>
+              <tbody id="audit"></tbody>
+            </table>
+          </div>
+          <p>
+            12 次排名使用相同的样本，结果彼此相关。要判断选择流程在新数据上的效果，还需要新的独立样本。
+          </p>
+        </details>
+        <p class="credit">Aibo Ge · 独立模拟实验。样本和标签均由本地程序生成。 交互版由 AI 辅助开发。</p>
+      </article>
+      <a class="nav-next" href="/zh/projects/quadrotor/"
+        ><span>下一个项目</span>四旋翼与地面站
+        <svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
+          <path d="M3 12h18m-7-7 7 7-7 7" /></svg
+      ></a>
+    </main>
+    <footer class="bottom frame">
+      <span>© 2026 Aibo Ge</span>
+      <div>
+        <a class="out" href="https://github.com/Albert7519"
+          >GitHub
+          <svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+            <path d="M5 19 19 5M6 5h13v13" /></svg></a
+        ><a href="#top" class="out"
+          >回到顶部<svg aria-hidden="true" class="icon up-icon" viewBox="0 0 24 24">
+            <path d="M12 21V3m-7 7 7-7 7 7" /></svg
+        ></a>
+      </div>
+    </footer>
+  </body>
+</html>

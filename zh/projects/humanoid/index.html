@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>MuJoCo 人形机器人起身训练 · Aibo Ge</title>
+    <meta
+      name="description"
+      content="我把强化学习训练流程适配到了 Apple MPS，并在 25 万个训练步时保存了 PPO 检查点。"
+    />
+    <meta name="theme-color" content="#fafaf8" />
+    <link rel="canonical" href="https://albert7519.github.io/zh/projects/humanoid/" />
+    <link rel="alternate" hreflang="en" href="https://albert7519.github.io/projects/humanoid/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://albert7519.github.io/zh/projects/humanoid/" />
+    <meta property="og:title" content="MuJoCo 人形机器人起身训练 · Aibo Ge" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://albert7519.github.io/zh/projects/humanoid/" />
+    <meta
+      property="og:description"
+      content="我把强化学习训练流程适配到了 Apple MPS，并在 25 万个训练步时保存了 PPO 检查点。"
+    />
+    <meta property="og:image" content="https://albert7519.github.io/assets/share.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="apple-touch-icon" href="/assets/mark.png" />
+    <link rel="icon" href="/assets/aibo.svg" type="image/svg+xml" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/dm-sans.woff2" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body id="top">
+    <a href="#main" class="skip">跳到正文</a>
+    <header class="topbar frame">
+      <a href="/zh/" aria-label="Aibo Ge" class="identity"
+        ><img alt="" width="34" height="32" src="/assets/aibo.svg" /><span>Aibo Ge</span></a
+      >
+      <nav aria-label="主导航">
+        <a href="/zh/#work" aria-current="page">作品</a><a href="/zh/about/">关于</a
+        ><a href="/zh/archive/">索引</a>
+        <a class="out gh" href="https://github.com/Albert7519" aria-label="GitHub"
+          ><span>GitHub</span
+          ><svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+            <path d="M5 19 19 5M6 5h13v13" /></svg></a
+        ><a
+          href="/projects/humanoid/"
+          hreflang="en"
+          lang="en"
+          class="localize"
+          aria-label="Switch to English"
+          >EN</a
+        >
+      </nav>
+    </header>
+    <main id="main" class="frame reading">
+      <a class="back" href="/zh/#work"
+        ><svg aria-hidden="true" class="icon left-icon" viewBox="0 0 24 24">
+          <path d="M21 12H3m7 7-7-7 7-7" /></svg
+        >返回作品</a
+      >
+      <header class="detail">
+        <p class="eyebrow">项目记录 &nbsp;/&nbsp; 强化学习</p>
+        <h1 class="page-title">MuJoCo 人形机器人起身训练</h1>
+        <p class="deck">
+          我把强化学习训练流程适配到了 Apple MPS，并在 25 万个训练步时保存了 PPO 检查点。
+        </p>
+        <div class="cta-row">
+          <a class="flow" href="https://gymnasium.farama.org/environments/mujoco/humanoid_standup/"
+            >模拟环境文档<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a>
+        </div>
+      </header>
+      <figure class="story-figure">
+        <img
+          src="/assets/mujoco.webp"
+          width="1500"
+          height="660"
+          alt="模拟器中多关节身体的概念示意图。"
+        />
+        <figcaption>模拟器中多关节身体的概念示意图。</figcaption>
+      </figure>
+      <article class="story">
+        <h2>可核对的训练节点</h2>
+        <p>
+          任务要求模拟人形机器人从地面起身。我主要修改了本地的设备选择逻辑，让训练能使用 Apple
+          MPS。该次训练留下日志和 PPO_250000.zip 检查点。
+        </p>
+        <p>检查点记录了优化进度。机器人能否持续保持直立，还有待验证。</p>
+        <h2>如何评估</h2>
+        <p>
+          固定检查点和模拟器设置，用记录好的随机种子重复运行。跟踪躯干高度和连续直立时长，就能区分短暂抬起与持续平衡。目前没有经过核实的回放统计。
+        </p>
+      </article>
+      <a class="nav-next" href="/zh/projects/financial-ml/"
+        ><span>下一个项目</span>金融机器学习实验室
+        <svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
+          <path d="M3 12h18m-7-7 7 7-7 7" /></svg
+      ></a>
+    </main>
+    <footer class="bottom frame">
+      <span>© 2026 Aibo Ge</span>
+      <div>
+        <a class="out" href="https://github.com/Albert7519"
+          >GitHub
+          <svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+            <path d="M5 19 19 5M6 5h13v13" /></svg></a
+        ><a href="#top" class="out"
+          >回到顶部<svg aria-hidden="true" class="icon up-icon" viewBox="0 0 24 24">
+            <path d="M12 21V3m-7 7 7-7 7 7" /></svg
+        ></a>
+      </div>
+    </footer>
+  </body>
+</html>

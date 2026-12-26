@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Retail Decision Studio · Aibo Ge</title>
+    <meta
+      name="description"
+      content="Fresh food can sell out before delivery or expire before the evening rush. Set the store conditions, choose an order, then reconcile sales and waste at closing time."
+    />
+    <meta name="theme-color" content="#fafaf8" />
+    <link rel="canonical" href="https://albert7519.github.io/projects/retail/" />
+    <link rel="alternate" hreflang="en" href="https://albert7519.github.io/projects/retail/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://albert7519.github.io/zh/projects/retail/" />
+    <meta property="og:title" content="Retail Decision Studio · Aibo Ge" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://albert7519.github.io/projects/retail/" />
+    <meta
+      property="og:description"
+      content="Fresh food can sell out before delivery or expire before the evening rush. Set the store conditions, choose an order, then reconcile sales and waste at closing time."
+    />
+    <meta property="og:image" content="https://albert7519.github.io/assets/covers/retail.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="apple-touch-icon" href="/assets/mark.png" />
+    <link rel="icon" href="/assets/aibo.svg" type="image/svg+xml" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/dm-sans.woff2" />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/lab.css" />
+    <script src="/projects/retail/demo.js" defer></script>
+  </head>
+  <body id="top">
+    <a href="#main" class="skip">Skip to content</a>
+    <header class="topbar frame">
+      <a href="/" aria-label="Aibo Ge" class="identity"
+        ><img alt="" width="34" height="32" src="/assets/aibo.svg" /><span>Aibo Ge</span></a
+      >
+      <nav aria-label="Main">
+        <a href="/#work" aria-current="page">Work</a><a href="/about/">About</a
+        ><a href="/archive/">Archive</a>
+        <a class="out gh" href="https://github.com/Albert7519" aria-label="GitHub"
+          ><span>GitHub</span
+          ><svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+            <path d="M5 19 19 5M6 5h13v13" /></svg></a
+        ><a
+          href="/zh/projects/retail/"
+          hreflang="zh-CN"
+          lang="zh-CN"
+          class="localize"
+          aria-label="切换到中文"
+          >中文</a
+        >
+      </nav>
+    </header>
+    <main id="main" class="frame reading">
+      <a class="back" href="/#work"
+        ><svg aria-hidden="true" class="icon left-icon" viewBox="0 0 24 24">
+          <path d="M21 12H3m7 7-7-7 7-7" /></svg
+        >All projects</a
+      >
+      <header class="detail">
+        <p class="eyebrow">Retail Decision Studio &nbsp;/&nbsp; Decision support</p>
+        <h1 class="page-title">How much stock should arrive at 6 pm?</h1>
+        <p class="deck">
+          Fresh food can sell out before delivery or expire before the evening rush. Set the store
+          conditions, choose an order, then reconcile sales and waste at closing time.
+        </p>
+        <div class="cta-row">
+          <a class="flow" href="https://github.com/Albert7519/retail-decision-studio"
+            >View source<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a>
+        </div>
+      </header>
+      <article class="lab">
+        <noscript>Enable JavaScript to run the interactive experiment.</noscript>
+        <section class="experiment-box" aria-labelledby="s1">
+          <div class="topline">
+            <h2 id="s1">Afternoon order desk</h2>
+            <span class="stamp">16:00 – 22:00 · simulated store</span>
+          </div>
+          <div class="surface">
+            <div class="visual">
+              <p class="cap">
+                Expected contribution (¥) &nbsp; / &nbsp; <span class="green">● Best order</span> &nbsp;
+                <span class="yellow">◆ Your order</span>
+              </p>
+              <svg
+                class="plot"
+                viewBox="0 0 590 236"
+                id="curve"
+                role="img"
+                aria-label="Expected contribution across order quantities"
+              ></svg>
+              <div>
+                <label class="label" for="order">Your order, units <output id="qty"></output></label
+                ><input type="range" id="order" min="0" max="54" step="1" value="12" />
+              </div>
+              <div class="options">
+                <button id="best">Use best order</button
+                ><button class="cta" id="confirm">Confirm &amp; review</button>
+              </div>
+            </div>
+            <div class="dash">
+              <div class="wide">
+                <label for="product">Product</label
+                ><select id="product">
+                  <option value="0">Rice bowl</option>
+                  <option value="1">Garden salad</option>
+                  <option value="2">Onigiri pair</option>
+                </select>
+                <p class="hint" id="pricing"></p>
+              </div>
+              <div class="wide">
+                <p class="label">Foot traffic</p>
+                <div id="traffic" class="options">
+                  <button value="Rain">Rain</button><button value="Normal">Normal</button
+                  ><button value="Busy">Busy</button>
+                </div>
+              </div>
+              <div>
+                <label for="opening">On hand <output id="stock"></output></label
+                ><input type="range" min="0" max="24" value="12" id="opening" />
+              </div>
+              <div>
+                <label for="expiring">Expire at 18:00 <output id="old"></output></label
+                ><input type="range" min="0" max="12" value="6" id="expiring" />
+              </div>
+              <div class="wide">
+                <label for="disposal">Disposal cost per unit <output id="fee"></output></label
+                ><input type="range" min="0" max="10" value="2" id="disposal" />
+              </div>
+            </div>
+          </div>
+          <div class="metrics" aria-live="polite">
+            <div><span>Expected contribution</span><strong id="value"></strong></div>
+            <div><span>Unsold units</span><strong id="waste"></strong></div>
+            <div><span>Missed units</span><strong id="missed"></strong></div>
+          </div>
+        </section>
+        <p class="explain" id="opportunity"></p>
+        <section class="experiment-box" id="review" hidden aria-labelledby="close-title">
+          <div class="topline">
+            <h2 id="close-title" tabindex="-1">Closing review</h2>
+            <button id="again">Edit plan</button>
+          </div>
+          <div class="surface">
+            <div class="visual">
+              <p class="cap" id="receipt"></p>
+              <div class="balance" id="balance"></div>
+              <p class="note" id="reconcile"></p>
+            </div>
+            <div class="dash">
+              <div>
+                <label for="early">Early demand <output id="a"></output></label
+                ><input type="range" id="early" min="0" max="40" />
+              </div>
+              <div>
+                <label for="late">Late demand <output id="b"></output></label
+                ><input type="range" id="late" min="0" max="40" />
+              </div>
+            </div>
+          </div>
+          <div class="metrics" aria-live="polite">
+            <div><span>Realised contribution</span><strong id="actual"></strong></div>
+            <div><span>Total waste</span><strong id="lost"></strong></div>
+            <div><span>Missed demand</span><strong id="miss"></strong></div>
+          </div>
+        </section>
+        <div class="notes">
+          <section>
+            <h2>The decision behind the curve</h2>
+            <p>
+              Each point is a possible order from 0 to 54 units. The planner evaluates all early and late
+              demand pairs, weighting them by probability. A late delivery can cover the evening rush. It
+              cannot recover sales missed before 18:00.
+            </p>
+          </section>
+          <section>
+            <h2>Closing the loop</h2>
+            <p>
+              The original team product connected orders, dated batches, closing counts and operating
+              reviews. This compact version keeps the handoff between a recommendation and a manager’s
+              decision. Change the realised demand after confirming to test a different night.
+            </p>
+          </section>
+        </div>
+        <details>
+          <summary>Model assumptions and units</summary>
+          <p>
+            Conversion follows two independent binomial distributions with product-specific opportunity
+            counts. Rain scales the conversion probability by 0.75 and busy conditions by 1.25. The
+            oldest units sell first. At 18:00 any remaining early batch expires, then the order arrives.
+            All stock left at closing is discarded.
+          </p>
+          <p>
+            Contribution equals sales revenue less new purchases and disposal charges. Opening inventory
+            cost is sunk. Waste includes both expiry events. All prices, traffic levels and costs are
+            examples. There is no measured store impact.
+          </p>
+        </details>
+        <p class="credit">
+          Aibo Ge · Group project lead and primary builder. This independent two-window model uses
+          synthetic assumptions. It demonstrates a workflow without production systems or store data.
+          Interactive edition developed with AI assistance.
+        </p>
+      </article>
+      <a class="nav-next" href="/projects/model-selection/"
+        ><span>Next project</span>Model Selection Stability
+        <svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
+          <path d="M3 12h18m-7-7 7 7-7 7" /></svg
+      ></a>
+    </main>
+    <footer class="bottom frame">
+      <span>© 2026 Aibo Ge</span>
+      <div>
+        <a class="out" href="https://github.com/Albert7519"
+          >GitHub
+          <svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+            <path d="M5 19 19 5M6 5h13v13" /></svg></a
+        ><a href="#top" class="out"
+          >Back to top<svg aria-hidden="true" class="icon up-icon" viewBox="0 0 24 24">
+            <path d="M12 21V3m-7 7 7-7 7 7" /></svg
+        ></a>
+      </div>
+    </footer>
+  </body>
+</html>

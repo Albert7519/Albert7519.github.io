@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SonoVision 图像对照 · Aibo Ge</title>
+    <meta
+      name="description"
+      content="更平滑的图像可能会掩盖细小边界。拖动分隔线对比同一区域，再把两幅图与滤波参数一起导出。图像中的每个像素都来自程序生成的测试图。"
+    />
+    <meta name="theme-color" content="#fafaf8" />
+    <link rel="canonical" href="https://albert7519.github.io/zh/projects/sonovision/" />
+    <link rel="alternate" hreflang="en" href="https://albert7519.github.io/projects/sonovision/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://albert7519.github.io/zh/projects/sonovision/" />
+    <meta property="og:title" content="SonoVision 图像对照 · Aibo Ge" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://albert7519.github.io/zh/projects/sonovision/" />
+    <meta
+      property="og:description"
+      content="更平滑的图像可能会掩盖细小边界。拖动分隔线对比同一区域，再把两幅图与滤波参数一起导出。图像中的每个像素都来自程序生成的测试图。"
+    />
+    <meta property="og:image" content="https://albert7519.github.io/assets/covers/sonovision.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="apple-touch-icon" href="/assets/mark.png" />
+    <link rel="icon" href="/assets/aibo.svg" type="image/svg+xml" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/dm-sans.woff2" />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/lab.css" />
+    <script src="/zh/projects/sonovision/demo.js" defer></script>
+  </head>
+  <body id="top">
+    <a href="#main" class="skip">跳到正文</a>
+    <header class="topbar frame">
+      <a href="/zh/" aria-label="Aibo Ge" class="identity"
+        ><img alt="" width="34" height="32" src="/assets/aibo.svg" /><span>Aibo Ge</span></a
+      >
+      <nav aria-label="主导航">
+        <a href="/zh/#work" aria-current="page">作品</a><a href="/zh/about/">关于</a
+        ><a href="/zh/archive/">索引</a>
+        <a class="out gh" href="https://github.com/Albert7519" aria-label="GitHub"
+          ><span>GitHub</span
+          ><svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+            <path d="M5 19 19 5M6 5h13v13" /></svg></a
+        ><a
+          href="/projects/sonovision/"
+          hreflang="en"
+          lang="en"
+          class="localize"
+          aria-label="Switch to English"
+          >EN</a
+        >
+      </nav>
+    </header>
+    <main id="main" class="frame reading">
+      <a class="back" href="/zh/#work"
+        ><svg aria-hidden="true" class="icon left-icon" viewBox="0 0 24 24">
+          <path d="M21 12H3m7 7-7-7 7-7" /></svg
+        >返回作品</a
+      >
+      <header class="detail">
+        <p class="eyebrow">SonoVision 图像对照 &nbsp;/&nbsp; 图像处理</p>
+        <h1 class="page-title">去掉噪声，也去掉了什么？</h1>
+        <p class="deck">
+          更平滑的图像可能会掩盖细小边界。拖动分隔线对比同一区域，再把两幅图与滤波参数一起导出。图像中的每个像素都来自程序生成的测试图。
+        </p>
+        <div class="cta-row">
+          <a class="flow" href="https://github.com/Albert7519/sonovision-review"
+            >查看源码<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a>
+        </div>
+      </header>
+      <article class="lab">
+        <noscript>请启用 JavaScript 运行交互实验。</noscript>
+        <section aria-labelledby="s1" class="experiment-box">
+          <div class="topline">
+            <h2 id="s1">图像对照</h2>
+            <span class="stamp">合成测试图 · 仅供演示</span>
+          </div>
+          <div class="surface">
+            <div class="visual">
+              <div class="image-label">
+                <span class="green">原图</span><span class="yellow">均值滤波</span>
+              </div>
+              <canvas
+                aria-label="扇区内有三个圆形目标，左侧为合成原图，右侧为均值滤波结果。"
+                height="864"
+                id="scan"
+                width="1440"
+              ></canvas>
+              <p class="cap" id="touch"></p>
+            </div>
+            <div class="dash">
+              <div class="wide">
+                <p class="label">对照方式</p>
+                <div class="options" id="mode">
+                  <button value="wipe">滑动对比</button><button value="pair">并排显示</button>
+                </div>
+              </div>
+              <div class="wide" id="slide">
+                <label for="split">分隔线 <output id="percent"></output></label
+                ><input id="split" max="95" min="5" type="range" value="48" />
+              </div>
+              <div class="wide">
+                <label for="radius">滤波半径 <output id="rad"></output></label
+                ><input id="radius" max="8" min="0" type="range" value="2" />
+              </div>
+              <div class="wide">
+                <label for="zoom">查看局部 </label
+                ><select id="zoom">
+                  <option value="all">整个扇区</option>
+                  <option value="left">左侧圆形 · 2×</option>
+                  <option value="right">右侧圆形 · 2×</option>
+                  <option value="lower">下方圆形 · 2×</option>
+                </select>
+              </div>
+              <div class="options wide">
+                <button id="reset">重置</button><button class="cta" id="save">导出 PNG</button>
+              </div>
+            </div>
+          </div>
+          <div aria-live="polite" class="metrics">
+            <div><span>滤波窗口</span><strong id="windowSize"></strong></div>
+            <div><span>像素变化比例</span><strong id="changed"></strong></div>
+            <div><span>平均绝对差</span><strong id="diff"></strong></div>
+          </div>
+        </section>
+        <section aria-labelledby="png-title" class="experiment-box" hidden="" id="output-preview">
+          <div class="topline">
+            <h2 id="png-title">导出预览 · 1520 × 628</h2>
+            <a download="" id="download">保存 PNG ↓</a>
+          </div>
+          <img alt="原图与滤波图，附生成种子、裁剪区域和滤波半径" id="png" />
+        </section>
+        <p class="explain">
+          指标统计整个扇区在 8
+          位灰度下的像素变化。它们无法衡量诊断质量。导出时会同时保留原图和处理后的图。
+        </p>
+        <div class="notes">
+          <section>
+            <h2>如何保留对照？</h2>
+            <p>
+              团队最初的方案面向超声教学。我负责 React
+              海报、图像并排对照和导出版式。这个原型把图像对照单独做成了可以离线运行的交互演示。
+            </p>
+          </section>
+          <section>
+            <h2>留意细小的圆环</h2>
+            <p>
+              将半径设为
+              0，两张图应完全相同。放大圆环，再逐渐增加半径。随机纹理减少的同时，亮边也会变宽。画面更均匀时，局部细节可能已经丢失。
+            </p>
+          </section>
+        </div>
+        <details>
+          <summary>这张图是怎样生成的？</summary>
+          <p>
+            固定随机种子生成强度变化的扇区和三个圆形目标。滤波器用两张积分图计算扇区内非零像素的均值。原图和处理图使用相同裁剪范围。演示不含医疗扫描，也不接收上传、持久存储或调用远程推理服务。
+          </p>
+        </details>
+        <p class="credit">
+          Aibo Ge ·
+          团队提出了最初的概念。我负责展示和对照界面设计。演示使用合成测试图和传统滤波器，不含患者数据或模型推理，未做临床验证。
+          交互版由 AI 辅助开发。
+        </p>
+      </article>
+      <a class="nav-next" href="/zh/projects/retail/"
+        ><span>下一个项目</span>生鲜补货模拟器
+        <svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
+          <path d="M3 12h18m-7-7 7 7-7 7" /></svg
+      ></a>
+    </main>
+    <footer class="bottom frame">
+      <span>© 2026 Aibo Ge</span>
+      <div>
+        <a class="out" href="https://github.com/Albert7519"
+          >GitHub
+          <svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+            <path d="M5 19 19 5M6 5h13v13" /></svg></a
+        ><a href="#top" class="out"
+          >回到顶部<svg aria-hidden="true" class="icon up-icon" viewBox="0 0 24 24">
+            <path d="M12 21V3m-7 7 7-7 7 7" /></svg
+        ></a>
+      </div>
+    </footer>
+  </body>
+</html>

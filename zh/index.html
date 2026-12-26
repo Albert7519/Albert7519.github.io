@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Aibo Ge · 数据科学与工程</title>
+    <meta
+      name="description"
+      content="我在西交利物浦大学学习数据科学，喜欢把机器学习、金融和图像处理中的问题做成可以动手试的实验。"
+    />
+    <meta name="theme-color" content="#fafaf8" />
+    <link rel="canonical" href="https://albert7519.github.io/zh/" />
+    <link rel="alternate" hreflang="en" href="https://albert7519.github.io/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://albert7519.github.io/zh/" />
+    <meta property="og:title" content="Aibo Ge · 数据科学与工程" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://albert7519.github.io/zh/" />
+    <meta
+      property="og:description"
+      content="我在西交利物浦大学学习数据科学，喜欢把机器学习、金融和图像处理中的问题做成可以动手试的实验。"
+    />
+    <meta property="og:image" content="https://albert7519.github.io/assets/share.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="apple-touch-icon" href="/assets/mark.png" />
+    <link rel="icon" href="/assets/aibo.svg" type="image/svg+xml" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/dm-sans.woff2" />
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/app.js" defer></script>
+    <script src="/field.js" defer></script>
+  </head>
+  <body id="top">
+    <a href="#main" class="skip">跳到正文</a>
+    <header class="topbar frame">
+      <a href="/zh/" aria-label="Aibo Ge" class="identity"
+        ><img alt="" width="34" height="32" src="/assets/aibo.svg" /><span>Aibo Ge</span></a
+      >
+      <nav aria-label="主导航">
+        <a href="/zh/#work" aria-current="page">作品</a><a href="/zh/about/">关于</a
+        ><a href="/zh/archive/">索引</a>
+        <a class="out gh" href="https://github.com/Albert7519" aria-label="GitHub"
+          ><span>GitHub</span
+          ><svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+            <path d="M5 19 19 5M6 5h13v13" /></svg></a
+        ><a href="/" hreflang="en" lang="en" class="localize" aria-label="Switch to English">EN</a>
+      </nav>
+    </header>
+    <main id="main" class="frame">
+      <section class="intro" aria-labelledby="title">
+        <div class="introtext">
+          <h1 id="title" lang="en">Aibo Ge<span class="period">.</span></h1>
+          <p>
+            我在西交利物浦大学学习数据科学，喜欢把机器学习、金融和图像处理中的问题做成可以动手试的实验。
+          </p>
+          <a class="btn" href="#work"
+            >浏览作品<svg aria-hidden="true" class="icon down-icon" viewBox="0 0 24 24">
+              <path d="M12 3v18m-7-7 7 7 7-7" /></svg
+          ></a>
+        </div>
+        <figure class="hero-art">
+          <canvas
+            id="field"
+            width="1520"
+            height="900"
+            role="img"
+            aria-label="以蓝色点阵绘制的山形"
+          ></canvas>
+          <noscript
+            ><style>
+              .fig-controls,
+              #field,
+              .filters {
+                display: none;
+              }</style
+            ><img src="/assets/terrain.webp" alt="山形点阵"
+          /></noscript>
+          <figcaption class="fig-controls">
+            <span id="figure-name" aria-live="polite">图 01 / 山形</span>
+            <button type="button" aria-label="上一幅图" id="prev">
+              <svg aria-hidden="true" class="icon left-icon" viewBox="0 0 24 24">
+                <path d="M21 12H3m7 7-7-7 7-7" />
+              </svg>
+            </button>
+            <button type="button" aria-label="下一幅图" id="next">
+              <svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
+                <path d="M3 12h18m-7-7 7 7-7 7" />
+              </svg>
+            </button>
+          </figcaption>
+        </figure>
+      </section>
+      <section id="work" aria-labelledby="selected">
+        <div class="section-top">
+          <div class="section-title">
+            <h2 id="selected">精选作品</h2>
+            <span id="count" aria-live="polite">06</span>
+          </div>
+          <div role="group" aria-label="按类别筛选" class="filters">
+            <button type="button" data-show="all" aria-pressed="true">全部</button
+            ><button type="button" data-show="research" aria-pressed="false">研究</button
+            ><button type="button" data-show="builds" aria-pressed="false">应用</button>
+          </div>
+        </div>
+        <div class="gallery">
+          <a class="project" data-category="research" href="/zh/projects/financial-ml/">
+            <div class="poster">
+              <img src="/assets/covers/financial-ml.webp" width="1200" height="720" alt="" />
+            </div>
+            <div class="card-title">
+              <h3>金融机器学习实验室</h3>
+              <svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
+                <path d="M3 12h18m-7-7 7 7-7 7" />
+              </svg>
+            </div>
+            <p>从 64 个模拟策略中选出回测冠军，再看它在新一年的表现。</p></a
+          ><a class="project" data-category="research" href="/zh/projects/tile-coverage/">
+            <div class="poster">
+              <img src="/assets/covers/tile-coverage.webp" width="1200" height="720" alt="" />
+            </div>
+            <div class="card-title">
+              <h3>周期图案采样</h3>
+              <svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
+                <path d="M3 12h18m-7-7 7 7-7 7" />
+              </svg>
+            </div>
+            <p>调整网格步长，看看为什么 144 个采样点可能只覆盖 16 个位置。</p></a
+          ><a class="project" data-category="builds" href="/zh/projects/sonovision/">
+            <div class="poster">
+              <img
+                src="/assets/covers/sonovision.webp"
+                width="1200"
+                height="720"
+                loading="lazy"
+                alt=""
+              />
+            </div>
+            <div class="card-title">
+              <h3>SonoVision 图像对照</h3>
+              <svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
+                <path d="M3 12h18m-7-7 7 7-7 7" />
+              </svg>
+            </div>
+            <p>拖动分隔线，对比滤波前后的合成图像，观察哪些细节会消失。</p></a
+          ><a class="project" data-category="builds" href="/zh/projects/retail/">
+            <div class="poster">
+              <img src="/assets/covers/retail.webp" width="1200" height="720" loading="lazy" alt="" />
+            </div>
+            <div class="card-title">
+              <h3>生鲜补货模拟器</h3>
+              <svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
+                <path d="M3 12h18m-7-7 7 7-7 7" />
+              </svg>
+            </div>
+            <p>为晚高峰确定补货量，打烊时再核对损耗和错过的订单。</p></a
+          ><a class="project" data-category="research" href="/zh/projects/model-selection/">
+            <div class="poster">
+              <img
+                src="/assets/covers/model-selection.webp"
+                width="1200"
+                height="720"
+                loading="lazy"
+                alt=""
+              />
+            </div>
+            <div class="card-title">
+              <h3>模型选择稳定性</h3>
+              <svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
+                <path d="M3 12h18m-7-7 7 7-7 7" />
+              </svg>
+            </div>
+            <p>固定样本，改变 12 次数据划分，观察四个分类器的排名变化。</p></a
+          ><a class="project" data-category="builds" href="/zh/projects/quadrotor/">
+            <div class="poster">
+              <img src="/assets/covers/quadrotor.webp" width="1200" height="720" loading="lazy" alt="" />
+            </div>
+            <div class="card-title">
+              <h3>四旋翼与地面站</h3>
+              <svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
+                <path d="M3 12h18m-7-7 7 7-7 7" />
+              </svg>
+            </div>
+            <p>和同学一起做四旋翼时，我开发了 Windows 地面站，用来查看串口收发的字节。</p></a
+          >
+        </div>
+      </section>
+      <section class="other">
+        <div class="section-top">
+          <h2>更多项目</h2>
+          <a href="/zh/archive/" class="all-link"
+            >全部作品<svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
+              <path d="M3 12h18m-7-7 7 7-7 7" /></svg
+          ></a>
+        </div>
+        <a class="project-row" id="document-extraction" href="/zh/projects/document-extraction/"
+          ><span class="name">本地文档字段提取</span><span class="cat">多模态系统</span
+          ><svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
+            <path d="M3 12h18m-7-7 7 7-7 7" /></svg></a
+        ><a class="project-row" id="index-ownership" href="/zh/projects/index-ownership/"
+          ><span class="name">指数基金持仓与市场结构</span><span class="cat">实证金融</span
+          ><svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
+            <path d="M3 12h18m-7-7 7 7-7 7" /></svg></a
+        ><a class="project-row" id="temporal-validation" href="/zh/projects/temporal-validation/"
+          ><span class="name">同一交易规则在不同时段的表现</span><span class="cat">时间序列验证</span
+          ><svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
+            <path d="M3 12h18m-7-7 7 7-7 7" /></svg></a
+        ><a class="project-row" id="humanoid" href="/zh/projects/humanoid/"
+          ><span class="name">MuJoCo 人形机器人起身训练</span><span class="cat">强化学习</span
+          ><svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
+            <path d="M3 12h18m-7-7 7 7-7 7" /></svg
+        ></a>
+      </section>
+    </main>
+    <footer class="bottom frame">
+      <span>© 2026 Aibo Ge</span>
+      <div>
+        <a class="out" href="https://github.com/Albert7519"
+          >GitHub
+          <svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+            <path d="M5 19 19 5M6 5h13v13" /></svg></a
+        ><a href="#top" class="out"
+          >回到顶部<svg aria-hidden="true" class="icon up-icon" viewBox="0 0 24 24">
+            <path d="M12 21V3m-7 7 7-7 7 7" /></svg
+        ></a>
+      </div>
+    </footer>
+  </body>
+</html>

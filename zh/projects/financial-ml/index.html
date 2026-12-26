@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>金融机器学习实验室 · Aibo Ge</title>
+    <meta
+      name="description"
+      content="所有策略的期望收益都为零。从 64 个策略中选出的冠军，训练期平均年化夏普比率达到 2.36，换到独立测试期后降至 −0.03。试试减少候选策略。"
+    />
+    <meta name="theme-color" content="#fafaf8" />
+    <link rel="canonical" href="https://albert7519.github.io/zh/projects/financial-ml/" />
+    <link rel="alternate" hreflang="en" href="https://albert7519.github.io/projects/financial-ml/" />
+    <link
+      rel="alternate"
+      hreflang="zh-CN"
+      href="https://albert7519.github.io/zh/projects/financial-ml/"
+    />
+    <meta property="og:title" content="金融机器学习实验室 · Aibo Ge" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://albert7519.github.io/zh/projects/financial-ml/" />
+    <meta
+      property="og:description"
+      content="所有策略的期望收益都为零。从 64 个策略中选出的冠军，训练期平均年化夏普比率达到 2.36，换到独立测试期后降至 −0.03。试试减少候选策略。"
+    />
+    <meta property="og:image" content="https://albert7519.github.io/assets/covers/financial-ml.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="apple-touch-icon" href="/assets/mark.png" />
+    <link rel="icon" href="/assets/aibo.svg" type="image/svg+xml" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/dm-sans.woff2" />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/lab.css" />
+    <script src="/zh/projects/financial-ml/demo.js" defer></script>
+  </head>
+  <body id="top">
+    <a href="#main" class="skip">跳到正文</a>
+    <header class="topbar frame">
+      <a href="/zh/" aria-label="Aibo Ge" class="identity"
+        ><img alt="" width="34" height="32" src="/assets/aibo.svg" /><span>Aibo Ge</span></a
+      >
+      <nav aria-label="主导航">
+        <a href="/zh/#work" aria-current="page">作品</a><a href="/zh/about/">关于</a
+        ><a href="/zh/archive/">索引</a>
+        <a class="out gh" href="https://github.com/Albert7519" aria-label="GitHub"
+          ><span>GitHub</span
+          ><svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+            <path d="M5 19 19 5M6 5h13v13" /></svg></a
+        ><a
+          href="/projects/financial-ml/"
+          hreflang="en"
+          lang="en"
+          class="localize"
+          aria-label="Switch to English"
+          >EN</a
+        >
+      </nav>
+    </header>
+    <main id="main" class="frame reading">
+      <a class="back" href="/zh/#work"
+        ><svg aria-hidden="true" class="icon left-icon" viewBox="0 0 24 24">
+          <path d="M21 12H3m7 7-7-7 7-7" /></svg
+        >返回作品</a
+      >
+      <header class="detail">
+        <p class="eyebrow">金融机器学习实验室 &nbsp;/&nbsp; 量化金融</p>
+        <h1 class="page-title">只靠筛选，能选出多好的回测？</h1>
+        <p class="deck">
+          所有策略的期望收益都为零。从 64 个策略中选出的冠军，训练期平均年化夏普比率达到
+          2.36，换到独立测试期后降至 −0.03。试试减少候选策略。
+        </p>
+        <div class="cta-row">
+          <a class="flow" href="https://github.com/Albert7519/financial-ml-lab"
+            >查看源码<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a
+            class="flow"
+            href="https://github.com/Albert7519/financial-ml-lab/blob/main/reports/report.md"
+            >复现报告<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a>
+        </div>
+      </header>
+      <article class="lab">
+        <noscript>请启用 JavaScript 运行交互实验。</noscript>
+        <section aria-labelledby="pool-heading" class="experiment-box">
+          <div class="topline">
+            <h2 id="pool-heading">同一位冠军，两组样本</h2>
+            <span class="stamp">2,048 次模拟 · 年化夏普比率</span>
+          </div>
+          <div class="surface">
+            <div class="visual">
+              <p class="cap">
+                <span class="green">● 训练期</span>   <span class="yellow">◆ 测试期</span>/ 95%
+                蒙特卡洛区间
+              </p>
+              <svg
+                aria-label="训练夏普比率随候选数量上升，测试结果仍接近零。"
+                class="plot"
+                id="chart"
+                role="img"
+                viewbox="0 0 600 270"
+              ></svg>
+            </div>
+            <div class="dash">
+              <div class="wide">
+                <p class="label">搜索中的候选策略数</p>
+                <div class="options" id="pools">
+                  <button value="1">1</button><button value="4">4</button><button value="16">16</button
+                  ><button value="64">64</button>
+                </div>
+              </div>
+              <p class="note wide" id="estimate"></p>
+              <p class="small wide">
+                横轴表示候选数量。下方的差距使用同一批冠军未经四舍五入的均值计算。
+              </p>
+            </div>
+          </div>
+          <div aria-live="polite" class="metrics">
+            <div><span>训练期均值</span><strong id="train"></strong></div>
+            <div><span>测试期均值</span><strong id="test"></strong></div>
+            <div><span>乐观偏差</span><strong id="gap"></strong></div>
+          </div>
+        </section>
+        <div class="notes">
+          <section>
+            <h2>为什么冠军的成绩会回落？</h2>
+            <p>
+              每个策略有 252 个交易日用于选拔，再用独立的 252
+              个交易日做测试。训练期的高分既可能来自能力，也可能来自运气。这里所有策略的期望收益都为零，运气无法带进下一次抽样。
+            </p>
+          </section>
+          <section>
+            <h2>提高门槛有用吗？</h2>
+            <p>
+              下面固定 16
+              个候选策略，对比概率夏普比率（PSR）和调整后的夏普比率（DSR）。后者提高了比较基准，以考虑同时尝试多个策略的影响。
+            </p>
+          </section>
+        </div>
+        <section aria-labelledby="s2" class="experiment-box">
+          <div class="topline">
+            <h2 id="s2">超过 0.95 门槛的次数</h2>
+            <span class="stamp">128 条路径 · 16 个候选策略</span>
+          </div>
+          <div class="surface">
+            <div aria-live="polite" class="visual">
+              <div id="passes"></div>
+              <p class="note" id="verdict"></p>
+            </div>
+            <div class="dash">
+              <div class="wide">
+                <label for="scenario">收益生成方式 </label
+                ><select id="scenario">
+                  <option value="iid_null">全部为噪声</option>
+                  <option value="one_edge">一个策略有真实优势</option>
+                  <option value="correlated_null">相关噪声</option>
+                  <option value="skewed_null">偏态噪声</option>
+                </select>
+              </div>
+              <p class="small wide" id="setup"></p>
+            </div>
+          </div>
+        </section>
+        <details>
+          <summary>实验方法和局限</summary>
+          <p>
+            第一张图显示年化夏普比率的均值。蒙特卡洛区间用均值加减 1.96
+            个标准误近似，反映模拟精度。同一次试验中的候选集合彼此嵌套。
+          </p>
+          <p>
+            第二项实验用前 192 期选出冠军，在后 192 期评估。即使存在相关性，DSR 仍按 16
+            次尝试计算，因此结果对有效搜索规模敏感。提高门槛也会漏掉真实优势。仓库里另有使用组合对称交叉验证的回测过拟合概率实验。
+          </p>
+        </details>
+        <p class="credit">
+          Aibo Ge · 独立复现实验，使用合成收益。仓库收录了五篇论文的方法复现、测试和逐路径结果。 交互版由
+          AI 辅助开发。
+        </p>
+      </article>
+      <a class="nav-next" href="/zh/projects/tile-coverage/"
+        ><span>下一个项目</span>周期图案采样
+        <svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
+          <path d="M3 12h18m-7-7 7 7-7 7" /></svg
+      ></a>
+    </main>
+    <footer class="bottom frame">
+      <span>© 2026 Aibo Ge</span>
+      <div>
+        <a class="out" href="https://github.com/Albert7519"
+          >GitHub
+          <svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+            <path d="M5 19 19 5M6 5h13v13" /></svg></a
+        ><a href="#top" class="out"
+          >回到顶部<svg aria-hidden="true" class="icon up-icon" viewBox="0 0 24 24">
+            <path d="M12 21V3m-7 7 7-7 7 7" /></svg
+        ></a>
+      </div>
+    </footer>
+  </body>
+</html>

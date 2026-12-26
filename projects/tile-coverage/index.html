@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Sampling a Repeating Pattern · Aibo Ge</title>
+    <meta
+      name="description"
+      content="A regular grid can miss most of a repeating pattern. Move the step from three to five and watch how much of the tile you see with the same 144 samples."
+    />
+    <meta name="theme-color" content="#fafaf8" />
+    <link rel="canonical" href="https://albert7519.github.io/projects/tile-coverage/" />
+    <link rel="alternate" hreflang="en" href="https://albert7519.github.io/projects/tile-coverage/" />
+    <link
+      rel="alternate"
+      hreflang="zh-CN"
+      href="https://albert7519.github.io/zh/projects/tile-coverage/"
+    />
+    <meta property="og:title" content="Sampling a Repeating Pattern · Aibo Ge" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://albert7519.github.io/projects/tile-coverage/" />
+    <meta
+      property="og:description"
+      content="A regular grid can miss most of a repeating pattern. Move the step from three to five and watch how much of the tile you see with the same 144 samples."
+    />
+    <meta property="og:image" content="https://albert7519.github.io/assets/covers/tile-coverage.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="apple-touch-icon" href="/assets/mark.png" />
+    <link rel="icon" href="/assets/aibo.svg" type="image/svg+xml" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/dm-sans.woff2" />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/lab.css" />
+    <script src="/projects/tile-coverage/demo.js" defer></script>
+  </head>
+  <body id="top">
+    <a href="#main" class="skip">Skip to content</a>
+    <header class="topbar frame">
+      <a href="/" aria-label="Aibo Ge" class="identity"
+        ><img alt="" width="34" height="32" src="/assets/aibo.svg" /><span>Aibo Ge</span></a
+      >
+      <nav aria-label="Main">
+        <a href="/#work" aria-current="page">Work</a><a href="/about/">About</a
+        ><a href="/archive/">Archive</a>
+        <a class="out gh" href="https://github.com/Albert7519" aria-label="GitHub"
+          ><span>GitHub</span
+          ><svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+            <path d="M5 19 19 5M6 5h13v13" /></svg></a
+        ><a
+          href="/zh/projects/tile-coverage/"
+          hreflang="zh-CN"
+          lang="zh-CN"
+          class="localize"
+          aria-label="切换到中文"
+          >中文</a
+        >
+      </nav>
+    </header>
+    <main id="main" class="frame reading">
+      <a class="back" href="/#work"
+        ><svg aria-hidden="true" class="icon left-icon" viewBox="0 0 24 24">
+          <path d="M21 12H3m7 7-7-7 7-7" /></svg
+        >All projects</a
+      >
+      <header class="detail">
+        <p class="eyebrow">Sampling a Repeating Pattern &nbsp;/&nbsp; Spatial sampling</p>
+        <h1 class="page-title">144 samples, only 16 positions</h1>
+        <p class="deck">
+          A regular grid can miss most of a repeating pattern. Move the step from three to five and watch
+          how much of the tile you see with the same 144 samples.
+        </p>
+        <div class="cta-row">
+          <a class="flow" href="https://github.com/Albert7519/tile-coverage-lab"
+            >View source<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a>
+        </div>
+      </header>
+      <article class="lab">
+        <noscript>Enable JavaScript to run the interactive experiment.</noscript>
+        <section class="experiment-box" aria-labelledby="sampling">
+          <div class="topline">
+            <h2 id="sampling">Sample grid and tile coverage</h2>
+            <span class="stamp">12 × 12 repeating tile</span>
+          </div>
+          <div class="surface">
+            <div class="visual">
+              <svg
+                viewBox="0 0 640 280"
+                id="pattern"
+                class="plot"
+                role="img"
+                aria-label="Pattern sampled on a lattice"
+              ></svg>
+              <p class="cap">
+                <span class="green">■ New position</span> &nbsp;
+                <span class="yellow">■ Repeat</span> &nbsp; □ Unseen
+              </p>
+            </div>
+            <div class="dash">
+              <div class="wide">
+                <label for="shape">Rows × columns</label
+                ><select id="shape">
+                  <option value="12">12 × 12</option>
+                  <option value="9">9 × 16</option>
+                  <option value="6">6 × 24</option>
+                  <option value="4">4 × 36</option>
+                </select>
+              </div>
+              <div>
+                <label for="step">Step <output id="stride"></output></label
+                ><input id="step" type="range" min="1" max="12" value="3" />
+              </div>
+              <div>
+                <label for="origin">Origin <output id="shift"></output></label
+                ><input id="origin" type="range" min="0" max="11" value="0" />
+              </div>
+              <button id="reset" class="wide">Reset grid</button>
+            </div>
+          </div>
+          <div class="metrics" aria-live="polite">
+            <div><span>Unique cells</span><strong id="unique"></strong></div>
+            <div><span>Repeats</span><strong id="duplicates"></strong></div>
+            <div><span>Coverage</span><strong id="share"></strong></div>
+          </div>
+        </section>
+        <p class="explain" id="conclusion"></p>
+        <div class="notes">
+          <section>
+            <h2>One step makes a difference</h2>
+            <p>
+              Start at zero with step three. Along one axis the samples visit 0, 3, 6 and 9 before
+              returning to zero. Four positions on each axis yield just 16 distinct pairs. Try step five.
+              It visits every position before the cycle repeats.
+            </p>
+          </section>
+          <section>
+            <h2>Why moving the grid matters</h2>
+            <p>
+              Shift the origin by one cell. The hit count is unchanged, yet a different subset of the
+              pattern is visible. A short cycle can make a regular survey blind to entire regions, even
+              with a large number of samples.
+            </p>
+          </section>
+        </div>
+        <details>
+          <summary>Counting rule and assumptions</summary>
+          <p>
+            For period p and step s, a coordinate repeats after L = p / gcd(p, s) steps. An r by c
+            rectangular grid therefore sees min(r, L) × min(c, L) positions. This model assumes point
+            samples, integer translations and a perfectly periodic pattern. It counts observed locations
+            and does not estimate reconstruction quality.
+          </p>
+        </details>
+        <p class="credit">
+          Aibo Ge · A geometric model of sampling on a periodic grid. All patterns are generated in the
+          browser. Interactive edition developed with AI assistance.
+        </p>
+      </article>
+      <a class="nav-next" href="/projects/sonovision/"
+        ><span>Next project</span>SonoVision
+        <svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
+          <path d="M3 12h18m-7-7 7 7-7 7" /></svg
+      ></a>
+    </main>
+    <footer class="bottom frame">
+      <span>© 2026 Aibo Ge</span>
+      <div>
+        <a class="out" href="https://github.com/Albert7519"
+          >GitHub
+          <svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+            <path d="M5 19 19 5M6 5h13v13" /></svg></a
+        ><a href="#top" class="out"
+          >Back to top<svg aria-hidden="true" class="icon up-icon" viewBox="0 0 24 24">
+            <path d="M12 21V3m-7 7 7-7 7 7" /></svg
+        ></a>
+      </div>
+    </footer>
+  </body>
+</html>

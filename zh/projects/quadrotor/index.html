@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>四旋翼与地面站 · Aibo Ge</title>
+    <meta
+      name="description"
+      content="高中时，我和同学一起做了一架四旋翼。为了分清是硬件问题还是消息读错了，我编写了一个可以直接查看串口通信的 Windows 地面站。"
+    />
+    <meta name="theme-color" content="#fafaf8" />
+    <link rel="canonical" href="https://albert7519.github.io/zh/projects/quadrotor/" />
+    <link rel="alternate" hreflang="en" href="https://albert7519.github.io/projects/quadrotor/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://albert7519.github.io/zh/projects/quadrotor/" />
+    <meta property="og:title" content="四旋翼与地面站 · Aibo Ge" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://albert7519.github.io/zh/projects/quadrotor/" />
+    <meta
+      property="og:description"
+      content="高中时，我和同学一起做了一架四旋翼。为了分清是硬件问题还是消息读错了，我编写了一个可以直接查看串口通信的 Windows 地面站。"
+    />
+    <meta property="og:image" content="https://albert7519.github.io/assets/covers/quadrotor.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="apple-touch-icon" href="/assets/mark.png" />
+    <link rel="icon" href="/assets/aibo.svg" type="image/svg+xml" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/dm-sans.woff2" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body id="top">
+    <a href="#main" class="skip">跳到正文</a>
+    <header class="topbar frame">
+      <a href="/zh/" aria-label="Aibo Ge" class="identity"
+        ><img alt="" width="34" height="32" src="/assets/aibo.svg" /><span>Aibo Ge</span></a
+      >
+      <nav aria-label="主导航">
+        <a href="/zh/#work" aria-current="page">作品</a><a href="/zh/about/">关于</a
+        ><a href="/zh/archive/">索引</a>
+        <a class="out gh" href="https://github.com/Albert7519" aria-label="GitHub"
+          ><span>GitHub</span
+          ><svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+            <path d="M5 19 19 5M6 5h13v13" /></svg></a
+        ><a
+          href="/projects/quadrotor/"
+          hreflang="en"
+          lang="en"
+          class="localize"
+          aria-label="Switch to English"
+          >EN</a
+        >
+      </nav>
+    </header>
+    <main id="main" class="frame reading">
+      <a class="back" href="/zh/#work"
+        ><svg aria-hidden="true" class="icon left-icon" viewBox="0 0 24 24">
+          <path d="M21 12H3m7 7-7-7 7-7" /></svg
+        >返回作品</a
+      >
+      <header class="detail">
+        <p class="eyebrow">项目记录 &nbsp;/&nbsp; 嵌入式系统</p>
+        <h1 class="page-title">四旋翼与地面站</h1>
+        <p class="deck">
+          高中时，我和同学一起做了一架四旋翼。为了分清是硬件问题还是消息读错了，我编写了一个可以直接查看串口通信的
+          Windows 地面站。
+        </p>
+        <div class="cta-row">
+          <a class="flow" href="https://github.com/Albert7519/Quadrotor-UAV-upper-compute"
+            >地面站源码<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a class="flow" href="https://github.com/Yurodidon/Quadrotor-UAV"
+            >团队机载端仓库<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a>
+        </div>
+      </header>
+      <figure class="story-figure">
+        <img src="/assets/quadrotor.webp" width="1500" height="660" alt="机架与中央控制器概念图" />
+        <figcaption>机架与中央控制器概念图</figcaption>
+      </figure>
+      <article class="story">
+        <h2>地面站能看到什么</h2>
+        <p>
+          这个项目始于 2022 年，持续到 2023 年。团队仓库记录了机载端的工作。我负责的 C#
+          程序可以选择串口和波特率，并以文本或十六进制查看接收到的字节。
+        </p>
+        <p>
+          遇到异常消息时，切换显示方式有助于排查编码和分帧问题。下图根据公开源码渲染，串口处于关闭状态。
+        </p>
+        <figure class="story-figure">
+          <img src="/assets/ground-station.webp" width="841" height="511" alt="串口关闭时的地面站。" />
+          <figcaption>串口关闭时的地面站。</figcaption>
+        </figure>
+        <h2>还缺少的证据</h2>
+        <p>这张空闲状态的界面图展示了可用控件。要评估飞行表现，还需要时间对齐的飞行器和地面站日志。</p>
+      </article>
+      <a class="nav-next" href="/zh/projects/document-extraction/"
+        ><span>下一个项目</span>本地文档字段提取
+        <svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
+          <path d="M3 12h18m-7-7 7 7-7 7" /></svg
+      ></a>
+    </main>
+    <footer class="bottom frame">
+      <span>© 2026 Aibo Ge</span>
+      <div>
+        <a class="out" href="https://github.com/Albert7519"
+          >GitHub
+          <svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+            <path d="M5 19 19 5M6 5h13v13" /></svg></a
+        ><a href="#top" class="out"
+          >回到顶部<svg aria-hidden="true" class="icon up-icon" viewBox="0 0 24 24">
+            <path d="M12 21V3m-7 7 7-7 7 7" /></svg
+        ></a>
+      </div>
+    </footer>
+  </body>
+</html>
