@@ -6,7 +6,7 @@
     <title>Retail Decision Studio · Aibo Ge</title>
     <meta
       name="description"
-      content="Fresh food can sell out before delivery or expire before the evening rush. Set the store conditions, choose an order, then reconcile sales and waste at closing time."
+      content="At 18:00 six of the twelve bowls on hand reach their expiry time. The delivery arrives then, too. Deciding what to order means pricing a shortage and a leftovers bin at different times of day."
     />
     <meta name="theme-color" content="#fafaf8" />
     <link rel="canonical" href="https://albert7519.github.io/projects/retail/" />
@@ -17,7 +17,7 @@
     <meta property="og:url" content="https://albert7519.github.io/projects/retail/" />
     <meta
       property="og:description"
-      content="Fresh food can sell out before delivery or expire before the evening rush. Set the store conditions, choose an order, then reconcile sales and waste at closing time."
+      content="At 18:00 six of the twelve bowls on hand reach their expiry time. The delivery arrives then, too. Deciding what to order means pricing a shortage and a leftovers bin at different times of day."
     />
     <meta property="og:image" content="https://albert7519.github.io/assets/covers/retail.webp" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -26,6 +26,8 @@
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/dm-sans.woff2" />
     <link rel="stylesheet" href="/style.css" />
     <link rel="stylesheet" href="/lab.css" />
+    <link rel="stylesheet" href="/notes.css" />
+    <script src="/evidence.js" defer></script>
     <script src="/projects/retail/demo.js" defer></script>
   </head>
   <body id="top">
@@ -51,162 +53,423 @@
         >
       </nav>
     </header>
-    <main id="main" class="frame reading">
-      <a class="back" href="/#work"
+    <main id="main" class="frame reading notes">
+      <a class="back" href="/archive/#retail"
         ><svg aria-hidden="true" class="icon left-icon" viewBox="0 0 24 24">
           <path d="M21 12H3m7 7-7-7 7-7" /></svg
         >All projects</a
       >
       <header class="detail">
-        <p class="eyebrow">Retail Decision Studio &nbsp;/&nbsp; Decision support</p>
-        <h1 class="page-title">How much stock should arrive at 6 pm?</h1>
-        <p class="deck">
-          Fresh food can sell out before delivery or expire before the evening rush. Set the store
-          conditions, choose an order, then reconcile sales and waste at closing time.
-        </p>
-        <div class="cta-row">
-          <a class="flow" href="https://github.com/Albert7519/retail-decision-studio"
-            >View source<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+        <div class="lead">
+          <p class="eyebrow">Retail Decision Studio <span> / </span> Decision support</p>
+          <h1 class="page-title">The twelfth rice bowl</h1>
+          <p class="deck">
+            At 18:00 six of the twelve bowls on hand reach their expiry time. The delivery arrives then,
+            too. Deciding what to order means pricing a shortage and a leftovers bin at different times
+            of day.
+          </p>
+          <div class="cta-row">
+            <a class="flow" href="#inspect"
+              >Explore the result<svg aria-hidden="true" class="icon down-icon" viewBox="0 0 24 24">
+                <path d="M12 3v18m-7-7 7 7 7-7" /></svg></a
+            ><a class="flow" href="#demo"
+              >Try the demo<svg aria-hidden="true" class="icon down-icon" viewBox="0 0 24 24">
+                <path d="M12 3v18m-7-7 7 7 7-7" /></svg></a
+            ><a class="flow" href="https://github.com/Albert7519/retail-decision-studio"
+              >GitHub<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+                <path d="M5 19 19 5M6 5h13v13" /></svg></a
+            ><a class="flow" href="#sources"
+              >Data & references<svg aria-hidden="true" class="icon down-icon" viewBox="0 0 24 24">
+                <path d="M12 3v18m-7-7 7 7 7-7" /></svg
+            ></a>
+          </div>
+        </div>
+        <figure class="plate">
+          <svg
+            viewBox="0 0 360 236"
+            role="img"
+            aria-label="Expected shortfall by order size. Eleven has the lowest worst case."
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <line x1="36" y1="193" x2="350" y2="193" stroke="#dce1eb" stroke-width="1" />
+            <text x="26" y="198" fill="#59647b" font-size="12" text-anchor="end" font-weight="450">
+              ¥0
+            </text>
+            <line x1="36" y1="158" x2="350" y2="158" stroke="#dce1eb" stroke-width="1" />
+            <text x="26" y="163" fill="#59647b" font-size="12" text-anchor="end" font-weight="450">
+              ¥20
+            </text>
+            <line x1="36" y1="123" x2="350" y2="123" stroke="#dce1eb" stroke-width="1" />
+            <text x="26" y="128" fill="#59647b" font-size="12" text-anchor="end" font-weight="450">
+              ¥40
+            </text>
+            <line x1="36" y1="88" x2="350" y2="88" stroke="#dce1eb" stroke-width="1" />
+            <text x="26" y="93" fill="#59647b" font-size="12" text-anchor="end" font-weight="450">
+              ¥60
+            </text>
+            <line x1="36" y1="53" x2="350" y2="53" stroke="#dce1eb" stroke-width="1" />
+            <text x="26" y="58" fill="#59647b" font-size="12" text-anchor="end" font-weight="450">
+              ¥80
+            </text>
+            <circle cx="41" cy="17" r="4" fill="#1645fa" />
+            <text x="52" y="21" fill="#17223b" font-size="12.4" text-anchor="start" font-weight="450">
+              Rain
+            </text>
+            <polyline
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              fill="none"
+              stroke="#1645fa"
+              stroke-width="2"
+              points="36.00,190.77 74.50,193.00 113.00,188.28 151.50,176.42 190.00,158.18 228.50,135.04 267.00,108.64 305.50,80.37 344.00,51.18"
+            />
+            <circle cx="36" cy="190.768" r="2.8" fill="#1645fa" />
+            <circle cx="74.5" cy="193" r="2.8" fill="#1645fa" />
+            <circle cx="113" cy="188.281" r="2.8" fill="#1645fa" />
+            <circle cx="151.5" cy="176.417" r="2.8" fill="#1645fa" />
+            <circle cx="190" cy="158.184" r="2.8" fill="#1645fa" />
+            <circle cx="228.5" cy="135.041" r="2.8" fill="#1645fa" />
+            <circle cx="267" cy="108.636" r="2.8" fill="#1645fa" />
+            <circle cx="305.5" cy="80.3668" r="2.8" fill="#1645fa" />
+            <circle cx="344" cy="51.1848" r="2.8" fill="#1645fa" />
+            <circle cx="144" cy="17" r="4" fill="#007760" />
+            <text x="155" y="21" fill="#17223b" font-size="12.4" text-anchor="start" font-weight="450">
+              Normal
+            </text>
+            <polyline
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              fill="none"
+              stroke="#007760"
+              stroke-width="2"
+              points="36.00,134.34 74.50,152.46 113.00,168.96 151.50,182.43 190.00,191.03 228.50,193.00 267.00,187.25 305.50,173.84 344.00,153.93"
+            />
+            <circle cx="36" cy="134.336" r="2.8" fill="#007760" />
+            <circle cx="74.5" cy="152.457" r="2.8" fill="#007760" />
+            <circle cx="113" cy="168.962" r="2.8" fill="#007760" />
+            <circle cx="151.5" cy="182.427" r="2.8" fill="#007760" />
+            <circle cx="190" cy="191.029" r="2.8" fill="#007760" />
+            <circle cx="228.5" cy="193" r="2.8" fill="#007760" />
+            <circle cx="267" cy="187.255" r="2.8" fill="#007760" />
+            <circle cx="305.5" cy="173.84" r="2.8" fill="#007760" />
+            <circle cx="344" cy="153.93" r="2.8" fill="#007760" />
+            <circle cx="247" cy="17" r="4" fill="#c1470b" />
+            <text x="258" y="21" fill="#17223b" font-size="12.4" text-anchor="start" font-weight="450">
+              Busy
+            </text>
+            <polyline
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              fill="none"
+              stroke="#c1470b"
+              stroke-width="2"
+              points="36.00,71.21 74.50,90.44 113.00,109.61 151.50,128.59 190.00,147.04 228.50,164.22 267.00,178.85 305.50,189.11 344.00,193.00"
+            />
+            <circle cx="36" cy="71.2075" r="2.8" fill="#c1470b" />
+            <circle cx="74.5" cy="90.439" r="2.8" fill="#c1470b" />
+            <circle cx="113" cy="109.612" r="2.8" fill="#c1470b" />
+            <circle cx="151.5" cy="128.593" r="2.8" fill="#c1470b" />
+            <circle cx="190" cy="147.037" r="2.8" fill="#c1470b" />
+            <circle cx="228.5" cy="164.215" r="2.8" fill="#c1470b" />
+            <circle cx="267" cy="178.845" r="2.8" fill="#c1470b" />
+            <circle cx="305.5" cy="189.108" r="2.8" fill="#c1470b" />
+            <circle cx="344" cy="193" r="2.8" fill="#c1470b" />
+            <line
+              x1="190"
+              y1="43"
+              x2="190"
+              y2="193"
+              stroke="#59647b"
+              stroke-width="1.2"
+              stroke-dasharray="4 3"
+            />
+            <text x="36" y="215" fill="#59647b" font-size="14" text-anchor="middle" font-weight="440">
+              7
+            </text>
+            <text x="74.5" y="215" fill="#59647b" font-size="14" text-anchor="middle" font-weight="440">
+              8
+            </text>
+            <text x="113" y="215" fill="#59647b" font-size="14" text-anchor="middle" font-weight="440">
+              9
+            </text>
+            <text x="151.5" y="215" fill="#59647b" font-size="14" text-anchor="middle" font-weight="440">
+              10
+            </text>
+            <text x="190" y="215" fill="#1645fa" font-size="14" text-anchor="middle" font-weight="650">
+              11
+            </text>
+            <text x="228.5" y="215" fill="#59647b" font-size="14" text-anchor="middle" font-weight="440">
+              12
+            </text>
+            <text x="267" y="215" fill="#59647b" font-size="14" text-anchor="middle" font-weight="440">
+              13
+            </text>
+            <text x="305.5" y="215" fill="#59647b" font-size="14" text-anchor="middle" font-weight="440">
+              14
+            </text>
+            <text x="344" y="215" fill="#59647b" font-size="14" text-anchor="middle" font-weight="440">
+              15
+            </text>
+          </svg>
+          <figcaption>Expected shortfall by order size. Eleven has the lowest worst case.</figcaption>
+        </figure>
+      </header>
+      <section class="chapter" id="part-1">
+        <h2><span>01 /</span>One evening at the counter</h2>
+        <div class="prose">
+          <p>
+            Suppose 18 customers want a bowl before six and only five come after. An order of twelve
+            produces seventeen sales, seven discards and six missed sales. The seven leftovers cannot go
+            back in time to serve the six lost customers. Daily demand alone hides that constraint.
+          </p>
+          <p>
+            I led development of the team project, including batch expiry and closing reconciliation. I
+            rebuilt this decision separately with simulated costs. The model uses the oldest stock first.
+            It enumerates two independent binomial demand windows for each traffic scenario and treats
+            opening inventory cost as sunk.
+          </p>
+        </div>
+      </section>
+      <section class="chapter" id="part-2">
+        <h2><span>02 /</span>When the forecast changes</h2>
+        <div class="prose">
+          <p>
+            For each scenario I find its best order before seeing any customers. The bars measure how
+            much expected contribution a locked order gives up relative to that choice. Lower is better.
+            The green order makes the largest of the three losses as small as possible.
+          </p>
+          <figure
+            class="exhibit"
+            data-case="retail"
+            data-source="/projects/retail/series.json"
+            id="inspect"
+          >
+            <div id="conditions"></div>
+            <div id="chart-body"></div>
+            <figcaption id="chart-caption" aria-live="polite">Figure settings</figcaption>
+            <noscript
+              >Enable JavaScript to change settings. The figures are also discussed in the
+              text.</noscript
+            >
+          </figure>
+          <p>
+            The best order moves from 8 in rain to 12 on a normal day and 15 when busy. At 12, the
+            largest gap is ¥33.12 in rain. At 11 it is ¥26.26 when busy. The insurance costs ¥1.13 on a
+            normal evening. For salad, minimizing the worst gap gives six, while equal weights across
+            scenarios give seven.
+          </p>
+        </div>
+      </section>
+      <section class="chapter" id="part-3">
+        <h2><span>03 /</span>Why twelve wins on a normal day</h2>
+        <div class="prose">
+          <p>
+            A new bowl sells for ¥26 and costs ¥15. Selling it earns ¥11. Throwing it out costs ¥17
+            including disposal. If p is the probability this particular extra unit sells, its expected
+            incremental contribution is easy to check.
+          </p>
+          <p class="equation">11p − 17(1 − p) = 28p − 17 · break-even p = 60.71%</p>
+          <p>
+            The twelfth bowl sells with probability 64.74%. For the thirteenth it drops to 48.99%. The
+            tests compare this calculation with differences between adjacent orders in the full
+            enumeration. The numbers depend on the assumed arrival process. They cannot establish savings
+            at a real store.
+          </p>
+          <a
+            class="flow"
+            href="https://github.com/Albert7519/retail-decision-studio/blob/main/stress.test.js"
+            >Independent marginal check<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
               <path d="M5 19 19 5M6 5h13v13" /></svg
           ></a>
         </div>
-      </header>
-      <article class="lab">
-        <noscript>Enable JavaScript to run the interactive experiment.</noscript>
-        <section class="experiment-box" aria-labelledby="s1">
-          <div class="topline">
-            <h2 id="s1">Afternoon order desk</h2>
-            <span class="stamp">16:00 – 22:00 · simulated store</span>
-          </div>
-          <div class="surface">
-            <div class="visual">
-              <p class="cap">
-                Expected contribution (¥) &nbsp; / &nbsp; <span class="green">● Best order</span> &nbsp;
-                <span class="yellow">◆ Your order</span>
-              </p>
-              <svg
-                class="plot"
-                viewBox="0 0 590 236"
-                id="curve"
-                role="img"
-                aria-label="Expected contribution across order quantities"
-              ></svg>
-              <div>
-                <label class="label" for="order">Your order, units <output id="qty"></output></label
-                ><input type="range" id="order" min="0" max="54" step="1" value="12" />
-              </div>
-              <div class="options">
-                <button id="best">Use best order</button
-                ><button class="cta" id="confirm">Confirm &amp; review</button>
-              </div>
+      </section>
+      <section class="chapter" id="part-4">
+        <h2><span>04 /</span>Try closing the counter</h2>
+        <div class="prose">
+          <p>
+            Lock an order before entering actual demand. Try 18 early and 5 late, or change the disposal
+            fee and see when the recommendation moves. These controls run separately from the fixed
+            comparison above.
+          </p>
+        </div>
+      </section>
+      <div class="pilot" id="demo">
+        <article class="lab">
+          <noscript>Enable JavaScript to run the interactive experiment.</noscript>
+          <section class="experiment-box" aria-labelledby="s1">
+            <div class="topline">
+              <h2 id="s1">Afternoon order desk</h2>
+              <span class="stamp">16:00 – 22:00 · simulated store</span>
             </div>
-            <div class="dash">
-              <div class="wide">
-                <label for="product">Product</label
-                ><select id="product">
-                  <option value="0">Rice bowl</option>
-                  <option value="1">Garden salad</option>
-                  <option value="2">Onigiri pair</option>
-                </select>
-                <p class="hint" id="pricing"></p>
-              </div>
-              <div class="wide">
-                <p class="label">Foot traffic</p>
-                <div id="traffic" class="options">
-                  <button value="Rain">Rain</button><button value="Normal">Normal</button
-                  ><button value="Busy">Busy</button>
+            <div class="surface">
+              <div class="visual">
+                <p class="cap">
+                  Expected contribution (¥) &nbsp; / &nbsp;
+                  <span class="green">● Best order</span> &nbsp;
+                  <span class="yellow">◆ Your order</span>
+                </p>
+                <svg
+                  class="plot"
+                  viewBox="0 0 590 236"
+                  id="curve"
+                  role="img"
+                  aria-label="Expected contribution across order quantities"
+                ></svg>
+                <div>
+                  <label class="label" for="order">Your order, units <output id="qty"></output></label
+                  ><input type="range" id="order" min="0" max="54" step="1" value="12" />
+                </div>
+                <div class="options">
+                  <button id="best">Use best order</button
+                  ><button class="cta" id="confirm">Confirm &amp; review</button>
                 </div>
               </div>
-              <div>
-                <label for="opening">On hand <output id="stock"></output></label
-                ><input type="range" min="0" max="24" value="12" id="opening" />
-              </div>
-              <div>
-                <label for="expiring">Expire at 18:00 <output id="old"></output></label
-                ><input type="range" min="0" max="12" value="6" id="expiring" />
-              </div>
-              <div class="wide">
-                <label for="disposal">Disposal cost per unit <output id="fee"></output></label
-                ><input type="range" min="0" max="10" value="2" id="disposal" />
-              </div>
-            </div>
-          </div>
-          <div class="metrics" aria-live="polite">
-            <div><span>Expected contribution</span><strong id="value"></strong></div>
-            <div><span>Unsold units</span><strong id="waste"></strong></div>
-            <div><span>Missed units</span><strong id="missed"></strong></div>
-          </div>
-        </section>
-        <p class="explain" id="opportunity"></p>
-        <section class="experiment-box" id="review" hidden aria-labelledby="close-title">
-          <div class="topline">
-            <h2 id="close-title" tabindex="-1">Closing review</h2>
-            <button id="again">Edit plan</button>
-          </div>
-          <div class="surface">
-            <div class="visual">
-              <p class="cap" id="receipt"></p>
-              <div class="balance" id="balance"></div>
-              <p class="note" id="reconcile"></p>
-            </div>
-            <div class="dash">
-              <div>
-                <label for="early">Early demand <output id="a"></output></label
-                ><input type="range" id="early" min="0" max="40" />
-              </div>
-              <div>
-                <label for="late">Late demand <output id="b"></output></label
-                ><input type="range" id="late" min="0" max="40" />
+              <div class="dash">
+                <div class="wide">
+                  <label for="product">Product</label
+                  ><select id="product">
+                    <option value="0">Rice bowl</option>
+                    <option value="1">Garden salad</option>
+                    <option value="2">Onigiri pair</option>
+                  </select>
+                  <p class="hint" id="pricing"></p>
+                </div>
+                <div class="wide">
+                  <p class="label">Foot traffic</p>
+                  <div id="traffic" class="options">
+                    <button value="Rain">Rain</button><button value="Normal">Normal</button
+                    ><button value="Busy">Busy</button>
+                  </div>
+                </div>
+                <div>
+                  <label for="opening">On hand <output id="stock"></output></label
+                  ><input type="range" min="0" max="24" value="12" id="opening" />
+                </div>
+                <div>
+                  <label for="expiring">Expire at 18:00 <output id="old"></output></label
+                  ><input type="range" min="0" max="12" value="6" id="expiring" />
+                </div>
+                <div class="wide">
+                  <label for="disposal">Disposal cost per unit <output id="fee"></output></label
+                  ><input type="range" min="0" max="10" value="2" id="disposal" />
+                </div>
               </div>
             </div>
-          </div>
-          <div class="metrics" aria-live="polite">
-            <div><span>Realised contribution</span><strong id="actual"></strong></div>
-            <div><span>Total waste</span><strong id="lost"></strong></div>
-            <div><span>Missed demand</span><strong id="miss"></strong></div>
-          </div>
-        </section>
-        <div class="notes">
-          <section>
-            <h2>The decision behind the curve</h2>
-            <p>
-              Each point is a possible order from 0 to 54 units. The planner evaluates all early and late
-              demand pairs, weighting them by probability. A late delivery can cover the evening rush. It
-              cannot recover sales missed before 18:00.
-            </p>
+            <div class="metrics" aria-live="polite">
+              <div><span>Expected contribution</span><strong id="value"></strong></div>
+              <div><span>Unsold units</span><strong id="waste"></strong></div>
+              <div><span>Missed units</span><strong id="missed"></strong></div>
+            </div>
           </section>
-          <section>
-            <h2>Closing the loop</h2>
-            <p>
-              The original team product connected orders, dated batches, closing counts and operating
-              reviews. This compact version keeps the handoff between a recommendation and a manager’s
-              decision. Change the realised demand after confirming to test a different night.
-            </p>
+          <p class="explain" id="opportunity"></p>
+          <section class="experiment-box" id="review" hidden aria-labelledby="close-title">
+            <div class="topline">
+              <h2 id="close-title" tabindex="-1">Closing review</h2>
+              <button id="again">Edit plan</button>
+            </div>
+            <div class="surface">
+              <div class="visual">
+                <p class="cap" id="receipt"></p>
+                <div class="balance" id="balance"></div>
+                <p class="note" id="reconcile"></p>
+              </div>
+              <div class="dash">
+                <div>
+                  <label for="early">Early demand <output id="a"></output></label
+                  ><input type="range" id="early" min="0" max="40" />
+                </div>
+                <div>
+                  <label for="late">Late demand <output id="b"></output></label
+                  ><input type="range" id="late" min="0" max="40" />
+                </div>
+              </div>
+            </div>
+            <div class="metrics" aria-live="polite">
+              <div><span>Realised contribution</span><strong id="actual"></strong></div>
+              <div><span>Total waste</span><strong id="lost"></strong></div>
+              <div><span>Missed demand</span><strong id="miss"></strong></div>
+            </div>
           </section>
+          <div class="notes">
+            <section>
+              <h2>The decision behind the curve</h2>
+              <p>
+                Each point is a possible order from 0 to 54 units. The planner evaluates all early and
+                late demand pairs, weighting them by probability. A late delivery can cover the evening
+                rush. It cannot recover sales missed before 18:00.
+              </p>
+            </section>
+            <section>
+              <h2>Closing the loop</h2>
+              <p>
+                The original team product connected orders, dated batches, closing counts and operating
+                reviews. This compact version keeps the handoff between a recommendation and a manager’s
+                decision. Change the realised demand after confirming to test a different night.
+              </p>
+            </section>
+          </div>
+          <details>
+            <summary>Model assumptions and units</summary>
+            <p>
+              Conversion follows two independent binomial distributions with product-specific opportunity
+              counts. Rain scales the conversion probability by 0.75 and busy conditions by 1.25. The
+              oldest units sell first. At 18:00 any remaining early batch expires, then the order
+              arrives. All stock left at closing is discarded.
+            </p>
+            <p>
+              Contribution equals sales revenue less new purchases and disposal charges. Opening
+              inventory cost is sunk. Waste includes both expiry events. All prices, traffic levels and
+              costs are examples. There is no measured store impact.
+            </p>
+          </details>
+          <p class="credit">
+            Aibo Ge · Group project lead and primary builder. This independent two-window model uses
+            synthetic assumptions. It demonstrates a workflow without production systems or store data.
+            Interactive edition developed with AI assistance.
+          </p>
+        </article>
+      </div>
+      <section class="chapter resources" id="sources">
+        <h2>Data & references</h2>
+        <div class="prose">
+          <a class="flow" href="https://github.com/Albert7519/retail-decision-studio"
+            >Source and reproduction instructions<svg
+              aria-hidden="true"
+              class="icon out-icon"
+              viewBox="0 0 24 24"
+            >
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a
+            class="flow"
+            href="https://github.com/Albert7519/retail-decision-studio/blob/main/stress.test.js"
+            >Independent marginal check<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a
+            class="flow"
+            href="https://github.com/Albert7519/retail-decision-studio/blob/main/engine.js"
+            >Demand and stock calculations<svg
+              aria-hidden="true"
+              class="icon out-icon"
+              viewBox="0 0 24 24"
+            >
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a
+            class="flow"
+            href="https://github.com/Albert7519/retail-decision-studio/blob/main/stress.json"
+            >All simulated orders<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a class="flow" href="/projects/retail/series.json"
+            >Figure data · JSON<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a>
         </div>
-        <details>
-          <summary>Model assumptions and units</summary>
-          <p>
-            Conversion follows two independent binomial distributions with product-specific opportunity
-            counts. Rain scales the conversion probability by 0.75 and busy conditions by 1.25. The
-            oldest units sell first. At 18:00 any remaining early batch expires, then the order arrives.
-            All stock left at closing is discarded.
-          </p>
-          <p>
-            Contribution equals sales revenue less new purchases and disposal charges. Opening inventory
-            cost is sunk. Waste includes both expiry events. All prices, traffic levels and costs are
-            examples. There is no measured store impact.
-          </p>
-        </details>
-        <p class="credit">
-          Aibo Ge · Group project lead and primary builder. This independent two-window model uses
-          synthetic assumptions. It demonstrates a workflow without production systems or store data.
-          Interactive edition developed with AI assistance.
-        </p>
-      </article>
-      <a class="nav-next" href="/projects/model-selection/"
-        ><span>Next project</span>Model Selection Stability
-        <svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
+      </section>
+      <a class="nav-next" href="/projects/sonovision/"
+        ><span>Read next</span>SonoVision<svg
+          aria-hidden="true"
+          class="icon right-icon"
+          viewBox="0 0 24 24"
+        >
           <path d="M3 12h18m-7-7 7 7-7 7" /></svg
       ></a>
     </main>

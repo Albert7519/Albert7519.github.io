@@ -6,7 +6,7 @@
     <title>Index Ownership &amp; Market Structure · Aibo Ge</title>
     <meta
       name="description"
-      content="A small change to the sample reversed the sign of a fixed-effects estimate. I traced the result back to the individual stocks in a two-fund panel."
+      content="A January 31 holdings report in my sample was filed on March 25. That single gap changed how I read an earlier comparison between fund ownership and the next month’s trading range."
     />
     <meta name="theme-color" content="#fafaf8" />
     <link rel="canonical" href="https://albert7519.github.io/projects/index-ownership/" />
@@ -21,7 +21,7 @@
     <meta property="og:url" content="https://albert7519.github.io/projects/index-ownership/" />
     <meta
       property="og:description"
-      content="A small change to the sample reversed the sign of a fixed-effects estimate. I traced the result back to the individual stocks in a two-fund panel."
+      content="A January 31 holdings report in my sample was filed on March 25. That single gap changed how I read an earlier comparison between fund ownership and the next month’s trading range."
     />
     <meta property="og:image" content="https://albert7519.github.io/assets/share.png" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -29,6 +29,8 @@
     <link rel="icon" href="/assets/aibo.svg" type="image/svg+xml" />
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/dm-sans.woff2" />
     <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/notes.css" />
+    <script src="/evidence.js" defer></script>
   </head>
   <body id="top">
     <a href="#main" class="skip">Skip to content</a>
@@ -53,64 +55,173 @@
         >
       </nav>
     </header>
-    <main id="main" class="frame reading">
-      <a class="back" href="/#work"
+    <main id="main" class="frame reading notes">
+      <a class="back" href="/archive/#index-ownership"
         ><svg aria-hidden="true" class="icon left-icon" viewBox="0 0 24 24">
           <path d="M21 12H3m7 7-7-7 7-7" /></svg
         >All projects</a
       >
       <header class="detail">
-        <p class="eyebrow">Project notes &nbsp;/&nbsp; Empirical finance</p>
-        <h1 class="page-title">Index Ownership &amp; Market Structure</h1>
-        <p class="deck">
-          A small change to the sample reversed the sign of a fixed-effects estimate. I traced the result
-          back to the individual stocks in a two-fund panel.
-        </p>
-        <div class="cta-row">
-          <a
-            class="flow"
-            href="https://www.sec.gov/Archives/edgar/data/789019/000119312526191507/msft-20260331.htm"
-            >SEC filing used in the study<svg
-              aria-hidden="true"
-              class="icon out-icon"
-              viewBox="0 0 24 24"
+        <div class="lead">
+          <p class="eyebrow">
+            Index Ownership &amp; Market Structure <span> / </span> Empirical finance
+          </p>
+          <h1 class="page-title">What was knowable at month-end?</h1>
+          <p class="deck">
+            A January 31 holdings report in my sample was filed on March 25. That single gap changed how
+            I read an earlier comparison between fund ownership and the next month’s trading range.
+          </p>
+          <div class="cta-row">
+            <a class="flow" href="#inspect"
+              >Explore the result<svg aria-hidden="true" class="icon down-icon" viewBox="0 0 24 24">
+                <path d="M12 3v18m-7-7 7 7 7-7" /></svg></a
+            ><a class="flow" href="/projects/index-ownership/series.json"
+              >Filing registry · JSON<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+                <path d="M5 19 19 5M6 5h13v13" /></svg></a
+            ><a class="flow" href="#sources"
+              >Data & references<svg aria-hidden="true" class="icon down-icon" viewBox="0 0 24 24">
+                <path d="M12 3v18m-7-7 7 7 7-7" /></svg
+            ></a>
+          </div>
+        </div>
+        <figure class="plate">
+          <svg
+            viewBox="0 0 360 236"
+            role="img"
+            aria-label="Earlier pilot, per ten-point increase in the two-fund share."
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <text x="3" y="22" fill="#59647b" font-size="13" text-anchor="start" font-weight="450">
+              Estimated range change (pp)
+            </text>
+            <line
+              x1="279"
+              y1="40"
+              x2="279"
+              y2="218"
+              stroke="#bdc6d7"
+              stroke-width="1"
+              stroke-dasharray="4 3"
+            />
+            <text x="3" y="61" fill="#17223b" font-size="13" text-anchor="start" font-weight="450">
+              Five stocks
+            </text>
+            <line x1="3" y1="76" x2="353" y2="76" stroke="#dce1eb" stroke-width="1" />
+            <line x1="279" y1="76" x2="254.16" y2="76" stroke="#1645fa" stroke-width="3.2" />
+            <circle cx="254.16" cy="76" r="5" fill="#1645fa" />
+            <text x="244.16" y="81" fill="#1645fa" font-size="14" text-anchor="end" font-weight="450">
+              −0.46
+            </text>
+            <text x="3" y="122" fill="#17223b" font-size="13" text-anchor="start" font-weight="450">
+              Without NVIDIA
+            </text>
+            <line x1="3" y1="137" x2="353" y2="137" stroke="#dce1eb" stroke-width="1" />
+            <line x1="279" y1="137" x2="295.74" y2="137" stroke="#c1470b" stroke-width="3.2" />
+            <circle cx="295.74" cy="137" r="5" fill="#c1470b" />
+            <text x="305.74" y="142" fill="#c1470b" font-size="14" text-anchor="start" font-weight="450">
+              +0.31
+            </text>
+            <text x="3" y="183" fill="#17223b" font-size="13" text-anchor="start" font-weight="450">
+              Without Amazon
+            </text>
+            <line x1="3" y1="198" x2="353" y2="198" stroke="#dce1eb" stroke-width="1" />
+            <line x1="279" y1="198" x2="101.88" y2="198" stroke="#1645fa" stroke-width="3.2" />
+            <circle cx="101.88" cy="198" r="5" fill="#1645fa" />
+            <text x="91.88" y="203" fill="#1645fa" font-size="14" text-anchor="end" font-weight="450">
+              −3.28
+            </text>
+          </svg>
+          <figcaption>Earlier pilot, per ten-point increase in the two-fund share.</figcaption>
+        </figure>
+      </header>
+      <section class="chapter" id="part-1">
+        <h2><span>01 /</span>A sign that would not hold</h2>
+        <div class="prose">
+          <p>
+            The original pilot fixed five stocks from the earliest report and followed them for five
+            periods. For each stock I divided the index fund’s position by the combined positions of two
+            funds. This denominator describes the mix of those two holders. It says little about how much
+            of the entire company they own.
+          </p>
+          <p>
+            The outcome was the next full calendar month’s mean daily log high-to-low range, in
+            percentage points. With stock and period fixed effects the saved estimate was −0.46 points
+            per ten percentage points of the ownership measure. Omitting NVIDIA moved it to +0.31.
+            Omitting Amazon moved it to −3.28.
+          </p>
+          <p>
+            I have the sensitivity results but could not recover the exact underlying panel. The numbers
+            above come from the earlier analysis. The sign change alone makes a directional
+            interpretation hard to defend.
+          </p>
+        </div>
+      </section>
+      <section class="chapter" id="part-2">
+        <h2><span>02 /</span>A different dataset, a checkable clock</h2>
+        <div class="prose">
+          <p>
+            I then checked a separate registry of 144 public NPORT-P filings covering nine fund series
+            with reporting dates in 2022–2025. I counted each accession once and subtracted its reporting
+            date from its filing date. The rows below measure calendar days.
+          </p>
+          <figure
+            class="exhibit"
+            data-case="index-ownership"
+            data-source="/projects/index-ownership/series.json"
+            id="inspect"
+          >
+            <div id="conditions"></div>
+            <div id="chart-body"></div>
+            <figcaption id="chart-caption" aria-live="polite">Figure settings</figcaption>
+            <noscript
+              >Enable JavaScript to change settings. The figures are also discussed in the
+              text.</noscript
             >
+          </figure>
+          <p>
+            There are 36 records per reporting year. Annual medians are 57, 57, 58 and 57 days. Even the
+            shortest gap, 53 days, extends beyond the next month for a month-end report. For accession
+            0001752724-22-073293, all of February 2022 had elapsed before the March filing.
+          </p>
+          <p>
+            The dates tell us when these filings were made. Holdings may also be available elsewhere, and
+            filing dates alone do not timestamp public dissemination. These nine series cannot
+            reconstruct the original two-fund regression.
+          </p>
+        </div>
+      </section>
+      <section class="chapter" id="part-3">
+        <h2><span>03 /</span>How I would rebuild the panel</h2>
+        <div class="prose">
+          <p>
+            For a historical association I would keep the holdings date and label the result
+            retrospective. For an implementable forecast I would retain the first verifiable release
+            timestamp for each vintage, start scoring afterwards and keep amendments separate. The
+            downloadable rows give the accession, series, reporting date, filing date and lag in that
+            order.
+          </p>
+        </div>
+      </section>
+      <section class="chapter resources" id="sources">
+        <h2>Data & references</h2>
+        <div class="prose">
+          <a class="flow" href="/projects/index-ownership/series.json"
+            >Filing registry · JSON<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a
+            class="flow"
+            href="https://www.sec.gov/data-research/sec-markets-data/form-n-port-data-sets"
+            >SEC · Form N-PORT datasets<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
               <path d="M5 19 19 5M6 5h13v13" /></svg
           ></a>
         </div>
-      </header>
-      <figure class="story-figure">
-        <img
-          src="/assets/ownership.webp"
-          width="1440"
-          height="640"
-          alt="The estimate changes sign when NVIDIA is removed."
-        />
-        <figcaption>The estimate changes sign when NVIDIA is removed.</figcaption>
-      </figure>
-      <article class="story">
-        <h2>Defining the measurement</h2>
-        <p>
-          I aligned two funds’ disclosures and fixed five stocks from the earliest filing. For five
-          periods I measured the index fund’s share of the two funds’ combined holdings in each stock.
-          The outcome is the next full calendar month’s mean daily log high-to-low price range, in
-          percentage points.
-        </p>
-        <p>
-          With stock and period fixed effects, a ten-percentage-point increase in that share corresponds
-          to a −0.46 percentage-point range estimate. Removing NVIDIA shifts it to +0.31. Removing Amazon
-          shifts it to −3.28.
-        </p>
-        <h2>What the sign change tells me</h2>
-        <p>
-          Five stocks over five periods provide little independent variation. This pilot shows how
-          sensitive the estimate is to sample composition. A wider study would need broader coverage and
-          ownership measured against all outstanding shares.
-        </p>
-      </article>
+      </section>
       <a class="nav-next" href="/projects/temporal-validation/"
-        ><span>Next project</span>Scoring a Trading Rule over Time
-        <svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
+        ><span>Read next</span>A Trading Rule over Time<svg
+          aria-hidden="true"
+          class="icon right-icon"
+          viewBox="0 0 24 24"
+        >
           <path d="M3 12h18m-7-7 7 7-7 7" /></svg
       ></a>
     </main>

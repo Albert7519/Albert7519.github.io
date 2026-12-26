@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Scoring a Trading Rule over Time · Aibo Ge</title>
+    <title>A Trading Rule over Time · Aibo Ge</title>
     <meta
       name="description"
-      content="I rescored a fixed rule from the Memecoins competition. Two successive fortnights gave scores of −21.27 and +40.82, a swing of 62.09 points."
+      content="The same Memecoins competition rule scored −21.27 from October 27 through November 9, 2026 and +40.82 from November 10 through 23. The intervals share no days. The scoring convention stayed fixed."
     />
     <meta name="theme-color" content="#fafaf8" />
     <link rel="canonical" href="https://albert7519.github.io/projects/temporal-validation/" />
@@ -20,12 +20,12 @@
       hreflang="zh-CN"
       href="https://albert7519.github.io/zh/projects/temporal-validation/"
     />
-    <meta property="og:title" content="Scoring a Trading Rule over Time · Aibo Ge" />
+    <meta property="og:title" content="A Trading Rule over Time · Aibo Ge" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://albert7519.github.io/projects/temporal-validation/" />
     <meta
       property="og:description"
-      content="I rescored a fixed rule from the Memecoins competition. Two successive fortnights gave scores of −21.27 and +40.82, a swing of 62.09 points."
+      content="The same Memecoins competition rule scored −21.27 from October 27 through November 9, 2026 and +40.82 from November 10 through 23. The intervals share no days. The scoring convention stayed fixed."
     />
     <meta property="og:image" content="https://albert7519.github.io/assets/share.png" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -33,6 +33,8 @@
     <link rel="icon" href="/assets/aibo.svg" type="image/svg+xml" />
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/dm-sans.woff2" />
     <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/notes.css" />
+    <script src="/evidence.js" defer></script>
   </head>
   <body id="top">
     <a href="#main" class="skip">Skip to content</a>
@@ -57,59 +59,144 @@
         >
       </nav>
     </header>
-    <main id="main" class="frame reading">
-      <a class="back" href="/#work"
+    <main id="main" class="frame reading notes">
+      <a class="back" href="/archive/#temporal-validation"
         ><svg aria-hidden="true" class="icon left-icon" viewBox="0 0 24 24">
           <path d="M21 12H3m7 7-7-7 7-7" /></svg
         >All projects</a
       >
       <header class="detail">
-        <p class="eyebrow">Project notes &nbsp;/&nbsp; Temporal validation</p>
-        <h1 class="page-title">Scoring a Trading Rule over Time</h1>
-        <p class="deck">
-          I rescored a fixed rule from the Memecoins competition. Two successive fortnights gave scores
-          of −21.27 and +40.82, a swing of 62.09 points.
-        </p>
-        <div class="cta-row">
-          <a class="flow" href="https://www.kaggle.com/competitions/memecoins-pump-or-dump/overview"
-            >Competition and score definition<svg
-              aria-hidden="true"
-              class="icon out-icon"
-              viewBox="0 0 24 24"
+        <div class="lead">
+          <p class="eyebrow">A Trading Rule over Time <span> / </span> Temporal validation</p>
+          <h1 class="page-title">How much did the last fortnight decide?</h1>
+          <p class="deck">
+            The same Memecoins competition rule scored −21.27 from October 27 through November 9, 2026
+            and +40.82 from November 10 through 23. The intervals share no days. The scoring convention
+            stayed fixed.
+          </p>
+          <div class="cta-row">
+            <a class="flow" href="#inspect"
+              >Explore the result<svg aria-hidden="true" class="icon down-icon" viewBox="0 0 24 24">
+                <path d="M12 3v18m-7-7 7 7 7-7" /></svg></a
+            ><a class="flow" href="/projects/temporal-validation/series.json"
+              >Three-rule summary · JSON<svg
+                aria-hidden="true"
+                class="icon out-icon"
+                viewBox="0 0 24 24"
+              >
+                <path d="M5 19 19 5M6 5h13v13" /></svg></a
+            ><a class="flow" href="#sources"
+              >Data & references<svg aria-hidden="true" class="icon down-icon" viewBox="0 0 24 24">
+                <path d="M12 3v18m-7-7 7 7 7-7" /></svg
+            ></a>
+          </div>
+        </div>
+        <figure class="plate">
+          <svg
+            viewBox="0 0 360 236"
+            role="img"
+            aria-label="Two consecutive 14-day intervals, scored with the same rule."
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <text x="6" y="24" fill="#59647b" font-size="13" text-anchor="start" font-weight="450">
+              Competition points
+            </text>
+            <line x1="6" y1="126" x2="354" y2="126" stroke="#bdc6d7" stroke-width="1" />
+            <rect x="32" y="126" width="108" height="42.54" rx="2" fill="#c1470b" />
+            <text x="86" y="189.54" fill="#c1470b" font-size="17" text-anchor="middle" font-weight="540">
+              −21.27
+            </text>
+            <text x="86" y="218" fill="#59647b" font-size="13" text-anchor="middle" font-weight="450">
+              10/27 – 11/09
+            </text>
+            <rect x="212" y="44.36" width="108" height="81.64" rx="2" fill="#1645fa" />
+            <text x="266" y="34.36" fill="#1645fa" font-size="17" text-anchor="middle" font-weight="540">
+              +40.82
+            </text>
+            <text x="266" y="218" fill="#59647b" font-size="13" text-anchor="middle" font-weight="450">
+              11/10 – 11/23
+            </text>
+          </svg>
+          <figcaption>Two consecutive 14-day intervals, scored with the same rule.</figcaption>
+        </figure>
+      </header>
+      <section class="chapter" id="part-1">
+        <h2><span>01 /</span>A smooth curve can reuse almost every day</h2>
+        <div class="prose">
+          <p>
+            Across the original 37 rolling windows the recorded score ranged from −57.28 to +40.82.
+            Sliding forward one day keeps thirteen of fourteen inputs. The only change is the incoming
+            day less the outgoing day.
+          </p>
+          <p class="equation">Next score − current score = new day − dropped day</p>
+          <p>
+            That makes adjacent results poor independent votes. I chose the two disjoint windows above to
+            show the size of the change. I had already seen the later result, so even this comparison is
+            retrospective.
+          </p>
+        </div>
+      </section>
+      <section class="chapter" id="part-2">
+        <h2><span>02 /</span>Checking another 111 scores</h2>
+        <div class="prose">
+          <p>
+            A second archive contains three other rule variants, labelled A, B and C here. For each I
+            rounded the daily entries to hundredths and summed every 14-day interval in the 50 days from
+            October 5 to November 23. All 111 sums match the stored window scores. The earlier rule is
+            separate.
+          </p>
+          <figure
+            class="exhibit"
+            data-case="temporal-validation"
+            data-source="/projects/temporal-validation/series.json"
+            id="inspect"
+          >
+            <div id="conditions"></div>
+            <div id="chart-body"></div>
+            <figcaption id="chart-caption" aria-live="polite">Figure settings</figcaption>
+            <noscript
+              >Enable JavaScript to change settings. The figures are also discussed in the
+              text.</noscript
             >
+          </figure>
+          <p>
+            B beats A on total score, 44.66 to 41.56. Remove each variant’s highest-scoring day and A
+            leads 30.96 to 28.52. The dropped dates can differ. That check measures concentration, while
+            dropping the same calendar day would ask how both handled a common event.
+          </p>
+          <p>
+            C has the highest total and median, yet its worst fortnight is −36.06. A has the most
+            positive windows, 29, but a lower total. Calling one rule “stable” requires saying which loss
+            would matter in the competition.
+          </p>
+        </div>
+      </section>
+      <section class="chapter" id="part-3">
+        <h2><span>03 /</span>A test that would change my mind</h2>
+        <div class="prose">
+          <p>
+            I would freeze one rule, the score definition and an evaluation horizon before new data
+            arrive. I would keep an untouched final interval even if the first results looked
+            disappointing. This page shares aggregate competition points. It contains no transaction logs
+            or executable strategy.
+          </p>
+        </div>
+      </section>
+      <section class="chapter resources" id="sources">
+        <h2>Data & references</h2>
+        <div class="prose">
+          <a class="flow" href="/projects/temporal-validation/series.json"
+            >Three-rule summary · JSON<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
               <path d="M5 19 19 5M6 5h13v13" /></svg
           ></a>
         </div>
-      </header>
-      <figure class="story-figure">
-        <img
-          src="/assets/temporal.webp"
-          width="1440"
-          height="640"
-          alt="All 37 rolling windows use the same scoring rule."
-        />
-        <figcaption>All 37 rolling windows use the same scoring rule.</figcaption>
-      </figure>
-      <article class="story">
-        <h2>Moving the test window</h2>
-        <p>
-          I advanced a 14-day window one day at a time. Scores ranged from −57.28 to +40.82 across 37
-          windows. Consecutive points share 13 days of observations, so the smoothness of the curve can
-          be misleading.
-        </p>
-        <p>
-          To remove that overlap, I compared October 27 through November 9 with November 10 through 23.
-          The rule and the scoring convention stayed fixed. Only the evaluation interval moved.
-        </p>
-        <h2>A retrospective check</h2>
-        <p>
-          Some choices were made with the later window already visible. A prospective evaluation would
-          freeze those choices first and score observations arriving after the freeze.
-        </p>
-      </article>
-      <a class="nav-next" href="/projects/humanoid/"
-        ><span>Next project</span>Humanoid Stand-up in MuJoCo
-        <svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
+      </section>
+      <a class="nav-next" href="/projects/quadrotor/"
+        ><span>Read next</span>Quadrotor &amp; Ground Station<svg
+          aria-hidden="true"
+          class="icon right-icon"
+          viewBox="0 0 24 24"
+        >
           <path d="M3 12h18m-7-7 7 7-7 7" /></svg
       ></a>
     </main>

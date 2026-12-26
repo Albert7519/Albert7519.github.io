@@ -6,7 +6,7 @@
     <title>Financial ML Lab · Aibo Ge</title>
     <meta
       name="description"
-      content="I gave every strategy an expected return of zero. Picking the best of 64 produced a mean annualised Sharpe ratio of 2.36 in training and −0.03 in a fresh year. Try shrinking the search."
+      content="I gave just one of 16 simulated strategies an advantage. In 2,048 searches it finished first 2,012 times. A second test then rejected 1,018 of those wins. I wanted to know how much the winner itself had moved the cutoff."
     />
     <meta name="theme-color" content="#fafaf8" />
     <link rel="canonical" href="https://albert7519.github.io/projects/financial-ml/" />
@@ -21,7 +21,7 @@
     <meta property="og:url" content="https://albert7519.github.io/projects/financial-ml/" />
     <meta
       property="og:description"
-      content="I gave every strategy an expected return of zero. Picking the best of 64 produced a mean annualised Sharpe ratio of 2.36 in training and −0.03 in a fresh year. Try shrinking the search."
+      content="I gave just one of 16 simulated strategies an advantage. In 2,048 searches it finished first 2,012 times. A second test then rejected 1,018 of those wins. I wanted to know how much the winner itself had moved the cutoff."
     />
     <meta property="og:image" content="https://albert7519.github.io/assets/covers/financial-ml.webp" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -30,6 +30,8 @@
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/dm-sans.woff2" />
     <link rel="stylesheet" href="/style.css" />
     <link rel="stylesheet" href="/lab.css" />
+    <link rel="stylesheet" href="/notes.css" />
+    <script src="/evidence.js" defer></script>
     <script src="/projects/financial-ml/demo.js" defer></script>
   </head>
   <body id="top">
@@ -55,137 +57,389 @@
         >
       </nav>
     </header>
-    <main id="main" class="frame reading">
-      <a class="back" href="/#work"
+    <main id="main" class="frame reading notes">
+      <a class="back" href="/archive/#financial-ml"
         ><svg aria-hidden="true" class="icon left-icon" viewBox="0 0 24 24">
           <path d="M21 12H3m7 7-7-7 7-7" /></svg
         >All projects</a
       >
       <header class="detail">
-        <p class="eyebrow">Financial ML Lab &nbsp;/&nbsp; Quantitative finance</p>
-        <h1 class="page-title">How much skill can a search invent?</h1>
-        <p class="deck">
-          I gave every strategy an expected return of zero. Picking the best of 64 produced a mean
-          annualised Sharpe ratio of 2.36 in training and −0.03 in a fresh year. Try shrinking the
-          search.
-        </p>
-        <div class="cta-row">
+        <div class="lead">
+          <p class="eyebrow">Financial ML Lab <span> / </span> Quantitative finance</p>
+          <h1 class="page-title">When a good strategy raises its own hurdle</h1>
+          <p class="deck">
+            I gave just one of 16 simulated strategies an advantage. In 2,048 searches it finished first
+            2,012 times. A second test then rejected 1,018 of those wins. I wanted to know how much the
+            winner itself had moved the cutoff.
+          </p>
+          <div class="cta-row">
+            <a class="flow" href="#inspect"
+              >Explore the result<svg aria-hidden="true" class="icon down-icon" viewBox="0 0 24 24">
+                <path d="M12 3v18m-7-7 7 7 7-7" /></svg></a
+            ><a class="flow" href="#demo"
+              >Try the demo<svg aria-hidden="true" class="icon down-icon" viewBox="0 0 24 24">
+                <path d="M12 3v18m-7-7 7 7 7-7" /></svg></a
+            ><a class="flow" href="https://github.com/Albert7519/financial-ml-lab"
+              >GitHub<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+                <path d="M5 19 19 5M6 5h13v13" /></svg></a
+            ><a class="flow" href="#sources"
+              >Data & references<svg aria-hidden="true" class="icon down-icon" viewBox="0 0 24 24">
+                <path d="M12 3v18m-7-7 7 7 7-7" /></svg
+            ></a>
+          </div>
+        </div>
+        <figure class="plate">
+          <svg
+            viewBox="0 0 360 236"
+            role="img"
+            aria-label="16 independent candidates, 192 periods, one signal."
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <text x="4" y="22" fill="#59647b" font-size="13" text-anchor="start" font-weight="450">
+              Searches
+            </text>
+            <text x="4" y="53" fill="#17223b" font-size="25" text-anchor="start" font-weight="550">
+              2,048
+            </text>
+            <rect x="4" y="66" width="82" height="147" rx="2" fill="#c0ccfa" />
+            <line
+              x1="86"
+              y1="213"
+              x2="137"
+              y2="210.416"
+              stroke="#8090ad"
+              stroke-width="1.4"
+              stroke-dasharray="3 3"
+            />
+            <text x="137" y="22" fill="#59647b" font-size="13" text-anchor="start" font-weight="450">
+              Correct
+            </text>
+            <text x="137" y="53" fill="#17223b" font-size="25" text-anchor="start" font-weight="550">
+              2,012
+            </text>
+            <rect x="137" y="66" width="82" height="144.416" rx="2" fill="#91a7ff" />
+            <line
+              x1="219"
+              y1="210.416"
+              x2="270"
+              y2="137.347"
+              stroke="#8090ad"
+              stroke-width="1.4"
+              stroke-dasharray="3 3"
+            />
+            <text x="270" y="22" fill="#59647b" font-size="13" text-anchor="start" font-weight="450">
+              Kept
+            </text>
+            <text x="270" y="53" fill="#1645fa" font-size="25" text-anchor="start" font-weight="550">
+              994
+            </text>
+            <rect x="270" y="66" width="82" height="71.3467" rx="2" fill="#1645fa" />
+            <rect x="270" y="141.347" width="82" height="69.0693" rx="2" fill="#ffe1d2" />
+            <text x="311" y="170" fill="#c1470b" font-size="16" text-anchor="middle" font-weight="550">
+              −1,018
+            </text>
+            <text x="311" y="191" fill="#c1470b" font-size="13" text-anchor="middle" font-weight="450">
+              rejected
+            </text>
+            <text x="178" y="230" fill="#59647b" font-size="12" text-anchor="middle" font-weight="450">
+              36 missed
+            </text>
+          </svg>
+          <figcaption>16 independent candidates, 192 periods, one signal.</figcaption>
+        </figure>
+      </header>
+      <section class="chapter" id="part-1">
+        <h2><span>01 /</span>The missing wins</h2>
+        <div class="prose">
+          <p>
+            The first clue was a 59 in a table of 128 trials. Reading the saved paths one by one split
+            the other 69 into two groups. Three times the search picked a noise strategy. The other 66
+            times it found the signal and rejected it. A single pass rate had hidden where most losses
+            occurred.
+          </p>
+          <p>
+            I repeated the experiment with a new seed. Each period has independent Gaussian innovations
+            of unit variance. The first candidate gets an extra 0.30 per period by default. This
+            deliberately large signal makes a selection mistake easy to distinguish from a rejection. The
+            sample Sharpe ratio ranks candidates. The winner must then reach 0.95 on the deflated Sharpe
+            ratio statistic (DSR).
+          </p>
+          <figure
+            class="exhibit"
+            data-case="financial-ml"
+            data-source="/projects/financial-ml/series.json"
+            id="inspect"
+          >
+            <div id="conditions"></div>
+            <div id="chart-body"></div>
+            <figcaption id="chart-caption" aria-live="polite">Figure settings</figcaption>
+            <noscript
+              >Enable JavaScript to change settings. The figures are also discussed in the
+              text.</noscript
+            >
+          </figure>
+          <p>
+            At 192 periods the pipeline keeps 994 out of 2,048 searches, or 48.5%. Restrict the
+            denominator to the 2,012 correct winners and it keeps 49.4%. Extending the record to 384
+            periods leaves just 130 correct winners below the cutoff.
+          </p>
+        </div>
+      </section>
+      <section class="chapter" id="part-2">
+        <h2><span>02 /</span>Changing one term</h2>
+        <div class="prose">
+          <p>
+            In this implementation the benchmark uses the dispersion of the candidates’ observed Sharpe
+            ratios. A strong outlier raises that dispersion, even when the outlier is exactly the
+            strategy I hoped to find.
+          </p>
+          <p class="equation">
+            Hurdle = expected maximum for m trials × sample SD of candidate Sharpe ratios
+          </p>
+          <p>
+            For each original draw I kept the chosen strategy, its sample moments and the trial count
+            fixed. Only while computing the spread did I subtract 0.30 from the signal column. Across
+            draws the mean hurdle fell from 0.1865 to 0.1279 in per-period Sharpe units.
+          </p>
+          <p>
+            575 correct selections crossed upward. None crossed downward. That left 1,569 passes. I can
+            run this comparison because I wrote the generator. On actual returns I would need to know the
+            true signal in advance. Changing the benchmark also changes the question the test answers.
+          </p>
+          <a
+            class="flow"
+            href="https://github.com/Albert7519/financial-ml-lab/blob/main/reports/screen.md"
+            >Paired analysis and reproduction steps<svg
+              aria-hidden="true"
+              class="icon out-icon"
+              viewBox="0 0 24 24"
+            >
+              <path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a>
+        </div>
+      </section>
+      <section class="chapter" id="part-3">
+        <h2><span>03 /</span>What the cutoff buys</h2>
+        <div class="prose">
+          <p>
+            Turn the signal off at the original 16 candidates and 192 periods. The probabilistic Sharpe
+            ratio (PSR) against zero passes 1,150 noise winners. DSR passes none. Even zero successes
+            leave a 95% Wilson upper bound near 0.19%. The 0.95 cutoff and the measured frequency of
+            passing describe different quantities.
+          </p>
+          <p>
+            All 96 settings share underlying draws. The intervals describe one setting at a time. With
+            correlation set to 0.6 the multiplier still counts all trials as independent. This deliberate
+            mismatch shows how a fixed rule behaves under dependence. It leaves the effective number of
+            trials unresolved.
+          </p>
+          <a class="flow" href="https://www.davidhbailey.com/dhbpapers/deflated-sharpe.pdf"
+            >Bailey &amp; López de Prado · DSR paper<svg
+              aria-hidden="true"
+              class="icon out-icon"
+              viewBox="0 0 24 24"
+            >
+              <path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a>
+        </div>
+      </section>
+      <section class="chapter" id="part-4">
+        <h2><span>04 /</span>Do validation schemes pick different trades?</h2>
+        <div class="prose">
+          <p>
+            A separate experiment reserved the same future path for two validation schemes. On 106 of 128
+            paths with a planted signal, combinatorial purged cross-validation (CPCV) and expanding
+            forward validation chose the same strategy. On the 22 disagreements CPCV finished ahead nine
+            times and behind thirteen.
+          </p>
+          <p>
+            The mean paired Sharpe difference still favoured CPCV by 0.00126. The size of the wins
+            mattered. One Monte Carlo standard error was 0.00186, and a jump-diffusion generator reversed
+            the sign. I wouldn’t use this result to choose a validation method.
+          </p>
+          <a
+            class="flow"
+            href="https://github.com/Albert7519/financial-ml-lab/blob/main/reports/report.md"
+            >Original five studies · Chinese<svg
+              aria-hidden="true"
+              class="icon out-icon"
+              viewBox="0 0 24 24"
+            >
+              <path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a>
+        </div>
+      </section>
+      <section class="chapter" id="part-5">
+        <h2><span>05 /</span>The original search</h2>
+        <div class="prose">
+          <p>
+            This smaller simulation asks how far a noise winner falls in a fresh year. At 64 candidates
+            the mean annualised Sharpe falls from 2.36 to −0.03. This uses a separate sample and
+            annualisation convention. All returns on this page are synthetic.
+          </p>
+        </div>
+      </section>
+      <div class="pilot" id="demo">
+        <article class="lab">
+          <noscript>Enable JavaScript to run the interactive experiment.</noscript>
+          <section class="experiment-box" aria-labelledby="pool-heading">
+            <div class="topline">
+              <h2 id="pool-heading">One winner, two samples</h2>
+              <span class="stamp">2,048 trials · annualised Sharpe</span>
+            </div>
+            <div class="surface">
+              <div class="visual">
+                <p class="cap">
+                  <span class="green">● Training</span> &nbsp;
+                  <span class="yellow">◆ Held out</span> &nbsp; / &nbsp; 95% MC intervals
+                </p>
+                <svg
+                  class="plot"
+                  viewBox="0 0 600 270"
+                  id="chart"
+                  role="img"
+                  aria-label="Training Sharpe rises as the pool expands while the test result remains near zero"
+                ></svg>
+              </div>
+              <div class="dash">
+                <div class="wide">
+                  <p class="label">Candidates in the search</p>
+                  <div class="options" id="pools">
+                    <button value="1">1</button><button value="4">4</button><button value="16">16</button
+                    ><button value="64">64</button>
+                  </div>
+                </div>
+                <p id="estimate" class="note wide"></p>
+                <p class="small wide">
+                  The horizontal axis gives pool size. The gap uses unrounded means for the same winners.
+                </p>
+              </div>
+            </div>
+            <div class="metrics" aria-live="polite">
+              <div><span>Training mean</span><strong id="train"></strong></div>
+              <div><span>Test mean</span><strong id="test"></strong></div>
+              <div><span>Optimism gap</span><strong id="gap"></strong></div>
+            </div>
+          </section>
+          <div class="notes">
+            <section>
+              <h2>Why the winner regresses</h2>
+              <p>
+                Each candidate receives 252 independent daily returns for selection and another 252 for
+                testing. The best training score rewards both signal and luck. Here there is only luck,
+                and the second sample has its own independent draw.
+              </p>
+            </section>
+            <section>
+              <h2>Can a stricter threshold help?</h2>
+              <p>
+                The next study fixes the pool at 16. For each simulated winner, compare the ordinary
+                probabilistic Sharpe ratio (PSR) against the deflated version (DSR), which raises the
+                benchmark to account for multiple trials.
+              </p>
+            </section>
+          </div>
+          <section class="experiment-box" aria-labelledby="s2">
+            <div class="topline">
+              <h2 id="s2">Winners crossing 0.95</h2>
+              <span class="stamp">128 paths · 16 candidates</span>
+            </div>
+            <div class="surface">
+              <div class="visual" aria-live="polite">
+                <div id="passes"></div>
+                <p id="verdict" class="note"></p>
+              </div>
+              <div class="dash">
+                <div class="wide">
+                  <label for="scenario">Return generator</label
+                  ><select id="scenario">
+                    <option value="iid_null">No skill</option>
+                    <option value="one_edge">One real edge</option>
+                    <option value="correlated_null">Correlated noise</option>
+                    <option value="skewed_null">Skewed noise</option>
+                  </select>
+                </div>
+                <p class="small wide" id="setup"></p>
+              </div>
+            </div>
+          </section>
+          <details>
+            <summary>Protocol and limitations</summary>
+            <p>
+              The first chart shows mean annualised Sharpe and normal-approximation Monte Carlo intervals
+              of ±1.96 standard errors. The nested candidate pools share samples within a trial. These
+              intervals describe simulation precision.
+            </p>
+            <p>
+              The second study selects on 192 periods and scores the winner on the next 192. DSR uses 16
+              trials even under correlation. The adjustment is therefore sensitive to the effective
+              search size. A stricter filter also rejects some genuine advantages. Historical PBO in the
+              repository uses combinatorially symmetric cross-validation, a separate diagnostic.
+            </p>
+          </details>
+          <p class="credit">
+            Aibo Ge · Independent replication studies and controlled simulations. The results describe
+            synthetic returns only. Interactive edition developed with AI assistance.
+          </p>
+        </article>
+      </div>
+      <section class="chapter resources" id="sources">
+        <h2>Data & references</h2>
+        <div class="prose">
           <a class="flow" href="https://github.com/Albert7519/financial-ml-lab"
-            >View source<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+            >Source and reproduction instructions<svg
+              aria-hidden="true"
+              class="icon out-icon"
+              viewBox="0 0 24 24"
+            >
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a
+            class="flow"
+            href="https://github.com/Albert7519/financial-ml-lab/blob/main/reports/screen.md"
+            >Paired analysis and reproduction steps<svg
+              aria-hidden="true"
+              class="icon out-icon"
+              viewBox="0 0 24 24"
+            >
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a class="flow" href="https://www.davidhbailey.com/dhbpapers/deflated-sharpe.pdf"
+            >Bailey &amp; López de Prado · DSR paper<svg
+              aria-hidden="true"
+              class="icon out-icon"
+              viewBox="0 0 24 24"
+            >
               <path d="M5 19 19 5M6 5h13v13" /></svg></a
           ><a
             class="flow"
             href="https://github.com/Albert7519/financial-ml-lab/blob/main/reports/report.md"
-            >Replication report<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+            >Original five studies · Chinese<svg
+              aria-hidden="true"
+              class="icon out-icon"
+              viewBox="0 0 24 24"
+            >
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a
+            class="flow"
+            href="https://github.com/Albert7519/financial-ml-lab/blob/main/src/fml_lab/experiments/screen.py"
+            >Simulation code<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a
+            class="flow"
+            href="https://github.com/Albert7519/financial-ml-lab/blob/main/reports/results.json"
+            >Original path records<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a class="flow" href="/projects/financial-ml/series.json"
+            >Figure data · JSON<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
               <path d="M5 19 19 5M6 5h13v13" /></svg
           ></a>
         </div>
-      </header>
-      <article class="lab">
-        <noscript>Enable JavaScript to run the interactive experiment.</noscript>
-        <section class="experiment-box" aria-labelledby="pool-heading">
-          <div class="topline">
-            <h2 id="pool-heading">One winner, two samples</h2>
-            <span class="stamp">2,048 trials · annualised Sharpe</span>
-          </div>
-          <div class="surface">
-            <div class="visual">
-              <p class="cap">
-                <span class="green">● Training</span> &nbsp;
-                <span class="yellow">◆ Held out</span> &nbsp; / &nbsp; 95% MC intervals
-              </p>
-              <svg
-                class="plot"
-                viewBox="0 0 600 270"
-                id="chart"
-                role="img"
-                aria-label="Training Sharpe rises as the pool expands while the test result remains near zero"
-              ></svg>
-            </div>
-            <div class="dash">
-              <div class="wide">
-                <p class="label">Candidates in the search</p>
-                <div class="options" id="pools">
-                  <button value="1">1</button><button value="4">4</button><button value="16">16</button
-                  ><button value="64">64</button>
-                </div>
-              </div>
-              <p id="estimate" class="note wide"></p>
-              <p class="small wide">
-                The horizontal axis gives pool size. The gap uses unrounded means for the same winners.
-              </p>
-            </div>
-          </div>
-          <div class="metrics" aria-live="polite">
-            <div><span>Training mean</span><strong id="train"></strong></div>
-            <div><span>Test mean</span><strong id="test"></strong></div>
-            <div><span>Optimism gap</span><strong id="gap"></strong></div>
-          </div>
-        </section>
-        <div class="notes">
-          <section>
-            <h2>Why the winner regresses</h2>
-            <p>
-              Each candidate receives 252 independent daily returns for selection and another 252 for
-              testing. The best training score rewards both signal and luck. Here there is only luck, and
-              the second sample has its own independent draw.
-            </p>
-          </section>
-          <section>
-            <h2>Can a stricter threshold help?</h2>
-            <p>
-              The next study fixes the pool at 16. For each simulated winner, compare the ordinary
-              probabilistic Sharpe ratio (PSR) against the deflated version (DSR), which raises the
-              benchmark to account for multiple trials.
-            </p>
-          </section>
-        </div>
-        <section class="experiment-box" aria-labelledby="s2">
-          <div class="topline">
-            <h2 id="s2">Winners crossing 0.95</h2>
-            <span class="stamp">128 paths · 16 candidates</span>
-          </div>
-          <div class="surface">
-            <div class="visual" aria-live="polite">
-              <div id="passes"></div>
-              <p id="verdict" class="note"></p>
-            </div>
-            <div class="dash">
-              <div class="wide">
-                <label for="scenario">Return generator</label
-                ><select id="scenario">
-                  <option value="iid_null">No skill</option>
-                  <option value="one_edge">One real edge</option>
-                  <option value="correlated_null">Correlated noise</option>
-                  <option value="skewed_null">Skewed noise</option>
-                </select>
-              </div>
-              <p class="small wide" id="setup"></p>
-            </div>
-          </div>
-        </section>
-        <details>
-          <summary>Protocol and limitations</summary>
-          <p>
-            The first chart shows mean annualised Sharpe and normal-approximation Monte Carlo intervals
-            of ±1.96 standard errors. The nested candidate pools share samples within a trial. These
-            intervals describe simulation precision.
-          </p>
-          <p>
-            The second study selects on 192 periods and scores the winner on the next 192. DSR uses 16
-            trials even under correlation. The adjustment is therefore sensitive to the effective search
-            size. A stricter filter also rejects some genuine advantages. Historical PBO in the
-            repository uses combinatorially symmetric cross-validation, a separate diagnostic.
-          </p>
-        </details>
-        <p class="credit">
-          Aibo Ge · Independent replication studies and controlled simulations. The results describe
-          synthetic returns only. Interactive edition developed with AI assistance.
-        </p>
-      </article>
-      <a class="nav-next" href="/projects/tile-coverage/"
-        ><span>Next project</span>Sampling a Repeating Pattern
-        <svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
+      </section>
+      <a class="nav-next" href="/projects/document-extraction/"
+        ><span>Read next</span>Local Document Extraction<svg
+          aria-hidden="true"
+          class="icon right-icon"
+          viewBox="0 0 24 24"
+        >
           <path d="M3 12h18m-7-7 7 7-7 7" /></svg
       ></a>
     </main>

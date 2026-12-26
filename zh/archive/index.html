@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>项目索引 · Aibo Ge</title>
-    <meta name="description" content="交互实验、工程项目和实用小工具。" />
+    <meta name="description" content="十二个项目，附上影响判断的计算过程、源代码与失败记录。" />
     <meta name="theme-color" content="#fafaf8" />
     <link rel="canonical" href="https://albert7519.github.io/zh/archive/" />
     <link rel="alternate" hreflang="en" href="https://albert7519.github.io/archive/" />
@@ -12,13 +12,14 @@
     <meta property="og:title" content="项目索引 · Aibo Ge" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://albert7519.github.io/zh/archive/" />
-    <meta property="og:description" content="交互实验、工程项目和实用小工具。" />
+    <meta property="og:description" content="十二个项目，附上影响判断的计算过程、源代码与失败记录。" />
     <meta property="og:image" content="https://albert7519.github.io/assets/share.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="apple-touch-icon" href="/assets/mark.png" />
     <link rel="icon" href="/assets/aibo.svg" type="image/svg+xml" />
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/dm-sans.woff2" />
     <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/notes.css" />
   </head>
   <body id="top">
     <a href="#main" class="skip">跳到正文</a>
@@ -41,69 +42,102 @@
     <main id="main" class="frame reading">
       <header class="subhero">
         <h1>项目索引<span class="period">.</span></h1>
-        <p class="deck">交互实验、工程项目和实用小工具。</p>
+        <p class="deck">十二个项目，附上影响判断的计算过程、源代码与失败记录。</p>
       </header>
       <section class="index-list">
-        <h2>交互实验</h2>
-        <a class="project-row" id="financial-ml" href="/zh/projects/financial-ml/"
-          ><span class="name">金融机器学习实验室</span><span class="cat">量化金融</span
+        <h2>金融与评估</h2>
+        <a class="project-row lined" id="financial-ml" href="/zh/projects/financial-ml/"
+          ><span class="name"
+            >金融机器学习实验室<small
+              >搜索有 98% 的机会找到正确策略，为什么最终只留下不到一半？</small
+            ></span
+          ><span class="cat">量化金融</span
           ><svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
             <path d="M3 12h18m-7-7 7 7-7 7" /></svg></a
-        ><a class="project-row" id="tile-coverage" href="/zh/projects/tile-coverage/"
-          ><span class="name">周期图案采样</span><span class="cat">空间采样</span
+        ><a class="project-row lined" id="index-ownership" href="/zh/projects/index-ownership/"
+          ><span class="name"
+            >指数基金持仓与市场结构<small
+              >少一只股票，估计值就变号。再查 144 份申报，还发现了时间问题。</small
+            ></span
+          ><span class="cat">实证金融</span
           ><svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
             <path d="M3 12h18m-7-7 7 7-7 7" /></svg></a
-        ><a class="project-row" id="sonovision" href="/zh/projects/sonovision/"
-          ><span class="name">SonoVision 图像对照</span><span class="cat">图像处理</span
+        ><a class="project-row lined" id="temporal-validation" href="/zh/projects/temporal-validation/"
+          ><span class="name"
+            >比赛规则的时间验证<small>同一条比赛规则，前后两段各 14 天的分数相差 62.09。</small></span
+          ><span class="cat">时间序列验证</span
           ><svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
             <path d="M3 12h18m-7-7 7 7-7 7" /></svg></a
-        ><a class="project-row" id="retail" href="/zh/projects/retail/"
-          ><span class="name">生鲜补货模拟器</span><span class="cat">决策支持</span
-          ><svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
-            <path d="M3 12h18m-7-7 7 7-7 7" /></svg></a
-        ><a class="project-row" id="model-selection" href="/zh/projects/model-selection/"
-          ><span class="name">模型选择稳定性</span><span class="cat">机器学习</span
+        ><a class="project-row lined" id="model-selection" href="/zh/projects/model-selection/"
+          ><span class="name"
+            >模型选择稳定性<small>32 个任务多做四次划分，改变了 8 次选择，其中两次变差。</small></span
+          ><span class="cat">机器学习</span
           ><svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
             <path d="M3 12h18m-7-7 7 7-7 7" /></svg
         ></a>
       </section>
       <section class="index-list">
-        <h2>项目记录</h2>
-        <a class="project-row" id="quadrotor" href="/zh/projects/quadrotor/"
-          ><span class="name">四旋翼与地面站</span><span class="cat">嵌入式系统</span
+        <h2>成像、模拟与控制</h2>
+        <a class="project-row lined" id="sonovision" href="/zh/projects/sonovision/"
+          ><span class="name"
+            >SonoVision 图像对照<small>全图误差最小的滤波半径，恰好模糊了我想看的边界。</small></span
+          ><span class="cat">图像处理</span
           ><svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
             <path d="M3 12h18m-7-7 7 7-7 7" /></svg></a
-        ><a class="project-row" id="document-extraction" href="/zh/projects/document-extraction/"
-          ><span class="name">本地文档字段提取</span><span class="cat">多模态系统</span
+        ><a class="project-row lined" id="tile-coverage" href="/zh/projects/tile-coverage/"
+          ><span class="name"
+            >周期图案采样<small>步长固定为 3，只改起点，覆盖位置从 16 增至 48，再到 144。</small></span
+          ><span class="cat">空间采样</span
           ><svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
             <path d="M3 12h18m-7-7 7 7-7 7" /></svg></a
-        ><a class="project-row" id="index-ownership" href="/zh/projects/index-ownership/"
-          ><span class="name">指数基金持仓与市场结构</span><span class="cat">实证金融</span
+        ><a class="project-row lined" id="humanoid" href="/zh/projects/humanoid/"
+          ><span class="name"
+            >MuJoCo 模型复查<small
+              >我从两种初始姿态回放了十个 PPO 模型，发现文件夹名容易让人误解结果。</small
+            ></span
+          ><span class="cat">强化学习</span
           ><svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
             <path d="M3 12h18m-7-7 7 7-7 7" /></svg></a
-        ><a class="project-row" id="temporal-validation" href="/zh/projects/temporal-validation/"
-          ><span class="name">同一交易规则在不同时段的表现</span><span class="cat">时间序列验证</span
-          ><svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
-            <path d="M3 12h18m-7-7 7 7-7 7" /></svg></a
-        ><a class="project-row" id="humanoid" href="/zh/projects/humanoid/"
-          ><span class="name">MuJoCo 人形机器人起身训练</span><span class="cat">强化学习</span
+        ><a class="project-row lined" id="quadrotor" href="/zh/projects/quadrotor/"
+          ><span class="name"
+            >四旋翼与地面站<small
+              >两个人的飞行器项目，和我为检查串口字节写的 Windows 地面站。</small
+            ></span
+          ><span class="cat">嵌入式系统</span
           ><svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
             <path d="M3 12h18m-7-7 7 7-7 7" /></svg
         ></a>
       </section>
       <section class="index-list">
-        <h2>GitHub 小工具</h2>
-        <a
-          class="project-row"
-          id="excel-matching"
-          href="https://github.com/Albert7519/ExcelFuzzyMatching"
-          ><span class="name">Excel 模糊匹配</span><span class="cat">数据工具</span
-          ><svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
-            <path d="M5 19 19 5M6 5h13v13" /></svg></a
-        ><a class="project-row" id="campus-network" href="https://github.com/Albert7519/TcAutoLogin"
-          ><span class="name">校园网络工具</span><span class="cat">实用工具</span
-          ><svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
-            <path d="M5 19 19 5M6 5h13v13" /></svg
+        <h2>工具与应用</h2>
+        <a class="project-row lined" id="document-extraction" href="/zh/projects/document-extraction/"
+          ><span class="name"
+            >本地文档字段提取<small
+              >两页发票给了不同总额。跟着字段走一遍，看看最后写进表格的是哪一个。</small
+            ></span
+          ><span class="cat">多模态系统</span
+          ><svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
+            <path d="M3 12h18m-7-7 7 7-7 7" /></svg></a
+        ><a class="project-row lined" id="retail" href="/zh/projects/retail/"
+          ><span class="name"
+            >生鲜补货模拟器<small>正常客流该订 12 份盖饭。如果下雨，少订一份能省多少？</small></span
+          ><span class="cat">决策支持</span
+          ><svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
+            <path d="M3 12h18m-7-7 7 7-7 7" /></svg></a
+        ><a class="project-row lined" id="excel-matching" href="/zh/projects/excel-matching/"
+          ><span class="name"
+            >Excel 模糊匹配<small>对调标准表里的两行，同一条商品编码会匹配到不同标准值。</small></span
+          ><span class="cat">数据工具</span
+          ><svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
+            <path d="M3 12h18m-7-7 7 7-7 7" /></svg></a
+        ><a class="project-row lined" id="campus-network" href="/zh/projects/campus-network/"
+          ><span class="name"
+            >校园网络工具<small
+              >两小时高频检查多出 216 次轮询。预计时间过去以后，计数还在增加。</small
+            ></span
+          ><span class="cat">实用工具</span
+          ><svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
+            <path d="M3 12h18m-7-7 7 7-7 7" /></svg
         ></a>
       </section>
     </main>

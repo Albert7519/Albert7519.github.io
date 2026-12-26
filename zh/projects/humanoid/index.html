@@ -3,21 +3,21 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>MuJoCo 人形机器人起身训练 · Aibo Ge</title>
+    <title>MuJoCo 模型复查 · Aibo Ge</title>
     <meta
       name="description"
-      content="我把强化学习训练流程适配到了 Apple MPS，并在 25 万个训练步时保存了 PPO 检查点。"
+      content="没有。在 HumanoidStandup-v4 中从地面开始，躯干最高只到 0.151 米。让同一批策略从站姿出发，才看到了幅度小得多的变化。"
     />
     <meta name="theme-color" content="#fafaf8" />
     <link rel="canonical" href="https://albert7519.github.io/zh/projects/humanoid/" />
     <link rel="alternate" hreflang="en" href="https://albert7519.github.io/projects/humanoid/" />
     <link rel="alternate" hreflang="zh-CN" href="https://albert7519.github.io/zh/projects/humanoid/" />
-    <meta property="og:title" content="MuJoCo 人形机器人起身训练 · Aibo Ge" />
+    <meta property="og:title" content="MuJoCo 模型复查 · Aibo Ge" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://albert7519.github.io/zh/projects/humanoid/" />
     <meta
       property="og:description"
-      content="我把强化学习训练流程适配到了 Apple MPS，并在 25 万个训练步时保存了 PPO 检查点。"
+      content="没有。在 HumanoidStandup-v4 中从地面开始，躯干最高只到 0.151 米。让同一批策略从站姿出发，才看到了幅度小得多的变化。"
     />
     <meta property="og:image" content="https://albert7519.github.io/assets/share.png" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -25,6 +25,8 @@
     <link rel="icon" href="/assets/aibo.svg" type="image/svg+xml" />
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/dm-sans.woff2" />
     <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/notes.css" />
+    <script src="/evidence.js" defer></script>
   </head>
   <body id="top">
     <a href="#main" class="skip">跳到正文</a>
@@ -49,49 +51,429 @@
         >
       </nav>
     </header>
-    <main id="main" class="frame reading">
-      <a class="back" href="/zh/#work"
+    <main id="main" class="frame reading notes">
+      <a class="back" href="/zh/archive/#humanoid"
         ><svg aria-hidden="true" class="icon left-icon" viewBox="0 0 24 24">
           <path d="M21 12H3m7 7-7-7 7-7" /></svg
-        >返回作品</a
+        >全部项目</a
       >
       <header class="detail">
-        <p class="eyebrow">项目记录 &nbsp;/&nbsp; 强化学习</p>
-        <h1 class="page-title">MuJoCo 人形机器人起身训练</h1>
-        <p class="deck">
-          我把强化学习训练流程适配到了 Apple MPS，并在 25 万个训练步时保存了 PPO 检查点。
-        </p>
-        <div class="cta-row">
-          <a class="flow" href="https://gymnasium.farama.org/environments/mujoco/humanoid_standup/"
-            >模拟环境文档<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+        <div class="lead">
+          <p class="eyebrow">MuJoCo 模型复查 <span> / </span> 强化学习</p>
+          <h1 class="page-title">这个机器人到底站起来了吗？</h1>
+          <p class="deck">
+            没有。在 HumanoidStandup-v4 中从地面开始，躯干最高只到 0.151
+            米。让同一批策略从站姿出发，才看到了幅度小得多的变化。
+          </p>
+          <div class="cta-row">
+            <a class="flow" href="#inspect"
+              >查看结果<svg aria-hidden="true" class="icon down-icon" viewBox="0 0 24 24">
+                <path d="M12 3v18m-7-7 7 7 7-7" /></svg></a
+            ><a class="flow" href="/projects/humanoid/replay/episodes.csv"
+              >地面起步记录 · CSV<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+                <path d="M5 19 19 5M6 5h13v13" /></svg></a
+            ><a class="flow" href="#sources"
+              >数据与资料<svg aria-hidden="true" class="icon down-icon" viewBox="0 0 24 24">
+                <path d="M12 3v18m-7-7 7 7 7-7" /></svg
+            ></a>
+          </div>
+        </div>
+        <figure class="plate">
+          <svg
+            viewBox="0 0 360 236"
+            role="img"
+            aria-label="Humanoid-v4 从站姿出发，浅色点对应每次回放。"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <line x1="32" y1="179.25" x2="352" y2="179.25" stroke="#dce1eb" stroke-width="1" />
+            <text x="22" y="183.25" fill="#59647b" font-size="12" text-anchor="end" font-weight="450">
+              40
+            </text>
+            <line x1="32" y1="143.75" x2="352" y2="143.75" stroke="#dce1eb" stroke-width="1" />
+            <text x="22" y="147.75" fill="#59647b" font-size="12" text-anchor="end" font-weight="450">
+              50
+            </text>
+            <line x1="32" y1="108.25" x2="352" y2="108.25" stroke="#dce1eb" stroke-width="1" />
+            <text x="22" y="112.25" fill="#59647b" font-size="12" text-anchor="end" font-weight="450">
+              60
+            </text>
+            <line x1="32" y1="72.75" x2="352" y2="72.75" stroke="#dce1eb" stroke-width="1" />
+            <text x="22" y="76.75" fill="#59647b" font-size="12" text-anchor="end" font-weight="450">
+              70
+            </text>
+            <polyline
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              fill="none"
+              stroke="#1645fa"
+              stroke-width="1.7"
+              points="38.00,179.25 68.00,99.38 98.00,104.70 128.00,106.48 158.00,129.55 188.00,134.88 218.00,141.97 248.00,127.78 278.00,120.67 308.00,94.05 338.00,90.50"
+            />
+            <circle cx="32" cy="179.25" r="1.8" fill="#afbef6" />
+            <circle cx="35" cy="179.25" r="1.8" fill="#afbef6" />
+            <circle cx="38" cy="179.25" r="1.8" fill="#afbef6" />
+            <circle cx="41" cy="179.25" r="1.8" fill="#afbef6" />
+            <circle cx="44" cy="179.25" r="1.8" fill="#afbef6" />
+            <circle cx="32" cy="179.25" r="1.8" fill="#afbef6" />
+            <circle cx="35" cy="179.25" r="1.8" fill="#afbef6" />
+            <circle cx="38" cy="179.25" r="1.8" fill="#afbef6" />
+            <circle cx="41" cy="175.7" r="1.8" fill="#afbef6" />
+            <circle cx="44" cy="175.7" r="1.8" fill="#afbef6" />
+            <circle cx="32" cy="179.25" r="1.8" fill="#afbef6" />
+            <circle cx="35" cy="179.25" r="1.8" fill="#afbef6" />
+            <circle cx="38" cy="179.25" r="1.8" fill="#afbef6" />
+            <circle cx="41" cy="175.7" r="1.8" fill="#afbef6" />
+            <circle cx="44" cy="179.25" r="1.8" fill="#afbef6" />
+            <circle cx="32" cy="179.25" r="1.8" fill="#afbef6" />
+            <circle cx="35" cy="175.7" r="1.8" fill="#afbef6" />
+            <circle cx="38" cy="179.25" r="1.8" fill="#afbef6" />
+            <circle cx="41" cy="179.25" r="1.8" fill="#afbef6" />
+            <circle cx="44" cy="179.25" r="1.8" fill="#afbef6" />
+            <circle cx="38" cy="179.25" r="3.6" fill="#1645fa" />
+            <circle cx="62" cy="108.25" r="1.8" fill="#afbef6" />
+            <circle cx="65" cy="104.7" r="1.8" fill="#afbef6" />
+            <circle cx="68" cy="97.6" r="1.8" fill="#afbef6" />
+            <circle cx="71" cy="108.25" r="1.8" fill="#afbef6" />
+            <circle cx="74" cy="90.5" r="1.8" fill="#afbef6" />
+            <circle cx="62" cy="90.5" r="1.8" fill="#afbef6" />
+            <circle cx="65" cy="94.05" r="1.8" fill="#afbef6" />
+            <circle cx="68" cy="108.25" r="1.8" fill="#afbef6" />
+            <circle cx="71" cy="79.85" r="1.8" fill="#afbef6" />
+            <circle cx="74" cy="101.15" r="1.8" fill="#afbef6" />
+            <circle cx="62" cy="72.75" r="1.8" fill="#afbef6" />
+            <circle cx="65" cy="122.45" r="1.8" fill="#afbef6" />
+            <circle cx="68" cy="101.15" r="1.8" fill="#afbef6" />
+            <circle cx="71" cy="118.9" r="1.8" fill="#afbef6" />
+            <circle cx="74" cy="83.4" r="1.8" fill="#afbef6" />
+            <circle cx="62" cy="76.3" r="1.8" fill="#afbef6" />
+            <circle cx="65" cy="55" r="1.8" fill="#afbef6" />
+            <circle cx="68" cy="97.6" r="1.8" fill="#afbef6" />
+            <circle cx="71" cy="101.15" r="1.8" fill="#afbef6" />
+            <circle cx="74" cy="104.7" r="1.8" fill="#afbef6" />
+            <circle cx="68" cy="99.375" r="3.6" fill="#1645fa" />
+            <circle cx="92" cy="129.55" r="1.8" fill="#afbef6" />
+            <circle cx="95" cy="104.7" r="1.8" fill="#afbef6" />
+            <circle cx="98" cy="104.7" r="1.8" fill="#afbef6" />
+            <circle cx="101" cy="115.35" r="1.8" fill="#afbef6" />
+            <circle cx="104" cy="111.8" r="1.8" fill="#afbef6" />
+            <circle cx="92" cy="94.05" r="1.8" fill="#afbef6" />
+            <circle cx="95" cy="94.05" r="1.8" fill="#afbef6" />
+            <circle cx="98" cy="118.9" r="1.8" fill="#afbef6" />
+            <circle cx="101" cy="94.05" r="1.8" fill="#afbef6" />
+            <circle cx="104" cy="118.9" r="1.8" fill="#afbef6" />
+            <circle cx="92" cy="90.5" r="1.8" fill="#afbef6" />
+            <circle cx="95" cy="122.45" r="1.8" fill="#afbef6" />
+            <circle cx="98" cy="101.15" r="1.8" fill="#afbef6" />
+            <circle cx="101" cy="126" r="1.8" fill="#afbef6" />
+            <circle cx="104" cy="104.7" r="1.8" fill="#afbef6" />
+            <circle cx="92" cy="104.7" r="1.8" fill="#afbef6" />
+            <circle cx="95" cy="90.5" r="1.8" fill="#afbef6" />
+            <circle cx="98" cy="94.05" r="1.8" fill="#afbef6" />
+            <circle cx="101" cy="104.7" r="1.8" fill="#afbef6" />
+            <circle cx="104" cy="118.9" r="1.8" fill="#afbef6" />
+            <circle cx="98" cy="104.7" r="3.6" fill="#1645fa" />
+            <circle cx="122" cy="118.9" r="1.8" fill="#afbef6" />
+            <circle cx="125" cy="104.7" r="1.8" fill="#afbef6" />
+            <circle cx="128" cy="104.7" r="1.8" fill="#afbef6" />
+            <circle cx="131" cy="104.7" r="1.8" fill="#afbef6" />
+            <circle cx="134" cy="108.25" r="1.8" fill="#afbef6" />
+            <circle cx="122" cy="94.05" r="1.8" fill="#afbef6" />
+            <circle cx="125" cy="108.25" r="1.8" fill="#afbef6" />
+            <circle cx="128" cy="118.9" r="1.8" fill="#afbef6" />
+            <circle cx="131" cy="90.5" r="1.8" fill="#afbef6" />
+            <circle cx="134" cy="111.8" r="1.8" fill="#afbef6" />
+            <circle cx="122" cy="86.95" r="1.8" fill="#afbef6" />
+            <circle cx="125" cy="129.55" r="1.8" fill="#afbef6" />
+            <circle cx="128" cy="101.15" r="1.8" fill="#afbef6" />
+            <circle cx="131" cy="122.45" r="1.8" fill="#afbef6" />
+            <circle cx="134" cy="108.25" r="1.8" fill="#afbef6" />
+            <circle cx="122" cy="97.6" r="1.8" fill="#afbef6" />
+            <circle cx="125" cy="86.95" r="1.8" fill="#afbef6" />
+            <circle cx="128" cy="111.8" r="1.8" fill="#afbef6" />
+            <circle cx="131" cy="111.8" r="1.8" fill="#afbef6" />
+            <circle cx="134" cy="104.7" r="1.8" fill="#afbef6" />
+            <circle cx="128" cy="106.475" r="3.6" fill="#1645fa" />
+            <circle cx="152" cy="140.2" r="1.8" fill="#afbef6" />
+            <circle cx="155" cy="129.55" r="1.8" fill="#afbef6" />
+            <circle cx="158" cy="133.1" r="1.8" fill="#afbef6" />
+            <circle cx="161" cy="126" r="1.8" fill="#afbef6" />
+            <circle cx="164" cy="129.55" r="1.8" fill="#afbef6" />
+            <circle cx="152" cy="122.45" r="1.8" fill="#afbef6" />
+            <circle cx="155" cy="126" r="1.8" fill="#afbef6" />
+            <circle cx="158" cy="140.2" r="1.8" fill="#afbef6" />
+            <circle cx="161" cy="118.9" r="1.8" fill="#afbef6" />
+            <circle cx="164" cy="133.1" r="1.8" fill="#afbef6" />
+            <circle cx="152" cy="115.35" r="1.8" fill="#afbef6" />
+            <circle cx="155" cy="140.2" r="1.8" fill="#afbef6" />
+            <circle cx="158" cy="126" r="1.8" fill="#afbef6" />
+            <circle cx="161" cy="147.3" r="1.8" fill="#afbef6" />
+            <circle cx="164" cy="129.55" r="1.8" fill="#afbef6" />
+            <circle cx="152" cy="118.9" r="1.8" fill="#afbef6" />
+            <circle cx="155" cy="108.25" r="1.8" fill="#afbef6" />
+            <circle cx="158" cy="133.1" r="1.8" fill="#afbef6" />
+            <circle cx="161" cy="136.65" r="1.8" fill="#afbef6" />
+            <circle cx="164" cy="133.1" r="1.8" fill="#afbef6" />
+            <circle cx="158" cy="129.55" r="3.6" fill="#1645fa" />
+            <circle cx="182" cy="147.3" r="1.8" fill="#afbef6" />
+            <circle cx="185" cy="126" r="1.8" fill="#afbef6" />
+            <circle cx="188" cy="136.65" r="1.8" fill="#afbef6" />
+            <circle cx="191" cy="126" r="1.8" fill="#afbef6" />
+            <circle cx="194" cy="136.65" r="1.8" fill="#afbef6" />
+            <circle cx="182" cy="118.9" r="1.8" fill="#afbef6" />
+            <circle cx="185" cy="136.65" r="1.8" fill="#afbef6" />
+            <circle cx="188" cy="140.2" r="1.8" fill="#afbef6" />
+            <circle cx="191" cy="126" r="1.8" fill="#afbef6" />
+            <circle cx="194" cy="136.65" r="1.8" fill="#afbef6" />
+            <circle cx="182" cy="118.9" r="1.8" fill="#afbef6" />
+            <circle cx="185" cy="147.3" r="1.8" fill="#afbef6" />
+            <circle cx="188" cy="133.1" r="1.8" fill="#afbef6" />
+            <circle cx="191" cy="143.75" r="1.8" fill="#afbef6" />
+            <circle cx="194" cy="133.1" r="1.8" fill="#afbef6" />
+            <circle cx="182" cy="126" r="1.8" fill="#afbef6" />
+            <circle cx="185" cy="115.35" r="1.8" fill="#afbef6" />
+            <circle cx="188" cy="126" r="1.8" fill="#afbef6" />
+            <circle cx="191" cy="136.65" r="1.8" fill="#afbef6" />
+            <circle cx="194" cy="136.65" r="1.8" fill="#afbef6" />
+            <circle cx="188" cy="134.875" r="3.6" fill="#1645fa" />
+            <circle cx="212" cy="154.4" r="1.8" fill="#afbef6" />
+            <circle cx="215" cy="140.2" r="1.8" fill="#afbef6" />
+            <circle cx="218" cy="147.3" r="1.8" fill="#afbef6" />
+            <circle cx="221" cy="143.75" r="1.8" fill="#afbef6" />
+            <circle cx="224" cy="143.75" r="1.8" fill="#afbef6" />
+            <circle cx="212" cy="133.1" r="1.8" fill="#afbef6" />
+            <circle cx="215" cy="140.2" r="1.8" fill="#afbef6" />
+            <circle cx="218" cy="150.85" r="1.8" fill="#afbef6" />
+            <circle cx="221" cy="133.1" r="1.8" fill="#afbef6" />
+            <circle cx="224" cy="140.2" r="1.8" fill="#afbef6" />
+            <circle cx="212" cy="133.1" r="1.8" fill="#afbef6" />
+            <circle cx="215" cy="157.95" r="1.8" fill="#afbef6" />
+            <circle cx="218" cy="133.1" r="1.8" fill="#afbef6" />
+            <circle cx="221" cy="154.4" r="1.8" fill="#afbef6" />
+            <circle cx="224" cy="143.75" r="1.8" fill="#afbef6" />
+            <circle cx="212" cy="133.1" r="1.8" fill="#afbef6" />
+            <circle cx="215" cy="126" r="1.8" fill="#afbef6" />
+            <circle cx="218" cy="140.2" r="1.8" fill="#afbef6" />
+            <circle cx="221" cy="143.75" r="1.8" fill="#afbef6" />
+            <circle cx="224" cy="143.75" r="1.8" fill="#afbef6" />
+            <circle cx="218" cy="141.975" r="3.6" fill="#1645fa" />
+            <circle cx="242" cy="143.75" r="1.8" fill="#afbef6" />
+            <circle cx="245" cy="118.9" r="1.8" fill="#afbef6" />
+            <circle cx="248" cy="133.1" r="1.8" fill="#afbef6" />
+            <circle cx="251" cy="122.45" r="1.8" fill="#afbef6" />
+            <circle cx="254" cy="133.1" r="1.8" fill="#afbef6" />
+            <circle cx="242" cy="118.9" r="1.8" fill="#afbef6" />
+            <circle cx="245" cy="122.45" r="1.8" fill="#afbef6" />
+            <circle cx="248" cy="140.2" r="1.8" fill="#afbef6" />
+            <circle cx="251" cy="115.35" r="1.8" fill="#afbef6" />
+            <circle cx="254" cy="133.1" r="1.8" fill="#afbef6" />
+            <circle cx="242" cy="111.8" r="1.8" fill="#afbef6" />
+            <circle cx="245" cy="136.65" r="1.8" fill="#afbef6" />
+            <circle cx="248" cy="122.45" r="1.8" fill="#afbef6" />
+            <circle cx="251" cy="136.65" r="1.8" fill="#afbef6" />
+            <circle cx="254" cy="129.55" r="1.8" fill="#afbef6" />
+            <circle cx="242" cy="122.45" r="1.8" fill="#afbef6" />
+            <circle cx="245" cy="104.7" r="1.8" fill="#afbef6" />
+            <circle cx="248" cy="126" r="1.8" fill="#afbef6" />
+            <circle cx="251" cy="136.65" r="1.8" fill="#afbef6" />
+            <circle cx="254" cy="133.1" r="1.8" fill="#afbef6" />
+            <circle cx="248" cy="127.775" r="3.6" fill="#1645fa" />
+            <circle cx="272" cy="136.65" r="1.8" fill="#afbef6" />
+            <circle cx="275" cy="111.8" r="1.8" fill="#afbef6" />
+            <circle cx="278" cy="126" r="1.8" fill="#afbef6" />
+            <circle cx="281" cy="118.9" r="1.8" fill="#afbef6" />
+            <circle cx="284" cy="115.35" r="1.8" fill="#afbef6" />
+            <circle cx="272" cy="101.15" r="1.8" fill="#afbef6" />
+            <circle cx="275" cy="126" r="1.8" fill="#afbef6" />
+            <circle cx="278" cy="133.1" r="1.8" fill="#afbef6" />
+            <circle cx="281" cy="108.25" r="1.8" fill="#afbef6" />
+            <circle cx="284" cy="136.65" r="1.8" fill="#afbef6" />
+            <circle cx="272" cy="104.7" r="1.8" fill="#afbef6" />
+            <circle cx="275" cy="133.1" r="1.8" fill="#afbef6" />
+            <circle cx="278" cy="111.8" r="1.8" fill="#afbef6" />
+            <circle cx="281" cy="136.65" r="1.8" fill="#afbef6" />
+            <circle cx="284" cy="122.45" r="1.8" fill="#afbef6" />
+            <circle cx="272" cy="115.35" r="1.8" fill="#afbef6" />
+            <circle cx="275" cy="94.05" r="1.8" fill="#afbef6" />
+            <circle cx="278" cy="111.8" r="1.8" fill="#afbef6" />
+            <circle cx="281" cy="122.45" r="1.8" fill="#afbef6" />
+            <circle cx="284" cy="129.55" r="1.8" fill="#afbef6" />
+            <circle cx="278" cy="120.675" r="3.6" fill="#1645fa" />
+            <circle cx="302" cy="118.9" r="1.8" fill="#afbef6" />
+            <circle cx="305" cy="86.95" r="1.8" fill="#afbef6" />
+            <circle cx="308" cy="104.7" r="1.8" fill="#afbef6" />
+            <circle cx="311" cy="101.15" r="1.8" fill="#afbef6" />
+            <circle cx="314" cy="90.5" r="1.8" fill="#afbef6" />
+            <circle cx="302" cy="94.05" r="1.8" fill="#afbef6" />
+            <circle cx="305" cy="97.6" r="1.8" fill="#afbef6" />
+            <circle cx="308" cy="118.9" r="1.8" fill="#afbef6" />
+            <circle cx="311" cy="62.1" r="1.8" fill="#afbef6" />
+            <circle cx="314" cy="104.7" r="1.8" fill="#afbef6" />
+            <circle cx="302" cy="79.85" r="1.8" fill="#afbef6" />
+            <circle cx="305" cy="115.35" r="1.8" fill="#afbef6" />
+            <circle cx="308" cy="83.4" r="1.8" fill="#afbef6" />
+            <circle cx="311" cy="118.9" r="1.8" fill="#afbef6" />
+            <circle cx="314" cy="94.05" r="1.8" fill="#afbef6" />
+            <circle cx="302" cy="79.85" r="1.8" fill="#afbef6" />
+            <circle cx="305" cy="51.45" r="1.8" fill="#afbef6" />
+            <circle cx="308" cy="86.95" r="1.8" fill="#afbef6" />
+            <circle cx="311" cy="94.05" r="1.8" fill="#afbef6" />
+            <circle cx="314" cy="104.7" r="1.8" fill="#afbef6" />
+            <circle cx="308" cy="94.05" r="3.6" fill="#1645fa" />
+            <circle cx="332" cy="108.25" r="1.8" fill="#afbef6" />
+            <circle cx="335" cy="65.65" r="1.8" fill="#afbef6" />
+            <circle cx="338" cy="90.5" r="1.8" fill="#afbef6" />
+            <circle cx="341" cy="69.2" r="1.8" fill="#afbef6" />
+            <circle cx="344" cy="97.6" r="1.8" fill="#afbef6" />
+            <circle cx="332" cy="76.3" r="1.8" fill="#afbef6" />
+            <circle cx="335" cy="97.6" r="1.8" fill="#afbef6" />
+            <circle cx="338" cy="97.6" r="1.8" fill="#afbef6" />
+            <circle cx="341" cy="55" r="1.8" fill="#afbef6" />
+            <circle cx="344" cy="90.5" r="1.8" fill="#afbef6" />
+            <circle cx="332" cy="69.2" r="1.8" fill="#afbef6" />
+            <circle cx="335" cy="111.8" r="1.8" fill="#afbef6" />
+            <circle cx="338" cy="83.4" r="1.8" fill="#afbef6" />
+            <circle cx="341" cy="111.8" r="1.8" fill="#afbef6" />
+            <circle cx="344" cy="90.5" r="1.8" fill="#afbef6" />
+            <circle cx="332" cy="94.05" r="1.8" fill="#afbef6" />
+            <circle cx="335" cy="65.65" r="1.8" fill="#afbef6" />
+            <circle cx="338" cy="69.2" r="1.8" fill="#afbef6" />
+            <circle cx="341" cy="104.7" r="1.8" fill="#afbef6" />
+            <circle cx="344" cy="101.15" r="1.8" fill="#afbef6" />
+            <circle cx="338" cy="90.5" r="3.6" fill="#1645fa" />
+            <text x="38" y="218" fill="#59647b" font-size="12" text-anchor="middle" font-weight="450">
+              零动作
+            </text>
+            <text x="345" y="218" fill="#59647b" font-size="12" text-anchor="end" font-weight="450">
+              266,240
+            </text>
+            <circle cx="38" cy="18" r="4" fill="#1645fa" />
+            <text x="49" y="22" fill="#17223b" font-size="12.4" text-anchor="start" font-weight="450">
+              步数中位数
+            </text>
+            <circle cx="203" cy="18" r="4" fill="#afbef6" />
+            <text x="214" y="22" fill="#17223b" font-size="12.4" text-anchor="start" font-weight="450">
+              20 个初态
+            </text>
+          </svg>
+          <figcaption>Humanoid-v4 从站姿出发，浅色点对应每次回放。</figcaption>
+        </figure>
+      </header>
+      <section class="chapter" id="part-1">
+        <h2><span>01 /</span>文件名留下的误会</h2>
+        <div class="prose">
+          <p>
+            我曾把一份现成的 PPO 训练脚本适配到 Apple MPS。脚本从命令行读入环境名，保存路径却始终带着
+            standup。早先我根据目录名和最后一份 PPO_250000.zip
+            描述了训练进度。两者都没有记录机器人是否起身成功。
+          </p>
+          <p>
+            最后一份模型内部记的是 266,240 步。每轮请求 25,000 步，单个环境每批采集 2,048 步，要做满 13
+            批这一轮才结束。十份模型内部的计数都和这套计算吻合。
+          </p>
+          <p class="equation">10 轮 × 13 批 × 2,048 步 = 266,240 步</p>
+          <a class="flow" href="https://stable-baselines3.readthedocs.io/en/v2.6.0/modules/ppo.html"
+            >Stable-Baselines3 的 PPO 采样长度<svg
+              aria-hidden="true"
+              class="icon out-icon"
+              viewBox="0 0 24 24"
+            >
               <path d="M5 19 19 5M6 5h13v13" /></svg
           ></a>
         </div>
-      </header>
-      <figure class="story-figure">
-        <img
-          src="/assets/mujoco.webp"
-          width="1500"
-          height="660"
-          alt="模拟器中多关节身体的概念示意图。"
-        />
-        <figcaption>模拟器中多关节身体的概念示意图。</figcaption>
-      </figure>
-      <article class="story">
-        <h2>可核对的训练节点</h2>
-        <p>
-          任务要求模拟人形机器人从地面起身。我主要修改了本地的设备选择逻辑，让训练能使用 Apple
-          MPS。该次训练留下日志和 PPO_250000.zip 检查点。
-        </p>
-        <p>检查点记录了优化进度。机器人能否持续保持直立，还有待验证。</p>
-        <h2>如何评估</h2>
-        <p>
-          固定检查点和模拟器设置，用记录好的随机种子重复运行。跟踪躯干高度和连续直立时长，就能区分短暂抬起与持续平衡。目前没有经过核实的回放统计。
-        </p>
-      </article>
-      <a class="nav-next" href="/zh/projects/financial-ml/"
-        ><span>下一个项目</span>金融机器学习实验室
-        <svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
+      </section>
+      <section class="chapter" id="part-2">
+        <h2><span>02 /</span>两种起始姿态</h2>
+        <div class="prose">
+          <p>
+            我在 CPU 上按两层各 64 个神经元的 tanh 网络载入策略权重。每步输入 376 个观测值，将 17
+            维动作均值截到环境允许的范围。十个模型和一组零动作基线，在两个环境中分别用种子 0 到 19
+            回放，共 440 个回合。
+          </p>
+          <figure
+            class="exhibit"
+            data-case="humanoid"
+            data-source="/projects/humanoid/series.json"
+            id="inspect"
+          >
+            <div id="conditions"></div>
+            <div id="chart-body"></div>
+            <figcaption id="chart-caption" aria-live="polite">图表设置</figcaption>
+            <noscript>开启 JavaScript 可以调整条件。正文也列出了主要结果。</noscript>
+          </figure>
+          <p>
+            从地面出发，所有回合都持续了 1,000 步。我把 0.80
+            米设成一个便于检查的高度，所有模型都没碰到。最后一个模型的 20
+            个回合里，躯干平均高度的中位数仅 0.089 米。只看是否撑到时间上限，所有策略都会得到一样的评价。
+          </p>
+          <p>
+            从站姿开始，零动作、第一份和最后一份模型的回合步数中位数依次为
+            40、62.5、65。按相同初态配对，最后一份有 13 次坚持得更久，1 次持平，6
+            次更早结束。逐对差值的中位数只有 2 步。训练中段还出现过回落。
+          </p>
+        </div>
+      </section>
+      <section class="chapter" id="part-3">
+        <h2><span>03 /</span>仍然找不到的记录</h2>
+        <div class="prose">
+          <p>
+            最后一份训练缓存里，100 个回合的长度从 19 到 134 步，中位数为
+            68。这条线索让我追加了站姿实验。时长相近无法确认原始环境。我没能找回当时完整的环境参数和包装配置。
+          </p>
+          <p>
+            下面可以下载逐回合记录和回放脚本。零动作基线可以独立运行。复现学到的动作还需要原始权重，这些文件保留在本地。多个初态只检验了同一次训练，无法估计重新训练带来的差异。
+          </p>
+        </div>
+      </section>
+      <section class="chapter resources" id="sources">
+        <h2>数据与资料</h2>
+        <div class="prose">
+          <a class="flow" href="/projects/humanoid/replay/episodes.csv"
+            >地面起步记录 · CSV<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a class="flow" href="https://stable-baselines3.readthedocs.io/en/v2.6.0/modules/ppo.html"
+            >Stable-Baselines3 的 PPO 采样长度<svg
+              aria-hidden="true"
+              class="icon out-icon"
+              viewBox="0 0 24 24"
+            >
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a class="flow" href="/projects/humanoid/replay/balance.csv"
+            >站姿起步记录 · CSV<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a class="flow" href="/projects/humanoid/replay/evaluate.py"
+            >载入策略与高度测量脚本<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a class="flow" href="/projects/humanoid/replay/balance.py"
+            >站姿回放与训练日志核对<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a class="flow" href="/projects/humanoid/replay/requirements.txt"
+            >回放环境依赖<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a
+            class="flow"
+            href="https://github.com/Jitu0110/RLMujoco/tree/e10fc34342925cfe2d03662f6357cd858a65a53b"
+            >原训练项目 · Jitu0110<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a
+            class="flow"
+            href="https://gymnasium.farama.org/v0.29.0/environments/mujoco/humanoid_standup/"
+            >Gymnasium 起身环境 v4<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a class="flow" href="https://gymnasium.farama.org/environments/mujoco/humanoid/"
+            >Gymnasium 人形机器人环境<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a class="flow" href="/projects/humanoid/series.json"
+            >图表数据 · JSON<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a>
+        </div>
+      </section>
+      <a class="nav-next" href="/zh/projects/index-ownership/"
+        ><span>下一篇</span>指数基金持仓与市场结构<svg
+          aria-hidden="true"
+          class="icon right-icon"
+          viewBox="0 0 24 24"
+        >
           <path d="M3 12h18m-7-7 7 7-7 7" /></svg
       ></a>
     </main>

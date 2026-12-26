@@ -25,7 +25,7 @@
       )
         throw new RangeError("Unexpected buffer dimensions");
     }
-    function make(w = 720, h = 432, seed = 148) {
+    function make(w = 720, h = 432, seed = 148, reference = false) {
       const out = new Uint8ClampedArray(w * h);
       check(out, w, h);
       let state = seed >>> 0;
@@ -59,7 +59,9 @@
           }
           out[j * w + i] = Math.max(
             1,
-            base * (0.16 + 0.84 * Math.sqrt(-Math.log(Math.max(noise(), 1e-8)))) + 9 * noise(),
+            reference
+              ? base * (0.16 + (0.84 * Math.sqrt(Math.PI)) / 2) + 4.5
+              : base * (0.16 + 0.84 * Math.sqrt(-Math.log(Math.max(noise(), 1e-8)))) + 9 * noise(),
           );
         }
       return out;

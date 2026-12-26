@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>校园网络工具 · Aibo Ge</title>
+    <meta
+      name="description"
+      content="我写的校园网络工具平时每五分钟检查一次状态。离预计中断还有两小时，就缩短到三十秒。要是预计的中断一直没来，它会继续安排多少次检查？"
+    />
+    <meta name="theme-color" content="#fafaf8" />
+    <link rel="canonical" href="https://albert7519.github.io/zh/projects/campus-network/" />
+    <link rel="alternate" hreflang="en" href="https://albert7519.github.io/projects/campus-network/" />
+    <link
+      rel="alternate"
+      hreflang="zh-CN"
+      href="https://albert7519.github.io/zh/projects/campus-network/"
+    />
+    <meta property="og:title" content="校园网络工具 · Aibo Ge" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://albert7519.github.io/zh/projects/campus-network/" />
+    <meta
+      property="og:description"
+      content="我写的校园网络工具平时每五分钟检查一次状态。离预计中断还有两小时，就缩短到三十秒。要是预计的中断一直没来，它会继续安排多少次检查？"
+    />
+    <meta property="og:image" content="https://albert7519.github.io/assets/share.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="apple-touch-icon" href="/assets/mark.png" />
+    <link rel="icon" href="/assets/aibo.svg" type="image/svg+xml" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/dm-sans.woff2" />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/notes.css" />
+    <script src="/evidence.js" defer></script>
+  </head>
+  <body id="top">
+    <a href="#main" class="skip">跳到正文</a>
+    <header class="topbar frame">
+      <a href="/zh/" aria-label="Aibo Ge" class="identity"
+        ><img alt="" width="34" height="32" src="/assets/aibo.svg" /><span>Aibo Ge</span></a
+      >
+      <nav aria-label="主导航">
+        <a href="/zh/#work" aria-current="page">作品</a><a href="/zh/about/">关于</a
+        ><a href="/zh/archive/">索引</a>
+        <a class="out gh" href="https://github.com/Albert7519" aria-label="GitHub"
+          ><span>GitHub</span
+          ><svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+            <path d="M5 19 19 5M6 5h13v13" /></svg></a
+        ><a
+          href="/projects/campus-network/"
+          hreflang="en"
+          lang="en"
+          class="localize"
+          aria-label="Switch to English"
+          >EN</a
+        >
+      </nav>
+    </header>
+    <main id="main" class="frame reading notes">
+      <a class="back" href="/zh/archive/#campus-network"
+        ><svg aria-hidden="true" class="icon left-icon" viewBox="0 0 24 24">
+          <path d="M21 12H3m7 7-7-7 7-7" /></svg
+        >全部项目</a
+      >
+      <header class="detail">
+        <div class="lead">
+          <p class="eyebrow">校园网络工具 <span> / </span> 实用工具</p>
+          <h1 class="page-title">预计时刻过了以后</h1>
+          <p class="deck">
+            我写的校园网络工具平时每五分钟检查一次状态。离预计中断还有两小时，就缩短到三十秒。要是预计的中断一直没来，它会继续安排多少次检查？
+          </p>
+          <div class="cta-row">
+            <a class="flow" href="#inspect"
+              >查看结果<svg aria-hidden="true" class="icon down-icon" viewBox="0 0 24 24">
+                <path d="M12 3v18m-7-7 7 7 7-7" /></svg></a
+            ><a
+              class="flow"
+              href="https://github.com/Albert7519/TcAutoLogin/blob/9336befcc9c5b83bfc733b73c7b73afc641b4858/interval_manager.py"
+              >计时模块源码<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+                <path d="M5 19 19 5M6 5h13v13" /></svg></a
+            ><a class="flow" href="#sources"
+              >数据与资料<svg aria-hidden="true" class="icon down-icon" viewBox="0 0 24 24">
+                <path d="M12 3v18m-7-7 7 7 7-7" /></svg
+            ></a>
+          </div>
+        </div>
+        <figure class="plate">
+          <svg
+            viewBox="0 0 360 236"
+            role="img"
+            aria-label="预计事件延迟三小时。灰线表示始终五分钟查一次。"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <text x="5" y="26" fill="#59647b" font-size="13" text-anchor="start" font-weight="450">
+              计划检查次数
+            </text>
+            <line x1="38" y1="193" x2="350" y2="193" stroke="#dce1eb" stroke-width="1" />
+            <text x="30" y="197" fill="#59647b" font-size="12" text-anchor="end" font-weight="450">
+              0
+            </text>
+            <line x1="38" y1="144.4" x2="350" y2="144.4" stroke="#dce1eb" stroke-width="1" />
+            <text x="30" y="148.4" fill="#59647b" font-size="12" text-anchor="end" font-weight="450">
+              300
+            </text>
+            <line x1="38" y1="95.8" x2="350" y2="95.8" stroke="#dce1eb" stroke-width="1" />
+            <text x="30" y="99.8" fill="#59647b" font-size="12" text-anchor="end" font-weight="450">
+              600
+            </text>
+            <line x1="38" y1="47.2" x2="350" y2="47.2" stroke="#dce1eb" stroke-width="1" />
+            <text x="30" y="51.2" fill="#59647b" font-size="12" text-anchor="end" font-weight="450">
+              900
+            </text>
+            <polyline
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              fill="none"
+              stroke="#bdc6d7"
+              stroke-width="2"
+              points="38.00,193.00 340.40,140.51"
+            />
+            <polyline
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              fill="none"
+              stroke="#1645fa"
+              stroke-width="2"
+              points="38.00,193.00 284.40,150.23 306.80,111.35"
+            />
+            <polyline
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              fill="none"
+              stroke="#c1470b"
+              stroke-width="2"
+              points="306.80,111.35 340.40,53.03"
+            />
+            <circle cx="284.4" cy="150.232" r="3.5" fill="#1645fa" />
+            <text
+              x="275.4"
+              y="145.232"
+              fill="#1645fa"
+              font-size="13"
+              text-anchor="end"
+              font-weight="450"
+            >
+              264
+            </text>
+            <circle cx="306.8" cy="111.352" r="3.5" fill="#1645fa" />
+            <text
+              x="297.8"
+              y="106.352"
+              fill="#1645fa"
+              font-size="13"
+              text-anchor="end"
+              font-weight="450"
+            >
+              504
+            </text>
+            <circle cx="340.4" cy="53.032" r="3.5" fill="#c1470b" />
+            <text x="331.4" y="48.032" fill="#c1470b" font-size="13" text-anchor="end" font-weight="450">
+              864
+            </text>
+            <text x="38" y="216" fill="#59647b" font-size="13" text-anchor="start" font-weight="450">
+              0 h
+            </text>
+            <text x="284.4" y="216" fill="#59647b" font-size="13" text-anchor="middle" font-weight="450">
+              22 h
+            </text>
+            <text x="340.4" y="216" fill="#59647b" font-size="13" text-anchor="middle" font-weight="450">
+              27 h
+            </text>
+          </svg>
+          <figcaption>预计事件延迟三小时。灰线表示始终五分钟查一次。</figcaption>
+        </figure>
+      </header>
+      <section class="chapter" id="part-1">
+        <h2><span>01 /</span>照着计时器算一天</h2>
+        <div class="prose">
+          <p>
+            计时模块从上一次记录的参考时刻往后推 24 小时。默认前 22 小时每小时查 12
+            次，最后两小时每小时查 120 次。计入起点、不计终点，一天共 504 次。始终五分钟查一次则是 288
+            次。
+          </p>
+          <figure class="exhibit" data-case="campus-network" id="inspect">
+            <div id="conditions"></div>
+            <div id="chart-body"></div>
+            <figcaption id="chart-caption" aria-live="polite">图表设置</figcaption>
+            <noscript>开启 JavaScript 可以调整条件。正文也列出了主要结果。</noscript>
+          </figure>
+        </div>
+      </section>
+      <section class="chapter" id="part-2">
+        <h2><span>02 /</span>迟到时怎么退出</h2>
+        <div class="prose">
+          <p>
+            代码里有两条路径进入高频状态。一条判断预计时刻是否在接下来两小时内，另一条处理预计时刻已过的情况。两条都返回
+            30 秒。只要参考时刻没有更新，每多等一小时就有 120 次计划检查，比常规多 108 次。
+          </p>
+          <p>
+            如果检查间隔固定，状态变化均匀落在两次检查之间，平均等待时间就是间隔的一半，即 150 秒和 15
+            秒。系统调度、休眠和请求耗时都会改变实测值。这里仅模拟时间表，不读取实时网络状态。
+          </p>
+        </div>
+      </section>
+      <section class="chapter" id="part-3">
+        <h2><span>03 /</span>还缺哪种离线测试</h2>
+        <div class="prose">
+          <p>
+            我会拿一组事件时间戳，比较限制高频时长和逐渐恢复常规间隔两种方案。同时看每天检查次数和发现延迟的第
+            95 百分位数。这里没有使用校园网络事件日志，无法从计数推断实测延迟或耗电量。
+          </p>
+        </div>
+      </section>
+      <section class="chapter resources" id="sources">
+        <h2>数据与资料</h2>
+        <div class="prose">
+          <a
+            class="flow"
+            href="https://github.com/Albert7519/TcAutoLogin/blob/9336befcc9c5b83bfc733b73c7b73afc641b4858/interval_manager.py"
+            >计时模块源码<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a>
+        </div>
+      </section>
+      <a class="nav-next" href="/zh/projects/financial-ml/"
+        ><span>下一篇</span>金融机器学习实验室<svg
+          aria-hidden="true"
+          class="icon right-icon"
+          viewBox="0 0 24 24"
+        >
+          <path d="M3 12h18m-7-7 7 7-7 7" /></svg
+      ></a>
+    </main>
+    <footer class="bottom frame">
+      <span>© 2026 Aibo Ge</span>
+      <div>
+        <a class="out" href="https://github.com/Albert7519"
+          >GitHub
+          <svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+            <path d="M5 19 19 5M6 5h13v13" /></svg></a
+        ><a href="#top" class="out"
+          >回到顶部<svg aria-hidden="true" class="icon up-icon" viewBox="0 0 24 24">
+            <path d="M12 21V3m-7 7 7-7 7 7" /></svg
+        ></a>
+      </div>
+    </footer>
+  </body>
+</html>

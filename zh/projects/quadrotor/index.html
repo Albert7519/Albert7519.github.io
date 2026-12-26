@@ -6,7 +6,7 @@
     <title>四旋翼与地面站 · Aibo Ge</title>
     <meta
       name="description"
-      content="高中时，我和同学一起做了一架四旋翼。为了分清是硬件问题还是消息读错了，我编写了一个可以直接查看串口通信的 Windows 地面站。"
+      content="2022 至 2023 年，我和同学一起做了一架四旋翼，我负责 C# Windows 地面站。现在回看串口接收代码，最想先改的是它统计字节数的方式。"
     />
     <meta name="theme-color" content="#fafaf8" />
     <link rel="canonical" href="https://albert7519.github.io/zh/projects/quadrotor/" />
@@ -17,7 +17,7 @@
     <meta property="og:url" content="https://albert7519.github.io/zh/projects/quadrotor/" />
     <meta
       property="og:description"
-      content="高中时，我和同学一起做了一架四旋翼。为了分清是硬件问题还是消息读错了，我编写了一个可以直接查看串口通信的 Windows 地面站。"
+      content="2022 至 2023 年，我和同学一起做了一架四旋翼，我负责 C# Windows 地面站。现在回看串口接收代码，最想先改的是它统计字节数的方式。"
     />
     <meta property="og:image" content="https://albert7519.github.io/assets/covers/quadrotor.webp" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -25,6 +25,9 @@
     <link rel="icon" href="/assets/aibo.svg" type="image/svg+xml" />
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/dm-sans.woff2" />
     <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/notes.css" />
+    <script src="/projects/quadrotor/bytes.js" defer></script>
+    <script src="/evidence.js" defer></script>
   </head>
   <body id="top">
     <a href="#main" class="skip">跳到正文</a>
@@ -49,52 +52,194 @@
         >
       </nav>
     </header>
-    <main id="main" class="frame reading">
-      <a class="back" href="/zh/#work"
+    <main id="main" class="frame reading notes">
+      <a class="back" href="/zh/archive/#quadrotor"
         ><svg aria-hidden="true" class="icon left-icon" viewBox="0 0 24 24">
           <path d="M21 12H3m7 7-7-7 7-7" /></svg
-        >返回作品</a
+        >全部项目</a
       >
       <header class="detail">
-        <p class="eyebrow">项目记录 &nbsp;/&nbsp; 嵌入式系统</p>
-        <h1 class="page-title">四旋翼与地面站</h1>
-        <p class="deck">
-          高中时，我和同学一起做了一架四旋翼。为了分清是硬件问题还是消息读错了，我编写了一个可以直接查看串口通信的
-          Windows 地面站。
-        </p>
-        <div class="cta-row">
-          <a class="flow" href="https://github.com/Albert7519/Quadrotor-UAV-upper-compute"
-            >地面站源码<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
-              <path d="M5 19 19 5M6 5h13v13" /></svg></a
-          ><a class="flow" href="https://github.com/Yurodidon/Quadrotor-UAV"
-            >团队机载端仓库<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+        <div class="lead">
+          <p class="eyebrow">四旋翼与地面站 <span> / </span> 嵌入式系统</p>
+          <h1 class="page-title">一条报文在哪里结束？</h1>
+          <p class="deck">
+            2022 至 2023 年，我和同学一起做了一架四旋翼，我负责 C# Windows
+            地面站。现在回看串口接收代码，最想先改的是它统计字节数的方式。
+          </p>
+          <div class="cta-row">
+            <a class="flow" href="#inspect"
+              >查看结果<svg aria-hidden="true" class="icon down-icon" viewBox="0 0 24 24">
+                <path d="M12 3v18m-7-7 7 7 7-7" /></svg></a
+            ><a
+              class="flow"
+              href="https://github.com/Albert7519/Quadrotor-UAV-upper-compute/blob/e6325440b6643099ceb816508ff2c7b8ba9aa96c/%E4%B8%8A%E4%BD%8D%E6%9C%BA2/Form1.cs"
+              >C# 接收代码<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+                <path d="M5 19 19 5M6 5h13v13" /></svg></a
+            ><a class="flow" href="#sources"
+              >数据与资料<svg aria-hidden="true" class="icon down-icon" viewBox="0 0 24 24">
+                <path d="M12 3v18m-7-7 7 7 7-7" /></svg
+            ></a>
+          </div>
+        </div>
+        <figure class="plate">
+          <svg
+            viewBox="0 0 360 236"
+            role="img"
+            aria-label="蓝色标出示例数据中两个字节组成的行尾。"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <text x="4" y="22" fill="#59647b" font-size="13" text-anchor="start" font-weight="450">
+              每次读取字节数
+            </text>
+            <text x="351" y="22" fill="#1645fa" font-size="16" text-anchor="end" font-weight="450">
+              5
+            </text>
+            <rect x="4" y="43" width="43" height="43" rx="3" fill="#eaedf0" />
+            <text x="25.5" y="70" fill="#17223b" font-size="17" text-anchor="middle" font-weight="450">
+              5A
+            </text>
+            <rect x="53" y="43" width="43" height="43" rx="3" fill="#eaedf0" />
+            <text x="74.5" y="70" fill="#17223b" font-size="17" text-anchor="middle" font-weight="450">
+              3D
+            </text>
+            <rect x="102" y="43" width="43" height="43" rx="3" fill="#eaedf0" />
+            <text x="123.5" y="70" fill="#17223b" font-size="17" text-anchor="middle" font-weight="450">
+              31
+            </text>
+            <rect x="151" y="43" width="43" height="43" rx="3" fill="#eaedf0" />
+            <text x="172.5" y="70" fill="#17223b" font-size="17" text-anchor="middle" font-weight="450">
+              32
+            </text>
+            <rect x="200" y="43" width="43" height="43" rx="3" fill="#e6ecff" />
+            <text x="221.5" y="70" fill="#1645fa" font-size="17" text-anchor="middle" font-weight="450">
+              0D
+            </text>
+            <rect x="4" y="98" width="43" height="43" rx="3" fill="#e6ecff" />
+            <text x="25.5" y="125" fill="#1645fa" font-size="17" text-anchor="middle" font-weight="450">
+              0A
+            </text>
+            <rect x="53" y="98" width="43" height="43" rx="3" fill="#eaedf0" />
+            <text x="74.5" y="125" fill="#17223b" font-size="17" text-anchor="middle" font-weight="450">
+              5A
+            </text>
+            <rect x="102" y="98" width="43" height="43" rx="3" fill="#eaedf0" />
+            <text x="123.5" y="125" fill="#17223b" font-size="17" text-anchor="middle" font-weight="450">
+              3D
+            </text>
+            <rect x="151" y="98" width="43" height="43" rx="3" fill="#eaedf0" />
+            <text x="172.5" y="125" fill="#17223b" font-size="17" text-anchor="middle" font-weight="450">
+              31
+            </text>
+            <rect x="200" y="98" width="43" height="43" rx="3" fill="#eaedf0" />
+            <text x="221.5" y="125" fill="#17223b" font-size="17" text-anchor="middle" font-weight="450">
+              33
+            </text>
+            <rect x="4" y="153" width="43" height="43" rx="3" fill="#e6ecff" />
+            <text x="25.5" y="180" fill="#1645fa" font-size="17" text-anchor="middle" font-weight="450">
+              0D
+            </text>
+            <rect x="53" y="153" width="43" height="43" rx="3" fill="#e6ecff" />
+            <text x="74.5" y="180" fill="#1645fa" font-size="17" text-anchor="middle" font-weight="450">
+              0A
+            </text>
+            <text x="272" y="72" fill="#59647b" font-size="18" text-anchor="start" font-weight="450">
+              …
+            </text>
+            <text x="272" y="126" fill="#1645fa" font-size="17" text-anchor="start" font-weight="450">
+              Z=12
+            </text>
+            <text x="272" y="181" fill="#1645fa" font-size="17" text-anchor="start" font-weight="450">
+              Z=13
+            </text>
+          </svg>
+          <figcaption>蓝色标出示例数据中两个字节组成的行尾。</figcaption>
+        </figure>
+      </header>
+      <section class="chapter" id="part-1">
+        <h2><span>01 /</span>串口关闭时的界面</h2>
+        <div class="prose">
+          <p>
+            操作人员能选串口、波特率，也能在文本和十六进制之间切换。文本分支调用
+            ReadExisting。十六进制分支根据 BytesToRead 分配缓冲区，调用
+            Read，再把缓冲区逐个位置格式化为补零的十六进制值。
+          </p>
+          <figure class="story-figure">
+            <img
+              src="/assets/ground-station.webp"
+              width="841"
+              height="511"
+              alt="根据公开源码呈现的 Windows 窗口，串口处于关闭状态。"
+            />
+            <figcaption>根据公开源码呈现的 Windows 窗口，串口处于关闭状态。</figcaption>
+          </figure>
+          <p>
+            Read
+            的返回值才是实际读到的字节数。原处理函数没有用这个返回值。如果只填满了一部分缓冲区，未写入的位置也可能显示成零。这个风险来自代码检查，手头没有飞行日志能证明它实际发生过。
+          </p>
+          <a
+            class="flow"
+            href="https://learn.microsoft.com/en-us/dotnet/api/system.io.ports.serialport.read?view=netframework-4.8.1"
+            >微软 SerialPort.Read 说明<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
               <path d="M5 19 19 5M6 5h13v13" /></svg
           ></a>
         </div>
-      </header>
-      <figure class="story-figure">
-        <img src="/assets/quadrotor.webp" width="1500" height="660" alt="机架与中央控制器概念图" />
-        <figcaption>机架与中央控制器概念图</figcaption>
-      </figure>
-      <article class="story">
-        <h2>地面站能看到什么</h2>
-        <p>
-          这个项目始于 2022 年，持续到 2023 年。团队仓库记录了机载端的工作。我负责的 C#
-          程序可以选择串口和波特率，并以文本或十六进制查看接收到的字节。
-        </p>
-        <p>
-          遇到异常消息时，切换显示方式有助于排查编码和分帧问题。下图根据公开源码渲染，串口处于关闭状态。
-        </p>
-        <figure class="story-figure">
-          <img src="/assets/ground-station.webp" width="841" height="511" alt="串口关闭时的地面站。" />
-          <figcaption>串口关闭时的地面站。</figcaption>
-        </figure>
-        <h2>还缺少的证据</h2>
-        <p>这张空闲状态的界面图展示了可用控件。要评估飞行表现，还需要时间对齐的飞行器和地面站日志。</p>
-      </article>
-      <a class="nav-next" href="/zh/projects/document-extraction/"
-        ><span>下一个项目</span>本地文档字段提取
-        <svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
+      </section>
+      <section class="chapter" id="part-2">
+        <h2><span>02 /</span>分两次才收到的行尾</h2>
+        <div class="prose">
+          <p>
+            就算计数正确，单条报文也可能分几次到达，或者一次读到两条。为了单独观察这件事，我虚构了一个仪器，依次发送
+            ASCII 文本 Z=12 与 Z=13，每行后面跟着回车和换行。
+          </p>
+          <figure class="exhibit" data-case="quadrotor" id="inspect">
+            <div id="conditions"></div>
+            <div id="chart-body"></div>
+            <figcaption id="chart-caption" aria-live="polite">图表设置</figcaption>
+            <noscript>开启 JavaScript 可以调整条件。正文也列出了主要结果。</noscript>
+          </figure>
+          <p>
+            每次读 5 字节，第一块结尾是 0D。第二块开头的 0A
+            到达后，第一行才完整。剩下的字节继续保留到下一个行尾。测试覆盖了从 1 到 12
+            的所有固定分块大小。
+          </p>
+        </div>
+      </section>
+      <section class="chapter" id="part-3">
+        <h2><span>03 /</span>要复查一次真实飞行</h2>
+        <div class="prose">
+          <p>
+            这个样例只检验分帧。复查真实飞行还需要机载端的实际报文格式、时钟对齐的发送与接收日志，以及识别丢帧和重复帧的办法。空闲界面能说明有哪些控件，无法据此判断飞机飞得怎样。
+          </p>
+        </div>
+      </section>
+      <section class="chapter resources" id="sources">
+        <h2>数据与资料</h2>
+        <div class="prose">
+          <a
+            class="flow"
+            href="https://github.com/Albert7519/Quadrotor-UAV-upper-compute/blob/e6325440b6643099ceb816508ff2c7b8ba9aa96c/%E4%B8%8A%E4%BD%8D%E6%9C%BA2/Form1.cs"
+            >C# 接收代码<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a
+            class="flow"
+            href="https://learn.microsoft.com/en-us/dotnet/api/system.io.ports.serialport.read?view=netframework-4.8.1"
+            >微软 SerialPort.Read 说明<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a class="flow" href="https://github.com/Yurodidon/Quadrotor-UAV"
+            >团队机载端仓库<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a class="flow" href="/projects/quadrotor/bytes.js"
+            >分帧示例代码<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a>
+        </div>
+      </section>
+      <a class="nav-next" href="/zh/projects/excel-matching/"
+        ><span>下一篇</span>Excel 模糊匹配<svg
+          aria-hidden="true"
+          class="icon right-icon"
+          viewBox="0 0 24 24"
+        >
           <path d="M3 12h18m-7-7 7 7-7 7" /></svg
       ></a>
     </main>

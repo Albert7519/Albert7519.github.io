@@ -6,7 +6,7 @@
     <title>模型选择稳定性 · Aibo Ge</title>
     <meta
       name="description"
-      content="在同一组 480 个合成样本上比较四种分类器。12 次划分里，RBF SVM 赢了 10 次，极端随机树赢了 2 次。拖动滑块查看排名，也可以展开下方的五折嵌套验证结果。"
+      content="同一批合成样本换 12 次划分，有两次冠军换了人。我更想知道的是，如果为选模型花五倍的训练量，新样本上的预测能好多少？"
     />
     <meta name="theme-color" content="#fafaf8" />
     <link rel="canonical" href="https://albert7519.github.io/zh/projects/model-selection/" />
@@ -21,7 +21,7 @@
     <meta property="og:url" content="https://albert7519.github.io/zh/projects/model-selection/" />
     <meta
       property="og:description"
-      content="在同一组 480 个合成样本上比较四种分类器。12 次划分里，RBF SVM 赢了 10 次，极端随机树赢了 2 次。拖动滑块查看排名，也可以展开下方的五折嵌套验证结果。"
+      content="同一批合成样本换 12 次划分，有两次冠军换了人。我更想知道的是，如果为选模型花五倍的训练量，新样本上的预测能好多少？"
     />
     <meta
       property="og:image"
@@ -33,6 +33,8 @@
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/dm-sans.woff2" />
     <link rel="stylesheet" href="/style.css" />
     <link rel="stylesheet" href="/lab.css" />
+    <link rel="stylesheet" href="/notes.css" />
+    <script src="/evidence.js" defer></script>
     <script src="/zh/projects/model-selection/demo.js" defer></script>
   </head>
   <body id="top">
@@ -58,101 +60,259 @@
         >
       </nav>
     </header>
-    <main id="main" class="frame reading">
-      <a class="back" href="/zh/#work"
+    <main id="main" class="frame reading notes">
+      <a class="back" href="/zh/archive/#model-selection"
         ><svg aria-hidden="true" class="icon left-icon" viewBox="0 0 24 24">
           <path d="M21 12H3m7 7-7-7 7-7" /></svg
-        >返回作品</a
+        >全部项目</a
       >
       <header class="detail">
-        <p class="eyebrow">模型选择稳定性 &nbsp;/&nbsp; 机器学习</p>
-        <h1 class="page-title">换一次数据划分，冠军会变吗？</h1>
-        <p class="deck">
-          在同一组 480 个合成样本上比较四种分类器。12 次划分里，RBF SVM 赢了 10 次，极端随机树赢了 2
-          次。拖动滑块查看排名，也可以展开下方的五折嵌套验证结果。
-        </p>
-        <div class="cta-row">
-          <a class="flow" href="https://github.com/Albert7519/split-stability-lab"
-            >查看源码<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+        <div class="lead">
+          <p class="eyebrow">模型选择稳定性 <span> / </span> 机器学习</p>
+          <h1 class="page-title">多训练 48 次，值得吗？</h1>
+          <p class="deck">
+            同一批合成样本换 12
+            次划分，有两次冠军换了人。我更想知道的是，如果为选模型花五倍的训练量，新样本上的预测能好多少？
+          </p>
+          <div class="cta-row">
+            <a class="flow" href="#inspect"
+              >查看结果<svg aria-hidden="true" class="icon down-icon" viewBox="0 0 24 24">
+                <path d="M12 3v18m-7-7 7 7 7-7" /></svg></a
+            ><a class="flow" href="#demo"
+              >动手试试<svg aria-hidden="true" class="icon down-icon" viewBox="0 0 24 24">
+                <path d="M12 3v18m-7-7 7 7 7-7" /></svg></a
+            ><a class="flow" href="https://github.com/Albert7519/split-stability-lab"
+              >项目仓库<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+                <path d="M5 19 19 5M6 5h13v13" /></svg></a
+            ><a class="flow" href="#sources"
+              >数据与资料<svg aria-hidden="true" class="icon down-icon" viewBox="0 0 24 24">
+                <path d="M12 3v18m-7-7 7 7 7-7" /></svg
+            ></a>
+          </div>
+        </div>
+        <figure class="plate">
+          <svg
+            viewBox="0 0 360 236"
+            role="img"
+            aria-label="每一条是一项任务，按五次划分带来的提升排序。"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <text x="4" y="20" fill="#59647b" font-size="13" text-anchor="start" font-weight="450">
+              测试集 AP 差值
+            </text>
+            <text x="356" y="20" fill="#59647b" font-size="13" text-anchor="end" font-weight="450">
+              32 个任务
+            </text>
+            <line x1="2" y1="48.9" x2="358" y2="48.9" stroke="#dce1eb" stroke-width="1" />
+            <line x1="2" y1="109.45" x2="358" y2="109.45" stroke="#dce1eb" stroke-width="1" />
+            <line x1="2" y1="170" x2="358" y2="170" stroke="#bdc6d7" stroke-width="1" />
+            <line x1="2" y1="204.6" x2="358" y2="204.6" stroke="#dce1eb" stroke-width="1" />
+            <rect x="3" y="40.795" width="7" height="129.205" rx="1" fill="#1645fa" />
+            <rect x="14.18" y="76.5575" width="7" height="93.4425" rx="1" fill="#1645fa" />
+            <rect x="25.36" y="122.785" width="7" height="47.2152" rx="1" fill="#1645fa" />
+            <rect x="36.54" y="132.18" width="7" height="37.8195" rx="1" fill="#1645fa" />
+            <rect x="47.72" y="159.61" width="7" height="10.3904" rx="1" fill="#1645fa" />
+            <rect x="58.9" y="160.089" width="7" height="9.91117" rx="1" fill="#1645fa" />
+            <rect x="70.08" y="169" width="7" height="3" rx="1" fill="#7e889d" />
+            <rect x="81.26" y="169" width="7" height="3" rx="1" fill="#7e889d" />
+            <rect x="92.44" y="169" width="7" height="3" rx="1" fill="#7e889d" />
+            <rect x="103.62" y="169" width="7" height="3" rx="1" fill="#7e889d" />
+            <rect x="114.8" y="169" width="7" height="3" rx="1" fill="#7e889d" />
+            <rect x="125.98" y="169" width="7" height="3" rx="1" fill="#7e889d" />
+            <rect x="137.16" y="169" width="7" height="3" rx="1" fill="#7e889d" />
+            <rect x="148.34" y="169" width="7" height="3" rx="1" fill="#7e889d" />
+            <rect x="159.52" y="169" width="7" height="3" rx="1" fill="#7e889d" />
+            <rect x="170.7" y="169" width="7" height="3" rx="1" fill="#7e889d" />
+            <rect x="181.88" y="169" width="7" height="3" rx="1" fill="#7e889d" />
+            <rect x="193.06" y="169" width="7" height="3" rx="1" fill="#7e889d" />
+            <rect x="204.24" y="169" width="7" height="3" rx="1" fill="#7e889d" />
+            <rect x="215.42" y="169" width="7" height="3" rx="1" fill="#7e889d" />
+            <rect x="226.6" y="169" width="7" height="3" rx="1" fill="#7e889d" />
+            <rect x="237.78" y="169" width="7" height="3" rx="1" fill="#7e889d" />
+            <rect x="248.96" y="169" width="7" height="3" rx="1" fill="#7e889d" />
+            <rect x="260.14" y="169" width="7" height="3" rx="1" fill="#7e889d" />
+            <rect x="271.32" y="169" width="7" height="3" rx="1" fill="#7e889d" />
+            <rect x="282.5" y="169" width="7" height="3" rx="1" fill="#7e889d" />
+            <rect x="293.68" y="169" width="7" height="3" rx="1" fill="#7e889d" />
+            <rect x="304.86" y="169" width="7" height="3" rx="1" fill="#7e889d" />
+            <rect x="316.04" y="169" width="7" height="3" rx="1" fill="#7e889d" />
+            <rect x="327.22" y="169" width="7" height="3" rx="1" fill="#7e889d" />
+            <rect x="338.4" y="169" width="7" height="15.2967" rx="1" fill="#c1470b" />
+            <rect x="349.58" y="169" width="7" height="21.4503" rx="1" fill="#c1470b" />
+            <text x="20" y="44" fill="#1645fa" font-size="13" text-anchor="start" font-weight="450">
+              +0.0747
+            </text>
+            <text x="341" y="214" fill="#c1470b" font-size="13" text-anchor="end" font-weight="450">
+              −0.0124
+            </text>
+            <text x="191" y="155" fill="#59647b" font-size="13" text-anchor="middle" font-weight="450">
+              24 次平局
+            </text>
+          </svg>
+          <figcaption>每一条是一项任务，按五次划分带来的提升排序。</figcaption>
+        </figure>
+      </header>
+      <section class="chapter" id="part-1">
+        <h2><span>01 /</span>两套选择，共用一次考试</h2>
+        <div class="prose">
+          <p>
+            每个任务一次生成 960 个样本，随机封存一半。其余 480 个样本交给逻辑回归、RBF
+            SVM、随机森林和极端随机树四条固定流程。预处理只在每一折的训练部分拟合。
+          </p>
+          <p>
+            一套规则按一次三折验证的均值排名，另一套取五次三折验证的平均值，其中包含第一次。最后重训之前，分别需要训练
+            12 次和 60 次。两套选择都用同一份封存样本计算平均精确率（AP），它概括了精确率随召回率的变化。
+          </p>
+          <figure
+            class="exhibit"
+            data-case="model-selection"
+            data-source="/projects/model-selection/series.json"
+            id="inspect"
+          >
+            <div id="conditions"></div>
+            <div id="chart-body"></div>
+            <figcaption id="chart-caption" aria-live="polite">图表设置</figcaption>
+            <noscript>开启 JavaScript 可以调整条件。正文也列出了主要结果。</noscript>
+          </figure>
+        </div>
+      </section>
+      <section class="chapter" id="part-2">
+        <h2><span>02 /</span>分歧比看起来少</h2>
+        <div class="prose">
+          <p>
+            有 18 个任务出现过不同的单次冠军，但做完平均后只有 8 个任务改变选择。6 次进步，2 次退步，24
+            次完全相同。任务 30032 从 SVM 改选极端随机树，AP 提高 0.0747。任务 30010
+            从随机森林改选极端随机树，AP 反而少了 0.0124。
+          </p>
+          <p>
+            最大的两次收益加起来约占总净收益的四分之三。这两个例子是在看到分数后选出的。全部任务的平均 AP
+            从 0.80333 提高到 0.80859，配对差为 0.00526，标准误为 0.00303。直接固定用
+            SVM，省去筛选训练，平均也有 0.80282。
+          </p>
+          <p>
+            对这一类生成数据，我会保留固定 SVM 作为基线。今后比较新的选择方法时，也会一起给出 32
+            个配对差值。类别比例或者候选模型变了，计算成本是否值得也会变。
+          </p>
+          <a class="flow" href="https://github.com/Albert7519/split-stability-lab/blob/main/paired.py"
+            >生成与配对比较代码<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
               <path d="M5 19 19 5M6 5h13v13" /></svg
           ></a>
         </div>
-      </header>
-      <article class="lab">
-        <noscript>请启用 JavaScript 运行交互实验。</noscript>
-        <section aria-labelledby="s1" class="experiment-box">
-          <div class="topline">
-            <h2 id="s1">不同划分下的模型排名</h2>
-            <span class="stamp" id="context"></span>
-          </div>
-          <div class="surface">
-            <div class="visual">
-              <p class="cap">内层各折平均精确率（AP）的均值 · 越高越好</p>
-              <div id="ranking"></div>
-              <p class="small" id="axis"></p>
-            </div>
-            <div class="dash">
-              <div class="wide">
-                <label for="seed">划分种子 <output id="current"></output></label>
-                <input id="seed" max="111" min="100" step="1" type="range" value="100" />
-              </div>
-              <div class="wide">
-                <p class="label">12 次划分中的胜出次数</p>
-                <p class="small" id="counts"></p>
-              </div>
-              <p class="note wide" id="info"></p>
-            </div>
-          </div>
-          <div aria-live="polite" class="metrics">
-            <div><span>最高 AP</span><strong id="winning"></strong></div>
-            <div><span>领先第二名</span><strong id="lead"></strong></div>
-            <div><span>外层汇总 AP</span><strong id="outer"></strong></div>
-          </div>
-        </section>
-        <p class="explain" id="caption"></p>
-        <div class="notes">
-          <section>
-            <h2>换种子会改变什么？</h2>
-            <p>
-              固定样本、特征和模型设置。不同的划分会改变模型在训练中看到的样本。当模型得分接近时，排名可能互换。统计胜出次数能揭示单次排名看不到的差异。
-            </p>
-          </section>
-          <section>
-            <h2>为什么有两种 AP？</h2>
-            <p>
-              排名使用选择模型时各验证折 AP
-              的平均值。外层得分汇总了五折中每次留出的样本预测，衡量完整选择流程的表现。查看其他内层划分时，这项分数保持不变。
-            </p>
-          </section>
+      </section>
+      <section class="chapter" id="part-3">
+        <h2><span>03 /</span>回到最初的 480 个样本</h2>
+        <div class="prose">
+          <p>
+            下面的实验固定数据，只改划分。RBF SVM 赢了 10 次，极端随机树赢了 2 次。12
+            次划分反复用到同一批样本。展开嵌套验证，可以看到单独负责评分的外层。
+          </p>
         </div>
-        <details>
-          <summary>查看五个外层测试折</summary>
-          <p>
-            同一组 480
-            个合成样本含有缺失特征。每个外层训练集都用三折验证在四类模型中重新选择。中位数填补和标准化都在各自的训练折内拟合。下表列出外层每折的选择结果。
-          </p>
-          <div class="tablebox">
-            <table>
-              <thead>
-                <tr>
-                  <th>折</th>
-                  <th>选中模型</th>
-                  <th>样本数</th>
-                  <th>AP</th>
-                </tr>
-              </thead>
-              <tbody id="audit"></tbody>
-            </table>
+      </section>
+      <div class="pilot" id="demo">
+        <article class="lab">
+          <noscript>请启用 JavaScript 运行交互实验。</noscript>
+          <section aria-labelledby="s1" class="experiment-box">
+            <div class="topline">
+              <h2 id="s1">不同划分下的模型排名</h2>
+              <span class="stamp" id="context"></span>
+            </div>
+            <div class="surface">
+              <div class="visual">
+                <p class="cap">内层各折平均精确率（AP）的均值 · 越高越好</p>
+                <div id="ranking"></div>
+                <p class="small" id="axis"></p>
+              </div>
+              <div class="dash">
+                <div class="wide">
+                  <label for="seed">划分种子 <output id="current"></output></label>
+                  <input id="seed" max="111" min="100" step="1" type="range" value="100" />
+                </div>
+                <div class="wide">
+                  <p class="label">12 次划分中的胜出次数</p>
+                  <p class="small" id="counts"></p>
+                </div>
+                <p class="note wide" id="info"></p>
+              </div>
+            </div>
+            <div aria-live="polite" class="metrics">
+              <div><span>最高 AP</span><strong id="winning"></strong></div>
+              <div><span>领先第二名</span><strong id="lead"></strong></div>
+              <div><span>外层汇总 AP</span><strong id="outer"></strong></div>
+            </div>
+          </section>
+          <p class="explain" id="caption"></p>
+          <div class="notes">
+            <section>
+              <h2>换种子会改变什么？</h2>
+              <p>
+                固定样本、特征和模型设置。不同的划分会改变模型在训练中看到的样本。当模型得分接近时，排名可能互换。统计胜出次数能揭示单次排名看不到的差异。
+              </p>
+            </section>
+            <section>
+              <h2>为什么有两种 AP？</h2>
+              <p>
+                排名使用选择模型时各验证折 AP
+                的平均值。外层得分汇总了五折中每次留出的样本预测，衡量完整选择流程的表现。查看其他内层划分时，这项分数保持不变。
+              </p>
+            </section>
           </div>
-          <p>
-            12 次排名使用相同的样本，结果彼此相关。要判断选择流程在新数据上的效果，还需要新的独立样本。
+          <details>
+            <summary>查看五个外层测试折</summary>
+            <p>
+              同一组 480
+              个合成样本含有缺失特征。每个外层训练集都用三折验证在四类模型中重新选择。中位数填补和标准化都在各自的训练折内拟合。下表列出外层每折的选择结果。
+            </p>
+            <div class="tablebox">
+              <table>
+                <thead>
+                  <tr>
+                    <th>折</th>
+                    <th>选中模型</th>
+                    <th>样本数</th>
+                    <th>AP</th>
+                  </tr>
+                </thead>
+                <tbody id="audit"></tbody>
+              </table>
+            </div>
+            <p>
+              12 次排名使用相同的样本，结果彼此相关。要判断选择流程在新数据上的效果，还需要新的独立样本。
+            </p>
+          </details>
+          <p class="credit">
+            Aibo Ge · 独立模拟实验。样本和标签均由本地程序生成。 交互版由 AI 辅助开发。
           </p>
-        </details>
-        <p class="credit">Aibo Ge · 独立模拟实验。样本和标签均由本地程序生成。 交互版由 AI 辅助开发。</p>
-      </article>
-      <a class="nav-next" href="/zh/projects/quadrotor/"
-        ><span>下一个项目</span>四旋翼与地面站
-        <svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
+        </article>
+      </div>
+      <section class="chapter resources" id="sources">
+        <h2>数据与资料</h2>
+        <div class="prose">
+          <a class="flow" href="https://github.com/Albert7519/split-stability-lab"
+            >源码与复现说明<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a class="flow" href="https://github.com/Albert7519/split-stability-lab/blob/main/paired.py"
+            >生成与配对比较代码<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a class="flow" href="https://github.com/Albert7519/split-stability-lab/blob/main/paired.json"
+            >所有分数与各划分冠军<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a
+            class="flow"
+            href="https://scikit-learn.org/stable/auto_examples/model_selection/plot_nested_cross_validation_iris.html"
+            >scikit-learn 嵌套验证示例<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a class="flow" href="/projects/model-selection/series.json"
+            >图表数据 · JSON<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a>
+        </div>
+      </section>
+      <a class="nav-next" href="/zh/projects/tile-coverage/"
+        ><span>下一篇</span>周期图案采样<svg
+          aria-hidden="true"
+          class="icon right-icon"
+          viewBox="0 0 24 24"
+        >
           <path d="M3 12h18m-7-7 7 7-7 7" /></svg
       ></a>
     </main>

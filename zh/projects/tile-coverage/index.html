@@ -6,7 +6,7 @@
     <title>周期图案采样 · Aibo Ge</title>
     <meta
       name="description"
-      content="在一张不断重复的图案上，固定每次采样的间距可能会漏掉大部分位置。把步长从 3 调到 5，观察覆盖率如何变化。"
+      content="扫描器在周期图案上采样 144 次。步长为 3 时，128 次落在已经看过的位置。假如硬件固定了步长，只移动起点能把遗漏的格子找回来吗？"
     />
     <meta name="theme-color" content="#fafaf8" />
     <link rel="canonical" href="https://albert7519.github.io/zh/projects/tile-coverage/" />
@@ -21,7 +21,7 @@
     <meta property="og:url" content="https://albert7519.github.io/zh/projects/tile-coverage/" />
     <meta
       property="og:description"
-      content="在一张不断重复的图案上，固定每次采样的间距可能会漏掉大部分位置。把步长从 3 调到 5，观察覆盖率如何变化。"
+      content="扫描器在周期图案上采样 144 次。步长为 3 时，128 次落在已经看过的位置。假如硬件固定了步长，只移动起点能把遗漏的格子找回来吗？"
     />
     <meta property="og:image" content="https://albert7519.github.io/assets/covers/tile-coverage.webp" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -30,6 +30,9 @@
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/dm-sans.woff2" />
     <link rel="stylesheet" href="/style.css" />
     <link rel="stylesheet" href="/lab.css" />
+    <link rel="stylesheet" href="/notes.css" />
+    <script src="/projects/tile-coverage/phases.js" defer></script>
+    <script src="/evidence.js" defer></script>
     <script src="/zh/projects/tile-coverage/demo.js" defer></script>
   </head>
   <body id="top">
@@ -55,104 +58,352 @@
         >
       </nav>
     </header>
-    <main id="main" class="frame reading">
-      <a class="back" href="/zh/#work"
+    <main id="main" class="frame reading notes">
+      <a class="back" href="/zh/archive/#tile-coverage"
         ><svg aria-hidden="true" class="icon left-icon" viewBox="0 0 24 24">
           <path d="M21 12H3m7 7-7-7 7-7" /></svg
-        >返回作品</a
+        >全部项目</a
       >
       <header class="detail">
-        <p class="eyebrow">周期图案采样 &nbsp;/&nbsp; 空间采样</p>
-        <h1 class="page-title">采样 144 次，为什么只看到 16 个位置？</h1>
-        <p class="deck">
-          在一张不断重复的图案上，固定每次采样的间距可能会漏掉大部分位置。把步长从 3 调到
-          5，观察覆盖率如何变化。
-        </p>
-        <div class="cta-row">
+        <div class="lead">
+          <p class="eyebrow">周期图案采样 <span> / </span> 空间采样</p>
+          <h1 class="page-title">一块 12 × 12 的图案，九个起点</h1>
+          <p class="deck">
+            扫描器在周期图案上采样 144 次。步长为 3 时，128
+            次落在已经看过的位置。假如硬件固定了步长，只移动起点能把遗漏的格子找回来吗？
+          </p>
+          <div class="cta-row">
+            <a class="flow" href="#inspect"
+              >查看结果<svg aria-hidden="true" class="icon down-icon" viewBox="0 0 24 24">
+                <path d="M12 3v18m-7-7 7 7 7-7" /></svg></a
+            ><a class="flow" href="#demo"
+              >动手试试<svg aria-hidden="true" class="icon down-icon" viewBox="0 0 24 24">
+                <path d="M12 3v18m-7-7 7 7 7-7" /></svg></a
+            ><a class="flow" href="https://github.com/Albert7519/tile-coverage-lab"
+              >项目仓库<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+                <path d="M5 19 19 5M6 5h13v13" /></svg></a
+            ><a class="flow" href="#sources"
+              >数据与资料<svg aria-hidden="true" class="icon down-icon" viewBox="0 0 24 24">
+                <path d="M12 3v18m-7-7 7 7 7-7" /></svg
+            ></a>
+          </div>
+        </div>
+        <figure class="plate">
+          <svg
+            viewBox="0 0 360 236"
+            role="img"
+            aria-label="一个 12 × 12 的周期。由深到浅依次标出新增的可达位置。"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <rect x="7" y="17" width="14" height="14" rx="1.4" fill="#1645fa" />
+            <rect x="24" y="17" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="41" y="17" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="58" y="17" width="14" height="14" rx="1.4" fill="#1645fa" />
+            <rect x="75" y="17" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="92" y="17" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="109" y="17" width="14" height="14" rx="1.4" fill="#1645fa" />
+            <rect x="126" y="17" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="143" y="17" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="160" y="17" width="14" height="14" rx="1.4" fill="#1645fa" />
+            <rect x="177" y="17" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="194" y="17" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="7" y="34" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="24" y="34" width="14" height="14" rx="1.4" fill="#9aafff" />
+            <rect x="41" y="34" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="58" y="34" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="75" y="34" width="14" height="14" rx="1.4" fill="#9aafff" />
+            <rect x="92" y="34" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="109" y="34" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="126" y="34" width="14" height="14" rx="1.4" fill="#9aafff" />
+            <rect x="143" y="34" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="160" y="34" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="177" y="34" width="14" height="14" rx="1.4" fill="#9aafff" />
+            <rect x="194" y="34" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="7" y="51" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="24" y="51" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="41" y="51" width="14" height="14" rx="1.4" fill="#9aafff" />
+            <rect x="58" y="51" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="75" y="51" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="92" y="51" width="14" height="14" rx="1.4" fill="#9aafff" />
+            <rect x="109" y="51" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="126" y="51" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="143" y="51" width="14" height="14" rx="1.4" fill="#9aafff" />
+            <rect x="160" y="51" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="177" y="51" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="194" y="51" width="14" height="14" rx="1.4" fill="#9aafff" />
+            <rect x="7" y="68" width="14" height="14" rx="1.4" fill="#1645fa" />
+            <rect x="24" y="68" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="41" y="68" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="58" y="68" width="14" height="14" rx="1.4" fill="#1645fa" />
+            <rect x="75" y="68" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="92" y="68" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="109" y="68" width="14" height="14" rx="1.4" fill="#1645fa" />
+            <rect x="126" y="68" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="143" y="68" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="160" y="68" width="14" height="14" rx="1.4" fill="#1645fa" />
+            <rect x="177" y="68" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="194" y="68" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="7" y="85" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="24" y="85" width="14" height="14" rx="1.4" fill="#9aafff" />
+            <rect x="41" y="85" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="58" y="85" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="75" y="85" width="14" height="14" rx="1.4" fill="#9aafff" />
+            <rect x="92" y="85" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="109" y="85" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="126" y="85" width="14" height="14" rx="1.4" fill="#9aafff" />
+            <rect x="143" y="85" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="160" y="85" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="177" y="85" width="14" height="14" rx="1.4" fill="#9aafff" />
+            <rect x="194" y="85" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="7" y="102" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="24" y="102" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="41" y="102" width="14" height="14" rx="1.4" fill="#9aafff" />
+            <rect x="58" y="102" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="75" y="102" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="92" y="102" width="14" height="14" rx="1.4" fill="#9aafff" />
+            <rect x="109" y="102" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="126" y="102" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="143" y="102" width="14" height="14" rx="1.4" fill="#9aafff" />
+            <rect x="160" y="102" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="177" y="102" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="194" y="102" width="14" height="14" rx="1.4" fill="#9aafff" />
+            <rect x="7" y="119" width="14" height="14" rx="1.4" fill="#1645fa" />
+            <rect x="24" y="119" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="41" y="119" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="58" y="119" width="14" height="14" rx="1.4" fill="#1645fa" />
+            <rect x="75" y="119" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="92" y="119" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="109" y="119" width="14" height="14" rx="1.4" fill="#1645fa" />
+            <rect x="126" y="119" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="143" y="119" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="160" y="119" width="14" height="14" rx="1.4" fill="#1645fa" />
+            <rect x="177" y="119" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="194" y="119" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="7" y="136" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="24" y="136" width="14" height="14" rx="1.4" fill="#9aafff" />
+            <rect x="41" y="136" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="58" y="136" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="75" y="136" width="14" height="14" rx="1.4" fill="#9aafff" />
+            <rect x="92" y="136" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="109" y="136" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="126" y="136" width="14" height="14" rx="1.4" fill="#9aafff" />
+            <rect x="143" y="136" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="160" y="136" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="177" y="136" width="14" height="14" rx="1.4" fill="#9aafff" />
+            <rect x="194" y="136" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="7" y="153" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="24" y="153" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="41" y="153" width="14" height="14" rx="1.4" fill="#9aafff" />
+            <rect x="58" y="153" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="75" y="153" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="92" y="153" width="14" height="14" rx="1.4" fill="#9aafff" />
+            <rect x="109" y="153" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="126" y="153" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="143" y="153" width="14" height="14" rx="1.4" fill="#9aafff" />
+            <rect x="160" y="153" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="177" y="153" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="194" y="153" width="14" height="14" rx="1.4" fill="#9aafff" />
+            <rect x="7" y="170" width="14" height="14" rx="1.4" fill="#1645fa" />
+            <rect x="24" y="170" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="41" y="170" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="58" y="170" width="14" height="14" rx="1.4" fill="#1645fa" />
+            <rect x="75" y="170" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="92" y="170" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="109" y="170" width="14" height="14" rx="1.4" fill="#1645fa" />
+            <rect x="126" y="170" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="143" y="170" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="160" y="170" width="14" height="14" rx="1.4" fill="#1645fa" />
+            <rect x="177" y="170" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="194" y="170" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="7" y="187" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="24" y="187" width="14" height="14" rx="1.4" fill="#9aafff" />
+            <rect x="41" y="187" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="58" y="187" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="75" y="187" width="14" height="14" rx="1.4" fill="#9aafff" />
+            <rect x="92" y="187" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="109" y="187" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="126" y="187" width="14" height="14" rx="1.4" fill="#9aafff" />
+            <rect x="143" y="187" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="160" y="187" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="177" y="187" width="14" height="14" rx="1.4" fill="#9aafff" />
+            <rect x="194" y="187" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="7" y="204" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="24" y="204" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="41" y="204" width="14" height="14" rx="1.4" fill="#9aafff" />
+            <rect x="58" y="204" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="75" y="204" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="92" y="204" width="14" height="14" rx="1.4" fill="#9aafff" />
+            <rect x="109" y="204" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="126" y="204" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="143" y="204" width="14" height="14" rx="1.4" fill="#9aafff" />
+            <rect x="160" y="204" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="177" y="204" width="14" height="14" rx="1.4" fill="#dce3f4" />
+            <rect x="194" y="204" width="14" height="14" rx="1.4" fill="#9aafff" />
+            <text x="246" y="40" fill="#59647b" font-size="13" text-anchor="start" font-weight="450">
+              重复
+            </text>
+            <text x="246" y="68" fill="#1645fa" font-size="24" text-anchor="start" font-weight="550">
+              16
+            </text>
+            <text x="246" y="107" fill="#59647b" font-size="13" text-anchor="start" font-weight="450">
+              对角移动
+            </text>
+            <text x="246" y="135" fill="#526dc6" font-size="24" text-anchor="start" font-weight="550">
+              48
+            </text>
+            <text x="246" y="174" fill="#59647b" font-size="13" text-anchor="start" font-weight="450">
+              双轴移动
+            </text>
+            <text x="246" y="202" fill="#59647b" font-size="24" text-anchor="start" font-weight="550">
+              144
+            </text>
+          </svg>
+          <figcaption>一个 12 × 12 的周期。由深到浅依次标出新增的可达位置。</figcaption>
+        </figure>
+      </header>
+      <section class="chapter" id="part-1">
+        <h2><span>01 /</span>同样花 144 次采样</h2>
+        <div class="prose">
+          <p>
+            把预算分成九轮，每轮扫 4 × 4
+            个点。第一种方案每轮从原点开始。第二种每轮沿两轴同时挪一格。最后一种让两个轴独立地取
+            0、1、2，遍历所有起点组合。
+          </p>
+          <figure class="exhibit" data-case="tile-coverage" id="inspect">
+            <div id="conditions"></div>
+            <div id="chart-body"></div>
+            <figcaption id="chart-caption" aria-live="polite">图表设置</figcaption>
+            <noscript>开启 JavaScript 可以调整条件。正文也列出了主要结果。</noscript>
+          </figure>
+          <p>
+            对角方案仍漏掉三分之二。比如点 (1, 0) 永远到不了。因为每个起点的横纵坐标除以 3
+            余数相同，随后每一步都保持这个关系。扫到第九轮，访问的依然是早已见过的一类格子。
+          </p>
+        </div>
+      </section>
+      <section class="chapter" id="part-2">
+        <h2><span>02 /</span>画图前先算一遍</h2>
+        <div class="prose">
+          <p>
+            从零开始依次走到 0、3、6、9，再回到零。一般地，周期为 p，步长为 s。要回到原点，k 倍的 s 得被
+            p 整除。约掉最大公约数 d，第一次回到起点需要 p/d 步。
+          </p>
+          <p class="equation">L = p / gcd(p, s)　·　格子数 = min(行数, L) × min(列数, L)</p>
+          <p>
+            一轮完整扫描覆盖一对余数类，共有 d² 对。把 d² 种起点各用一遍，每种花 (p/d)² 个点，刚好把 p²
+            个格子各扫一次。测试枚举了 12 个步长、6 种轮次和 3 种移动方式，共 216 种安排。
+          </p>
+          <p>
+            这套计算假设方形周期已知，起点能精确落在整数位置，移动起点没有代价。如果实际扫描器每次重新定位都费时，还要把这部分时间算进去。
+          </p>
+        </div>
+      </section>
+      <section class="chapter" id="part-3">
+        <h2><span>03 /</span>只扫一轮</h2>
+        <div class="prose">
+          <p>把步长换成 5，单轴就能走遍 12 个位置。此时移动起点只会改变顺序，覆盖数保持不变。</p>
+        </div>
+      </section>
+      <div class="pilot" id="demo">
+        <article class="lab">
+          <noscript>请启用 JavaScript 运行交互实验。</noscript>
+          <section aria-labelledby="sampling" class="experiment-box">
+            <div class="topline">
+              <h2 id="sampling">采样网格与图案覆盖</h2>
+              <span class="stamp">12 × 12 周期图案</span>
+            </div>
+            <div class="surface">
+              <div class="visual">
+                <svg
+                  aria-label="周期图案的采样位置"
+                  class="plot"
+                  id="pattern"
+                  role="img"
+                  viewbox="0 0 640 280"
+                ></svg>
+                <p class="cap">
+                  <span class="green">■ 新位置</span>   <span class="yellow">■ 重复</span>□ 未观察
+                </p>
+              </div>
+              <div class="dash">
+                <div class="wide">
+                  <label for="shape">行数 × 列数 </label
+                  ><select id="shape">
+                    <option value="12">12 × 12</option>
+                    <option value="9">9 × 16</option>
+                    <option value="6">6 × 24</option>
+                    <option value="4">4 × 36</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="step">步长 <output id="stride"></output></label
+                  ><input id="step" max="12" min="1" type="range" value="3" />
+                </div>
+                <div>
+                  <label for="origin">起点 <output id="shift"></output></label
+                  ><input id="origin" max="11" min="0" type="range" value="0" />
+                </div>
+                <button class="wide" id="reset">重置网格</button>
+              </div>
+            </div>
+            <div aria-live="polite" class="metrics">
+              <div><span>不同位置</span><strong id="unique"></strong></div>
+              <div><span>重复采样</span><strong id="duplicates"></strong></div>
+              <div><span>覆盖率</span><strong id="share"></strong></div>
+            </div>
+          </section>
+          <p class="explain" id="conclusion"></p>
+          <div class="notes">
+            <section>
+              <h2>步长改变了什么？</h2>
+              <p>
+                从 0 出发，步长为 3 时，单轴依次经过 0、3、6、9，然后回到原点。两个轴各有 4
+                个取值，组合起来只有 16 个位置。将步长调到 5，重复之前会遍历整条轴。
+              </p>
+            </section>
+            <section>
+              <h2>平移网格有什么影响？</h2>
+              <p>
+                把起点移动一格。采到的位置总数不变，但能看到图案的另一个子集。周期过短时，即使采样很多次也可能错过整片区域。
+              </p>
+            </section>
+          </div>
+          <details>
+            <summary>计数规则与假设</summary>
+            <p>
+              周期为 p、步长为 s 时，每隔 L = p / gcd(p, s) 步重复一次。r 行 c 列的网格能看到 min(r, L) ×
+              min(c, L)
+              个位置。这里假设点采样、整数平移和严格周期图案。计数只反映覆盖情况，无法判断重建质量。
+            </p>
+          </details>
+          <p class="credit">
+            Aibo Ge · 独立的几何采样实验。图案和统计结果均在浏览器内生成。 交互版由 AI 辅助开发。
+          </p>
+        </article>
+      </div>
+      <section class="chapter resources" id="sources">
+        <h2>数据与资料</h2>
+        <div class="prose">
           <a class="flow" href="https://github.com/Albert7519/tile-coverage-lab"
-            >查看源码<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+            >源码与复现说明<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a class="flow" href="https://github.com/Albert7519/tile-coverage-lab/blob/main/phases.js"
+            >起点安排算法<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a
+            class="flow"
+            href="https://github.com/Albert7519/tile-coverage-lab/blob/main/phases.test.js"
+            >枚举测试<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
               <path d="M5 19 19 5M6 5h13v13" /></svg
           ></a>
         </div>
-      </header>
-      <article class="lab">
-        <noscript>请启用 JavaScript 运行交互实验。</noscript>
-        <section aria-labelledby="sampling" class="experiment-box">
-          <div class="topline">
-            <h2 id="sampling">采样网格与图案覆盖</h2>
-            <span class="stamp">12 × 12 周期图案</span>
-          </div>
-          <div class="surface">
-            <div class="visual">
-              <svg
-                aria-label="周期图案的采样位置"
-                class="plot"
-                id="pattern"
-                role="img"
-                viewbox="0 0 640 280"
-              ></svg>
-              <p class="cap">
-                <span class="green">■ 新位置</span>   <span class="yellow">■ 重复</span>□ 未观察
-              </p>
-            </div>
-            <div class="dash">
-              <div class="wide">
-                <label for="shape">行数 × 列数 </label
-                ><select id="shape">
-                  <option value="12">12 × 12</option>
-                  <option value="9">9 × 16</option>
-                  <option value="6">6 × 24</option>
-                  <option value="4">4 × 36</option>
-                </select>
-              </div>
-              <div>
-                <label for="step">步长 <output id="stride"></output></label
-                ><input id="step" max="12" min="1" type="range" value="3" />
-              </div>
-              <div>
-                <label for="origin">起点 <output id="shift"></output></label
-                ><input id="origin" max="11" min="0" type="range" value="0" />
-              </div>
-              <button class="wide" id="reset">重置网格</button>
-            </div>
-          </div>
-          <div aria-live="polite" class="metrics">
-            <div><span>不同位置</span><strong id="unique"></strong></div>
-            <div><span>重复采样</span><strong id="duplicates"></strong></div>
-            <div><span>覆盖率</span><strong id="share"></strong></div>
-          </div>
-        </section>
-        <p class="explain" id="conclusion"></p>
-        <div class="notes">
-          <section>
-            <h2>步长改变了什么？</h2>
-            <p>
-              从 0 出发，步长为 3 时，单轴依次经过 0、3、6、9，然后回到原点。两个轴各有 4
-              个取值，组合起来只有 16 个位置。将步长调到 5，重复之前会遍历整条轴。
-            </p>
-          </section>
-          <section>
-            <h2>平移网格有什么影响？</h2>
-            <p>
-              把起点移动一格。采到的位置总数不变，但能看到图案的另一个子集。周期过短时，即使采样很多次也可能错过整片区域。
-            </p>
-          </section>
-        </div>
-        <details>
-          <summary>计数规则与假设</summary>
-          <p>
-            周期为 p、步长为 s 时，每隔 L = p / gcd(p, s) 步重复一次。r 行 c 列的网格能看到 min(r, L) ×
-            min(c, L)
-            个位置。这里假设点采样、整数平移和严格周期图案。计数只反映覆盖情况，无法判断重建质量。
-          </p>
-        </details>
-        <p class="credit">
-          Aibo Ge · 独立的几何采样实验。图案和统计结果均在浏览器内生成。 交互版由 AI 辅助开发。
-        </p>
-      </article>
-      <a class="nav-next" href="/zh/projects/sonovision/"
-        ><span>下一个项目</span>SonoVision 图像对照
-        <svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
+      </section>
+      <a class="nav-next" href="/zh/projects/humanoid/"
+        ><span>下一篇</span>MuJoCo 模型复查<svg
+          aria-hidden="true"
+          class="icon right-icon"
+          viewBox="0 0 24 24"
+        >
           <path d="M3 12h18m-7-7 7 7-7 7" /></svg
       ></a>
     </main>

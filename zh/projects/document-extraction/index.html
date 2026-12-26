@@ -6,7 +6,7 @@
     <title>本地文档字段提取 · Aibo Ge</title>
     <meta
       name="description"
-      content="我做了两种文档结构化工具。一种可以边读文档边修订字段模板，另一种通过队列处理耗时的多页任务。"
+      content="第二页写着 120 元，第三页写着 98 元。我的批处理程序会留下 120。三页按六种不同顺序返回，结果都一样。哪怕最后一页的 98 元才是更正后的金额。"
     />
     <meta name="theme-color" content="#fafaf8" />
     <link rel="canonical" href="https://albert7519.github.io/zh/projects/document-extraction/" />
@@ -25,14 +25,20 @@
     <meta property="og:url" content="https://albert7519.github.io/zh/projects/document-extraction/" />
     <meta
       property="og:description"
-      content="我做了两种文档结构化工具。一种可以边读文档边修订字段模板，另一种通过队列处理耗时的多页任务。"
+      content="第二页写着 120 元，第三页写着 98 元。我的批处理程序会留下 120。三页按六种不同顺序返回，结果都一样。哪怕最后一页的 98 元才是更正后的金额。"
     />
-    <meta property="og:image" content="https://albert7519.github.io/assets/share.png" />
+    <meta
+      property="og:image"
+      content="https://albert7519.github.io/assets/covers/document-extraction.webp"
+    />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="apple-touch-icon" href="/assets/mark.png" />
     <link rel="icon" href="/assets/aibo.svg" type="image/svg+xml" />
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/dm-sans.woff2" />
     <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/notes.css" />
+    <script src="/projects/document-extraction/reconcile.js" defer></script>
+    <script src="/evidence.js" defer></script>
   </head>
   <body id="top">
     <a href="#main" class="skip">跳到正文</a>
@@ -57,55 +63,205 @@
         >
       </nav>
     </header>
-    <main id="main" class="frame reading">
-      <a class="back" href="/zh/#work"
+    <main id="main" class="frame reading notes">
+      <a class="back" href="/zh/archive/#document-extraction"
         ><svg aria-hidden="true" class="icon left-icon" viewBox="0 0 24 24">
           <path d="M21 12H3m7 7-7-7 7-7" /></svg
-        >返回作品</a
+        >全部项目</a
       >
       <header class="detail">
-        <p class="eyebrow">项目记录 &nbsp;/&nbsp; 多模态系统</p>
-        <h1 class="page-title">本地文档字段提取</h1>
-        <p class="deck">
-          我做了两种文档结构化工具。一种可以边读文档边修订字段模板，另一种通过队列处理耗时的多页任务。
-        </p>
-        <div class="cta-row">
-          <a class="flow" href="https://github.com/Albert7519/LightVLMInvoice"
-            >异步处理源码<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
-              <path d="M5 19 19 5M6 5h13v13" /></svg></a
-          ><a class="flow" href="https://github.com/Albert7519/LocalLlmOcr"
-            >本地模板编辑器<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+        <div class="lead">
+          <p class="eyebrow">本地文档字段提取 <span> / </span> 多模态系统</p>
+          <h1 class="page-title">同一张发票，两个总额</h1>
+          <p class="deck">
+            第二页写着 120 元，第三页写着 98 元。我的批处理程序会留下
+            120。三页按六种不同顺序返回，结果都一样。哪怕最后一页的 98 元才是更正后的金额。
+          </p>
+          <div class="cta-row">
+            <a class="flow" href="#inspect"
+              >查看结果<svg aria-hidden="true" class="icon down-icon" viewBox="0 0 24 24">
+                <path d="M12 3v18m-7-7 7 7 7-7" /></svg></a
+            ><a
+              class="flow"
+              href="https://github.com/Albert7519/LightVLMInvoice/blob/3a6da8daf547f23a351d0ea398bfa1b39443aa47/backend/tasks.py"
+              >原始合并代码<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+                <path d="M5 19 19 5M6 5h13v13" /></svg></a
+            ><a class="flow" href="#sources"
+              >数据与资料<svg aria-hidden="true" class="icon down-icon" viewBox="0 0 24 24">
+                <path d="M12 3v18m-7-7 7 7 7-7" /></svg
+            ></a>
+          </div>
+        </div>
+        <figure class="plate">
+          <svg
+            viewBox="0 0 360 236"
+            role="img"
+            aria-label="虚构票据 A-407，按原文顺序排列的三页。"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <rect x="4" y="19" width="107" height="147" rx="3" fill="#e3e6ea" />
+            <rect x="5" y="20" width="105" height="145" rx="2" fill="white" />
+            <text x="14" y="42" fill="#17223b" font-size="13" text-anchor="start" font-weight="450">
+              A-407
+            </text>
+            <text x="100" y="42" fill="#59647b" font-size="12" text-anchor="end" font-weight="450">
+              01
+            </text>
+            <rect x="14" y="56" width="55" height="3" rx="0" fill="#dce1eb" />
+            <rect x="14" y="67" width="87" height="3" rx="0" fill="#dce1eb" />
+            <rect x="14" y="78" width="87" height="3" rx="0" fill="#dce1eb" />
+            <rect x="14" y="89" width="55" height="3" rx="0" fill="#dce1eb" />
+            <rect x="14" y="100" width="87" height="3" rx="0" fill="#dce1eb" />
+            <line
+              x1="14"
+              y1="121"
+              x2="100"
+              y2="121"
+              stroke="#bdc6d7"
+              stroke-width="1"
+              stroke-dasharray="3 2"
+            />
+            <text x="100" y="146" fill="#59647b" font-size="16" text-anchor="end" font-weight="450">
+              —
+            </text>
+            <rect x="124" y="19" width="107" height="147" rx="3" fill="#e3e6ea" />
+            <rect x="125" y="20" width="105" height="145" rx="2" fill="white" />
+            <text x="134" y="42" fill="#17223b" font-size="13" text-anchor="start" font-weight="450">
+              A-407
+            </text>
+            <text x="220" y="42" fill="#59647b" font-size="12" text-anchor="end" font-weight="450">
+              02
+            </text>
+            <rect x="134" y="56" width="55" height="3" rx="0" fill="#dce1eb" />
+            <rect x="134" y="67" width="87" height="3" rx="0" fill="#dce1eb" />
+            <rect x="134" y="78" width="87" height="3" rx="0" fill="#dce1eb" />
+            <rect x="134" y="89" width="55" height="3" rx="0" fill="#dce1eb" />
+            <rect x="134" y="100" width="87" height="3" rx="0" fill="#dce1eb" />
+            <line
+              x1="134"
+              y1="121"
+              x2="220"
+              y2="121"
+              stroke="#bdc6d7"
+              stroke-width="1"
+              stroke-dasharray="3 2"
+            />
+            <text x="220" y="146" fill="#1645fa" font-size="16" text-anchor="end" font-weight="450">
+              120.00
+            </text>
+            <rect x="244" y="19" width="107" height="147" rx="3" fill="#e3e6ea" />
+            <rect x="245" y="20" width="105" height="145" rx="2" fill="white" />
+            <text x="254" y="42" fill="#17223b" font-size="13" text-anchor="start" font-weight="450">
+              A-407
+            </text>
+            <text x="340" y="42" fill="#59647b" font-size="12" text-anchor="end" font-weight="450">
+              03
+            </text>
+            <rect x="254" y="56" width="55" height="3" rx="0" fill="#dce1eb" />
+            <rect x="254" y="67" width="87" height="3" rx="0" fill="#dce1eb" />
+            <rect x="254" y="78" width="87" height="3" rx="0" fill="#dce1eb" />
+            <rect x="254" y="89" width="55" height="3" rx="0" fill="#dce1eb" />
+            <rect x="254" y="100" width="87" height="3" rx="0" fill="#dce1eb" />
+            <line
+              x1="254"
+              y1="121"
+              x2="340"
+              y2="121"
+              stroke="#bdc6d7"
+              stroke-width="1"
+              stroke-dasharray="3 2"
+            />
+            <text x="340" y="146" fill="#c1470b" font-size="16" text-anchor="end" font-weight="450">
+              98.00
+            </text>
+            <line x1="177" y1="169" x2="177" y2="192" stroke="#1645fa" stroke-width="1.5" />
+            <line x1="297" y1="169" x2="297" y2="192" stroke="#c1470b" stroke-width="1.5" />
+            <line x1="177" y1="192" x2="297" y2="192" stroke="#59647b" stroke-width="1" />
+            <text x="237" y="217" fill="#17223b" font-size="13" text-anchor="middle" font-weight="450">
+              两种总额
+            </text>
+          </svg>
+          <figcaption>虚构票据 A-407，按原文顺序排列的三页。</figcaption>
+        </figure>
+      </header>
+      <section class="chapter" id="part-1">
+        <h2><span>01 /</span>较小的金额去了哪里</h2>
+        <div class="prose">
+          <p>
+            我做过两种字段提取工具。LocalLlmOcr 把文档和可编辑的字段定义放在 Streamlit
+            里，用户能改完再交给 Qwen-VL 试一次。LightVLMInvoice 用 FastAPI 接收文件，通过 Celery
+            排队。处理文件时用线程池并发处理各页，默认 5 个工作线程。
+          </p>
+          <p>
+            页面陆续完成时，进度从 30% 走到
+            90%。即使某一页抛了异常，计数也会往前。随后程序恢复页序，按票号分组，追加明细，补齐空字段。遇到两个总额时保留较大的值。前一页是小计时这样做有道理，但遇到向下更正就会丢掉正确金额。
+          </p>
+          <a
+            class="flow"
+            href="https://github.com/Albert7519/LightVLMInvoice/blob/3a6da8daf547f23a351d0ea398bfa1b39443aa47/backend/tasks.py"
+            >原始合并代码<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
               <path d="M5 19 19 5M6 5h13v13" /></svg
           ></a>
         </div>
-      </header>
-      <figure class="story-figure">
-        <img
-          src="/assets/extraction.webp"
-          width="1500"
-          height="660"
-          alt="从示例文档中提取结构化记录的流程。"
-        />
-        <figcaption>从示例文档中提取结构化记录的流程。</figcaption>
-      </figure>
-      <article class="story">
-        <h2>逐份检查文档</h2>
-        <p>
-          本地 Streamlit
-          应用把可编辑的字段清单放在文档旁边。视觉语言模型给出候选值，用户可以检查结果、修改定义、重新运行，再导出记录。
-        </p>
-        <p>
-          较长的任务分为上传、推理和导出三个环节。FastAPI 接收任务，Celery
-          工作进程逐页处理。浏览器查询进度，完成后提供表格。
-        </p>
-        <h2>评估边界</h2>
-        <p>
-          两个实现展示了人如何参与提取过程。要比较不同类型文档的识别质量，还需标注字段，并制定一致的匹配标准。
-        </p>
-      </article>
-      <a class="nav-next" href="/zh/projects/index-ownership/"
-        ><span>下一个项目</span>指数基金持仓与市场结构
-        <svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
+      </section>
+      <section class="chapter" id="part-2">
+        <h2><span>02 /</span>更值得担心的情况</h2>
+        <div class="prose">
+          <p>
+            我单独取出原合并代码，用虚构记录测试。将最后一页改为 160
+            美元，合并结果保留了先出现的人民币币种，却把金额换成
+            160。六种完成顺序都得到这个组合。测试过程没有用真实发票。
+          </p>
+          <p>
+            下面是针对一份文件只含一张发票的复核方案。切换票据样本，可以看到哪些情况需要暂缓导出。这个方案在浏览器中单独运行，尚未接入原来的后台任务。
+          </p>
+          <figure class="exhibit" data-case="document-extraction" id="inspect">
+            <div id="conditions"></div>
+            <div id="chart-body"></div>
+            <figcaption id="chart-caption" aria-live="polite">图表设置</figcaption>
+            <noscript>开启 JavaScript 可以调整条件。正文也列出了主要结果。</noscript>
+          </figure>
+        </div>
+      </section>
+      <section class="chapter" id="part-3">
+        <h2><span>03 /</span>自动导出的边界</h2>
+        <div class="prose">
+          <p>
+            每个预期页码都必须恰好出现一次，所有页面都成功，供应商、票号和币种也要一致。金额用最小货币单位的整数表示，忽略空值后只能有一个不同的总额。这样既允许封面没有总额，也能把冲突留给能看原文的人。
+          </p>
+          <p>
+            两次读错成相同数字仍然能通过，重复明细也可能漏网。真要评估提取质量，我会分开标注文档原文位置和最终发票字段，同时报告自动导出的错误率以及转人工比例。目前的测试只覆盖合并与复核。
+          </p>
+        </div>
+      </section>
+      <section class="chapter resources" id="sources">
+        <h2>数据与资料</h2>
+        <div class="prose">
+          <a
+            class="flow"
+            href="https://github.com/Albert7519/LightVLMInvoice/blob/3a6da8daf547f23a351d0ea398bfa1b39443aa47/backend/tasks.py"
+            >原始合并代码<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a class="flow" href="https://github.com/Albert7519/LocalLlmOcr"
+            >交互提取工具<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a class="flow" href="/projects/document-extraction/reconcile.js"
+            >复核方案代码<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a
+            class="flow"
+            href="https://github.com/Albert7519/Albert7519.github.io/blob/main/tests/notes.test.js"
+            >虚构样本测试<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a>
+        </div>
+      </section>
+      <a class="nav-next" href="/zh/projects/retail/"
+        ><span>下一篇</span>生鲜补货模拟器<svg
+          aria-hidden="true"
+          class="icon right-icon"
+          viewBox="0 0 24 24"
+        >
           <path d="M3 12h18m-7-7 7 7-7 7" /></svg
       ></a>
     </main>

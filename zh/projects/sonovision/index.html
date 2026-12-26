@@ -6,7 +6,7 @@
     <title>SonoVision 图像对照 · Aibo Ge</title>
     <meta
       name="description"
-      content="更平滑的图像可能会掩盖细小边界。拖动分隔线对比同一区域，再把两幅图与滤波参数一起导出。图像中的每个像素都来自程序生成的测试图。"
+      content="合成图像左侧圆环附近的窄带只占扇区的 0.67%。我把那里的像素单独拿出来评分，误差最低的平滑半径从 4 像素变成了 1 像素。"
     />
     <meta name="theme-color" content="#fafaf8" />
     <link rel="canonical" href="https://albert7519.github.io/zh/projects/sonovision/" />
@@ -17,7 +17,7 @@
     <meta property="og:url" content="https://albert7519.github.io/zh/projects/sonovision/" />
     <meta
       property="og:description"
-      content="更平滑的图像可能会掩盖细小边界。拖动分隔线对比同一区域，再把两幅图与滤波参数一起导出。图像中的每个像素都来自程序生成的测试图。"
+      content="合成图像左侧圆环附近的窄带只占扇区的 0.67%。我把那里的像素单独拿出来评分，误差最低的平滑半径从 4 像素变成了 1 像素。"
     />
     <meta property="og:image" content="https://albert7519.github.io/assets/covers/sonovision.webp" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -26,6 +26,8 @@
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/dm-sans.woff2" />
     <link rel="stylesheet" href="/style.css" />
     <link rel="stylesheet" href="/lab.css" />
+    <link rel="stylesheet" href="/notes.css" />
+    <script src="/evidence.js" defer></script>
     <script src="/zh/projects/sonovision/demo.js" defer></script>
   </head>
   <body id="top">
@@ -51,122 +53,340 @@
         >
       </nav>
     </header>
-    <main id="main" class="frame reading">
-      <a class="back" href="/zh/#work"
+    <main id="main" class="frame reading notes">
+      <a class="back" href="/zh/archive/#sonovision"
         ><svg aria-hidden="true" class="icon left-icon" viewBox="0 0 24 24">
           <path d="M21 12H3m7 7-7-7 7-7" /></svg
-        >返回作品</a
+        >全部项目</a
       >
       <header class="detail">
-        <p class="eyebrow">SonoVision 图像对照 &nbsp;/&nbsp; 图像处理</p>
-        <h1 class="page-title">去掉噪声，也去掉了什么？</h1>
-        <p class="deck">
-          更平滑的图像可能会掩盖细小边界。拖动分隔线对比同一区域，再把两幅图与滤波参数一起导出。图像中的每个像素都来自程序生成的测试图。
-        </p>
-        <div class="cta-row">
-          <a class="flow" href="https://github.com/Albert7519/sonovision-review"
-            >查看源码<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+        <div class="lead">
+          <p class="eyebrow">SonoVision 图像对照 <span> / </span> 图像处理</p>
+          <h1 class="page-title">被平均掉的 1,113 个像素</h1>
+          <p class="deck">
+            合成图像左侧圆环附近的窄带只占扇区的
+            0.67%。我把那里的像素单独拿出来评分，误差最低的平滑半径从 4 像素变成了 1 像素。
+          </p>
+          <div class="cta-row">
+            <a class="flow" href="#inspect"
+              >查看结果<svg aria-hidden="true" class="icon down-icon" viewBox="0 0 24 24">
+                <path d="M12 3v18m-7-7 7 7 7-7" /></svg></a
+            ><a class="flow" href="#demo"
+              >动手试试<svg aria-hidden="true" class="icon down-icon" viewBox="0 0 24 24">
+                <path d="M12 3v18m-7-7 7 7 7-7" /></svg></a
+            ><a class="flow" href="https://github.com/Albert7519/sonovision-review"
+              >项目仓库<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+                <path d="M5 19 19 5M6 5h13v13" /></svg></a
+            ><a class="flow" href="#sources"
+              >数据与资料<svg aria-hidden="true" class="icon down-icon" viewBox="0 0 24 24">
+                <path d="M12 3v18m-7-7 7 7 7-7" /></svg
+            ></a>
+          </div>
+        </div>
+        <figure class="plate">
+          <svg
+            viewBox="0 0 360 236"
+            role="img"
+            aria-label="横轴为滤波半径，纵轴为平均 RMSE。空心点标出三个最低值。"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <line x1="32" y1="195" x2="350" y2="195" stroke="#dce1eb" stroke-width="1" />
+            <text x="23" y="200" fill="#59647b" font-size="12" text-anchor="end" font-weight="450">
+              0
+            </text>
+            <line x1="32" y1="158" x2="350" y2="158" stroke="#dce1eb" stroke-width="1" />
+            <text x="23" y="163" fill="#59647b" font-size="12" text-anchor="end" font-weight="450">
+              10
+            </text>
+            <line x1="32" y1="121" x2="350" y2="121" stroke="#dce1eb" stroke-width="1" />
+            <text x="23" y="126" fill="#59647b" font-size="12" text-anchor="end" font-weight="450">
+              20
+            </text>
+            <line x1="32" y1="84" x2="350" y2="84" stroke="#dce1eb" stroke-width="1" />
+            <text x="23" y="89" fill="#59647b" font-size="12" text-anchor="end" font-weight="450">
+              30
+            </text>
+            <line x1="32" y1="47" x2="350" y2="47" stroke="#dce1eb" stroke-width="1" />
+            <text x="23" y="52" fill="#59647b" font-size="12" text-anchor="end" font-weight="450">
+              40
+            </text>
+            <circle cx="40" cy="17" r="4" fill="#1645fa" />
+            <text x="51" y="21" fill="#17223b" font-size="12.4" text-anchor="start" font-weight="450">
+              扇区
+            </text>
+            <polyline
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              fill="none"
+              stroke="#1645fa"
+              stroke-width="2"
+              points="34.00,70.12 53.40,152.82 72.80,167.94 92.20,172.04 111.60,172.11 150.40,168.71 189.20,164.56 266.80,157.28 344.40,151.34"
+            />
+            <circle cx="34" cy="70.1179" r="2.4" fill="#1645fa" />
+            <circle cx="53.4" cy="152.82" r="2.4" fill="#1645fa" />
+            <circle cx="72.8" cy="167.94" r="2.4" fill="#1645fa" />
+            <circle cx="92.2" cy="172.036" r="2.4" fill="#1645fa" />
+            <circle cx="111.6" cy="172.114" r="2.4" fill="#1645fa" />
+            <circle cx="150.4" cy="168.708" r="2.4" fill="#1645fa" />
+            <circle cx="189.2" cy="164.562" r="2.4" fill="#1645fa" />
+            <circle cx="266.8" cy="157.284" r="2.4" fill="#1645fa" />
+            <circle cx="344.4" cy="151.339" r="2.4" fill="#1645fa" />
+            <circle cx="111.6" cy="172.114" r="6" fill="#1645fa" />
+            <circle cx="111.6" cy="172.114" r="2.4" fill="white" />
+            <circle cx="144" cy="17" r="4" fill="#c1470b" />
+            <text x="155" y="21" fill="#17223b" font-size="12.4" text-anchor="start" font-weight="450">
+              圆环
+            </text>
+            <polyline
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              fill="none"
+              stroke="#c1470b"
+              stroke-width="2"
+              points="34.00,45.70 53.40,123.86 72.80,114.17 92.20,96.90 111.60,82.30 150.40,62.74 189.20,51.43 266.80,39.85 344.40,34.10"
+            />
+            <circle cx="34" cy="45.6997" r="2.4" fill="#c1470b" />
+            <circle cx="53.4" cy="123.862" r="2.4" fill="#c1470b" />
+            <circle cx="72.8" cy="114.166" r="2.4" fill="#c1470b" />
+            <circle cx="92.2" cy="96.898" r="2.4" fill="#c1470b" />
+            <circle cx="111.6" cy="82.3037" r="2.4" fill="#c1470b" />
+            <circle cx="150.4" cy="62.7402" r="2.4" fill="#c1470b" />
+            <circle cx="189.2" cy="51.4303" r="2.4" fill="#c1470b" />
+            <circle cx="266.8" cy="39.8493" r="2.4" fill="#c1470b" />
+            <circle cx="344.4" cy="34.0994" r="2.4" fill="#c1470b" />
+            <circle cx="53.4" cy="123.862" r="6" fill="#c1470b" />
+            <circle cx="53.4" cy="123.862" r="2.4" fill="white" />
+            <circle cx="248" cy="17" r="4" fill="#007760" />
+            <text x="259" y="21" fill="#17223b" font-size="12.4" text-anchor="start" font-weight="450">
+              中心
+            </text>
+            <polyline
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              fill="none"
+              stroke="#007760"
+              stroke-width="2"
+              points="34.00,159.71 53.40,183.14 72.80,187.80 92.20,189.73 111.60,190.66 150.40,191.04 189.20,190.40 266.80,186.91 344.40,176.44"
+            />
+            <circle cx="34" cy="159.706" r="2.4" fill="#007760" />
+            <circle cx="53.4" cy="183.145" r="2.4" fill="#007760" />
+            <circle cx="72.8" cy="187.803" r="2.4" fill="#007760" />
+            <circle cx="92.2" cy="189.727" r="2.4" fill="#007760" />
+            <circle cx="111.6" cy="190.657" r="2.4" fill="#007760" />
+            <circle cx="150.4" cy="191.044" r="2.4" fill="#007760" />
+            <circle cx="189.2" cy="190.405" r="2.4" fill="#007760" />
+            <circle cx="266.8" cy="186.911" r="2.4" fill="#007760" />
+            <circle cx="344.4" cy="176.436" r="2.4" fill="#007760" />
+            <circle cx="150.4" cy="191.044" r="6" fill="#007760" />
+            <circle cx="150.4" cy="191.044" r="2.4" fill="white" />
+            <text x="34" y="219" fill="#59647b" font-size="13" text-anchor="middle" font-weight="450">
+              0
+            </text>
+            <text x="53.4" y="219" fill="#59647b" font-size="13" text-anchor="middle" font-weight="450">
+              1
+            </text>
+            <text x="72.8" y="219" fill="#59647b" font-size="13" text-anchor="middle" font-weight="450">
+              2
+            </text>
+            <text x="92.2" y="219" fill="#59647b" font-size="13" text-anchor="middle" font-weight="450">
+              3
+            </text>
+            <text x="111.6" y="219" fill="#59647b" font-size="13" text-anchor="middle" font-weight="450">
+              4
+            </text>
+            <text x="150.4" y="219" fill="#59647b" font-size="13" text-anchor="middle" font-weight="450">
+              6
+            </text>
+            <text x="189.2" y="219" fill="#59647b" font-size="13" text-anchor="middle" font-weight="450">
+              8
+            </text>
+            <text x="266.8" y="219" fill="#59647b" font-size="13" text-anchor="middle" font-weight="450">
+              12
+            </text>
+            <text x="344.4" y="219" fill="#59647b" font-size="13" text-anchor="middle" font-weight="450">
+              16
+            </text>
+          </svg>
+          <figcaption>横轴为滤波半径，纵轴为平均 RMSE。空心点标出三个最低值。</figcaption>
+        </figure>
+      </header>
+      <section class="chapter" id="part-1">
+        <h2><span>01 /</span>同一张图，三个评分区域</h2>
+        <div class="prose">
+          <p>
+            原图是 720 × 432 的测试图，含三个目标。我保持几何形状不变，生成 24 组随机噪声。每组都用相同的
+            9 个半径做方框滤波。先在每张图上按 8 位灰度计算均方根误差（RMSE），再对 24 个数取均值。
+          </p>
+          <figure
+            class="exhibit"
+            data-case="sonovision"
+            data-source="/projects/sonovision/series.json"
+            id="inspect"
+          >
+            <div id="conditions"></div>
+            <div id="chart-body"></div>
+            <figcaption id="chart-caption" aria-live="polite">图表设置</figcaption>
+            <noscript>开启 JavaScript 可以调整条件。正文也列出了主要结果。</noscript>
+          </figure>
+          <p>
+            整个扇区有 165,627 个像素，半径为 4 时误差降至 6.19。在左侧圆周内外各 2
+            像素的窄带，同一设置的误差却有 30.46。半径为 1 可以把它降至
+            19.23。换到圆心附近的平坦区域，最低点又移到半径 6。
+          </p>
+        </div>
+      </section>
+      <section class="chapter" id="part-2">
+        <h2><span>02 /</span>参考图从哪里来</h2>
+        <div class="prose">
+          <p>
+            模拟器里有一项散斑噪声为 √(−log U)，其中 U 均匀分布，这一项的均值为
+            √π/2。我在截断、量化前用均值替换随机项，得到理想化参考图。由于还要截断，它和最终存储像素的期望值仍有区别。
+          </p>
+          <p>
+            滤波时用了两张积分图。一张累加灰度，另一张统计有效像素个数。靠近扇区边缘时，分母随有效面积一起缩小，扇区外的黑色背景就不会把边缘拉暗。
+          </p>
+          <a class="flow" href="https://github.com/Albert7519/sonovision-review/blob/main/study.js"
+            >区域定义与评分代码<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
               <path d="M5 19 19 5M6 5h13v13" /></svg
           ></a>
         </div>
-      </header>
-      <article class="lab">
-        <noscript>请启用 JavaScript 运行交互实验。</noscript>
-        <section aria-labelledby="s1" class="experiment-box">
-          <div class="topline">
-            <h2 id="s1">图像对照</h2>
-            <span class="stamp">合成测试图 · 仅供演示</span>
-          </div>
-          <div class="surface">
-            <div class="visual">
-              <div class="image-label">
-                <span class="green">原图</span><span class="yellow">均值滤波</span>
-              </div>
-              <canvas
-                aria-label="扇区内有三个圆形目标，左侧为合成原图，右侧为均值滤波结果。"
-                height="864"
-                id="scan"
-                width="1440"
-              ></canvas>
-              <p class="cap" id="touch"></p>
+      </section>
+      <section class="chapter" id="part-3">
+        <h2><span>03 /</span>为什么始终保留原图</h2>
+        <div class="prose">
+          <p>
+            原团队项目中，我负责对照界面和导出设计。这里的分隔线让左右两幅图始终对着同一个位置。把倍率调到
+            2 倍，在左圆附近比较半径 1 和 4。导出图会同时保留两种视图和参数。
+          </p>
+          <p>
+            半径为零时，下方的变化量一定为零，因为比较对象是带噪输入图。此时相对理想参考图的全扇区误差仍有
+            33.75。这就是两个读数不同的原因。实验只用了程序生成的图案，无法评估临床图像质量。
+          </p>
+        </div>
+      </section>
+      <div class="pilot" id="demo">
+        <article class="lab">
+          <noscript>请启用 JavaScript 运行交互实验。</noscript>
+          <section aria-labelledby="s1" class="experiment-box">
+            <div class="topline">
+              <h2 id="s1">图像对照</h2>
+              <span class="stamp">合成测试图 · 仅供演示</span>
             </div>
-            <div class="dash">
-              <div class="wide">
-                <p class="label">对照方式</p>
-                <div class="options" id="mode">
-                  <button value="wipe">滑动对比</button><button value="pair">并排显示</button>
+            <div class="surface">
+              <div class="visual">
+                <div class="image-label">
+                  <span class="green">原图</span><span class="yellow">均值滤波</span>
+                </div>
+                <canvas
+                  aria-label="扇区内有三个圆形目标，左侧为合成原图，右侧为均值滤波结果。"
+                  height="864"
+                  id="scan"
+                  width="1440"
+                ></canvas>
+                <p class="cap" id="touch"></p>
+              </div>
+              <div class="dash">
+                <div class="wide">
+                  <p class="label">对照方式</p>
+                  <div class="options" id="mode">
+                    <button value="wipe">滑动对比</button><button value="pair">并排显示</button>
+                  </div>
+                </div>
+                <div class="wide" id="slide">
+                  <label for="split">分隔线 <output id="percent"></output></label
+                  ><input id="split" max="95" min="5" type="range" value="48" />
+                </div>
+                <div class="wide">
+                  <label for="radius">滤波半径 <output id="rad"></output></label
+                  ><input id="radius" max="8" min="0" type="range" value="2" />
+                </div>
+                <div class="wide">
+                  <label for="zoom">查看局部 </label
+                  ><select id="zoom">
+                    <option value="all">整个扇区</option>
+                    <option value="left">左侧圆形 · 2×</option>
+                    <option value="right">右侧圆形 · 2×</option>
+                    <option value="lower">下方圆形 · 2×</option>
+                  </select>
+                </div>
+                <div class="options wide">
+                  <button id="reset">重置</button><button class="cta" id="save">导出 PNG</button>
                 </div>
               </div>
-              <div class="wide" id="slide">
-                <label for="split">分隔线 <output id="percent"></output></label
-                ><input id="split" max="95" min="5" type="range" value="48" />
-              </div>
-              <div class="wide">
-                <label for="radius">滤波半径 <output id="rad"></output></label
-                ><input id="radius" max="8" min="0" type="range" value="2" />
-              </div>
-              <div class="wide">
-                <label for="zoom">查看局部 </label
-                ><select id="zoom">
-                  <option value="all">整个扇区</option>
-                  <option value="left">左侧圆形 · 2×</option>
-                  <option value="right">右侧圆形 · 2×</option>
-                  <option value="lower">下方圆形 · 2×</option>
-                </select>
-              </div>
-              <div class="options wide">
-                <button id="reset">重置</button><button class="cta" id="save">导出 PNG</button>
-              </div>
             </div>
-          </div>
-          <div aria-live="polite" class="metrics">
-            <div><span>滤波窗口</span><strong id="windowSize"></strong></div>
-            <div><span>像素变化比例</span><strong id="changed"></strong></div>
-            <div><span>平均绝对差</span><strong id="diff"></strong></div>
-          </div>
-        </section>
-        <section aria-labelledby="png-title" class="experiment-box" hidden="" id="output-preview">
-          <div class="topline">
-            <h2 id="png-title">导出预览 · 1520 × 628</h2>
-            <a download="" id="download">保存 PNG ↓</a>
-          </div>
-          <img alt="原图与滤波图，附生成种子、裁剪区域和滤波半径" id="png" />
-        </section>
-        <p class="explain">
-          指标统计整个扇区在 8
-          位灰度下的像素变化。它们无法衡量诊断质量。导出时会同时保留原图和处理后的图。
-        </p>
-        <div class="notes">
-          <section>
-            <h2>如何保留对照？</h2>
-            <p>
-              团队最初的方案面向超声教学。我负责 React
-              海报、图像并排对照和导出版式。这个原型把图像对照单独做成了可以离线运行的交互演示。
-            </p>
+            <div aria-live="polite" class="metrics">
+              <div><span>滤波窗口</span><strong id="windowSize"></strong></div>
+              <div><span>像素变化比例</span><strong id="changed"></strong></div>
+              <div><span>平均绝对差</span><strong id="diff"></strong></div>
+            </div>
           </section>
-          <section>
-            <h2>留意细小的圆环</h2>
-            <p>
-              将半径设为
-              0，两张图应完全相同。放大圆环，再逐渐增加半径。随机纹理减少的同时，亮边也会变宽。画面更均匀时，局部细节可能已经丢失。
-            </p>
+          <section aria-labelledby="png-title" class="experiment-box" hidden="" id="output-preview">
+            <div class="topline">
+              <h2 id="png-title">导出预览 · 1520 × 628</h2>
+              <a download="" id="download">保存 PNG ↓</a>
+            </div>
+            <img alt="原图与滤波图，附生成种子、裁剪区域和滤波半径" id="png" />
           </section>
-        </div>
-        <details>
-          <summary>这张图是怎样生成的？</summary>
-          <p>
-            固定随机种子生成强度变化的扇区和三个圆形目标。滤波器用两张积分图计算扇区内非零像素的均值。原图和处理图使用相同裁剪范围。演示不含医疗扫描，也不接收上传、持久存储或调用远程推理服务。
+          <p class="explain">
+            指标统计整个扇区在 8
+            位灰度下的像素变化。它们无法衡量诊断质量。导出时会同时保留原图和处理后的图。
           </p>
-        </details>
-        <p class="credit">
-          Aibo Ge ·
-          团队提出了最初的概念。我负责展示和对照界面设计。演示使用合成测试图和传统滤波器，不含患者数据或模型推理，未做临床验证。
-          交互版由 AI 辅助开发。
-        </p>
-      </article>
-      <a class="nav-next" href="/zh/projects/retail/"
-        ><span>下一个项目</span>生鲜补货模拟器
-        <svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
+          <div class="notes">
+            <section>
+              <h2>如何保留对照？</h2>
+              <p>
+                团队最初的方案面向超声教学。我负责 React
+                海报、图像并排对照和导出版式。这个原型把图像对照单独做成了可以离线运行的交互演示。
+              </p>
+            </section>
+            <section>
+              <h2>留意细小的圆环</h2>
+              <p>
+                将半径设为
+                0，两张图应完全相同。放大圆环，再逐渐增加半径。随机纹理减少的同时，亮边也会变宽。画面更均匀时，局部细节可能已经丢失。
+              </p>
+            </section>
+          </div>
+          <details>
+            <summary>这张图是怎样生成的？</summary>
+            <p>
+              固定随机种子生成强度变化的扇区和三个圆形目标。滤波器用两张积分图计算扇区内非零像素的均值。原图和处理图使用相同裁剪范围。演示不含医疗扫描，也不接收上传、持久存储或调用远程推理服务。
+            </p>
+          </details>
+          <p class="credit">
+            Aibo Ge ·
+            团队提出了最初的概念。我负责展示和对照界面设计。演示使用合成测试图和传统滤波器，不含患者数据或模型推理，未做临床验证。
+            交互版由 AI 辅助开发。
+          </p>
+        </article>
+      </div>
+      <section class="chapter resources" id="sources">
+        <h2>数据与资料</h2>
+        <div class="prose">
+          <a class="flow" href="https://github.com/Albert7519/sonovision-review"
+            >源码与复现说明<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a class="flow" href="https://github.com/Albert7519/sonovision-review/blob/main/study.js"
+            >区域定义与评分代码<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a class="flow" href="https://github.com/Albert7519/sonovision-review/blob/main/study.json"
+            >24 组配对数据<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a class="flow" href="https://github.com/Albert7519/sonovision-review/blob/main/phantom.js"
+            >生成器与滤波实现<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a class="flow" href="/projects/sonovision/series.json"
+            >图表数据 · JSON<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a>
+        </div>
+      </section>
+      <a class="nav-next" href="/zh/projects/model-selection/"
+        ><span>下一篇</span>模型选择稳定性<svg
+          aria-hidden="true"
+          class="icon right-icon"
+          viewBox="0 0 24 24"
+        >
           <path d="M3 12h18m-7-7 7 7-7 7" /></svg
       ></a>
     </main>

@@ -1,0 +1,29 @@
+[
+  {
+    "total": 41.56,
+    "positive": 29,
+    "median": 11.21,
+    "low": -5.1,
+    "high": 30.09,
+    "last": 26.44,
+    "minus_peak": 30.96
+  },
+  {
+    "total": 44.66,
+    "positive": 25,
+    "median": 2.08,
+    "low": -33.91,
+    "high": 65.36,
+    "last": 64.69,
+    "minus_peak": 28.52
+  },
+  {
+    "total": 66.71,
+    "positive": 28,
+    "median": 17.83,
+    "low": -36.06,
+    "high": 74.88,
+    "last": 71.62,
+    "minus_peak": 42.62
+  }
+]

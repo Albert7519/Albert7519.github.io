@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Excel 模糊匹配 · Aibo Ge</title>
+    <meta
+      name="description"
+      content="标准表里有两个不同的编码 A1-B2 和 AB-12。输入 A-1B2 应该归到哪个？在我的 Excel 匹配程序里，这取决于标准表里谁排在前面。把模糊匹配阈值调到 100 也一样。"
+    />
+    <meta name="theme-color" content="#fafaf8" />
+    <link rel="canonical" href="https://albert7519.github.io/zh/projects/excel-matching/" />
+    <link rel="alternate" hreflang="en" href="https://albert7519.github.io/projects/excel-matching/" />
+    <link
+      rel="alternate"
+      hreflang="zh-CN"
+      href="https://albert7519.github.io/zh/projects/excel-matching/"
+    />
+    <meta property="og:title" content="Excel 模糊匹配 · Aibo Ge" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://albert7519.github.io/zh/projects/excel-matching/" />
+    <meta
+      property="og:description"
+      content="标准表里有两个不同的编码 A1-B2 和 AB-12。输入 A-1B2 应该归到哪个？在我的 Excel 匹配程序里，这取决于标准表里谁排在前面。把模糊匹配阈值调到 100 也一样。"
+    />
+    <meta property="og:image" content="https://albert7519.github.io/assets/share.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="apple-touch-icon" href="/assets/mark.png" />
+    <link rel="icon" href="/assets/aibo.svg" type="image/svg+xml" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/dm-sans.woff2" />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/notes.css" />
+    <script src="/evidence.js" defer></script>
+  </head>
+  <body id="top">
+    <a href="#main" class="skip">跳到正文</a>
+    <header class="topbar frame">
+      <a href="/zh/" aria-label="Aibo Ge" class="identity"
+        ><img alt="" width="34" height="32" src="/assets/aibo.svg" /><span>Aibo Ge</span></a
+      >
+      <nav aria-label="主导航">
+        <a href="/zh/#work" aria-current="page">作品</a><a href="/zh/about/">关于</a
+        ><a href="/zh/archive/">索引</a>
+        <a class="out gh" href="https://github.com/Albert7519" aria-label="GitHub"
+          ><span>GitHub</span
+          ><svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+            <path d="M5 19 19 5M6 5h13v13" /></svg></a
+        ><a
+          href="/projects/excel-matching/"
+          hreflang="en"
+          lang="en"
+          class="localize"
+          aria-label="Switch to English"
+          >EN</a
+        >
+      </nav>
+    </header>
+    <main id="main" class="frame reading notes">
+      <a class="back" href="/zh/archive/#excel-matching"
+        ><svg aria-hidden="true" class="icon left-icon" viewBox="0 0 24 24">
+          <path d="M21 12H3m7 7-7-7 7-7" /></svg
+        >全部项目</a
+      >
+      <header class="detail">
+        <div class="lead">
+          <p class="eyebrow">Excel 模糊匹配 <span> / </span> 数据工具</p>
+          <h1 class="page-title">把阈值调到 100 也没用</h1>
+          <p class="deck">
+            标准表里有两个不同的编码 A1-B2 和 AB-12。输入 A-1B2 应该归到哪个？在我的 Excel
+            匹配程序里，这取决于标准表里谁排在前面。把模糊匹配阈值调到 100 也一样。
+          </p>
+          <div class="cta-row">
+            <a class="flow" href="#inspect"
+              >查看结果<svg aria-hidden="true" class="icon down-icon" viewBox="0 0 24 24">
+                <path d="M12 3v18m-7-7 7 7 7-7" /></svg></a
+            ><a
+              class="flow"
+              href="https://github.com/Albert7519/ExcelFuzzyMatching/blob/42121d34a9c780b7d16df472cc1164bf79256076/excel_matcher/services/excel_service.py"
+              >原始匹配代码<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+                <path d="M5 19 19 5M6 5h13v13" /></svg></a
+            ><a class="flow" href="#sources"
+              >数据与资料<svg aria-hidden="true" class="icon down-icon" viewBox="0 0 24 24">
+                <path d="M12 3v18m-7-7 7 7 7-7" /></svg
+            ></a>
+          </div>
+        </div>
+        <figure class="plate">
+          <svg
+            viewBox="0 0 360 236"
+            role="img"
+            aria-label="两个标准值和一条新编码共用同一个查找键。"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <rect x="5" y="17" width="108" height="47" rx="3" fill="#e8ecf4" />
+            <text x="59" y="47" fill="#17223b" font-size="17" text-anchor="middle" font-weight="450">
+              A1-B2
+            </text>
+            <polyline
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              fill="none"
+              stroke="#1645fa"
+              stroke-width="1.6"
+              points="113.00,40.00 144.00,40.00 194.00,112.00 227.00,112.00"
+            />
+            <rect x="5" y="89" width="108" height="47" rx="3" fill="#e8ecf4" />
+            <text x="59" y="119" fill="#17223b" font-size="17" text-anchor="middle" font-weight="450">
+              AB-12
+            </text>
+            <polyline
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              fill="none"
+              stroke="#1645fa"
+              stroke-width="1.6"
+              points="113.00,112.00 144.00,112.00 194.00,112.00 227.00,112.00"
+            />
+            <rect x="5" y="161" width="108" height="47" rx="3" fill="#e8ecf4" />
+            <text x="59" y="191" fill="#17223b" font-size="17" text-anchor="middle" font-weight="450">
+              A-1B2
+            </text>
+            <polyline
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              fill="none"
+              stroke="#1645fa"
+              stroke-width="1.6"
+              points="113.00,184.00 144.00,184.00 194.00,112.00 227.00,112.00"
+            />
+            <rect x="227" y="88" width="127" height="48" rx="3" fill="#e6ecff" />
+            <text x="290" y="118" fill="#1645fa" font-size="19" text-anchor="middle" font-weight="450">
+              AB_12
+            </text>
+          </svg>
+          <figcaption>两个标准值和一条新编码共用同一个查找键。</figcaption>
+        </figure>
+      </header>
+      <section class="chapter" id="part-1">
+        <h2><span>01 /</span>五个输入，两种顺序</h2>
+        <div class="prose">
+          <p>
+            我从 Django
+            服务里单独取出了指定标准表的导入逻辑，以及前两个查找分支。程序先去掉首尾空格、转为大写，检查开头是否有字母数字主键，再尝试精确查询。直接输入两个标准值时，它们各自都能命中。
+          </p>
+          <p>
+            下一步把所有英文字母和数字分开拼接。两个标准值都得到
+            AB_12，最早写入的值占住了这个键。我分别用 80 和 100
+            测试，对调标准表顺序后，两种阈值下都有五行中的两行改了结果。
+          </p>
+          <figure class="exhibit" data-case="excel-matching" id="inspect">
+            <div id="conditions"></div>
+            <div id="chart-body"></div>
+            <figcaption id="chart-caption" aria-live="polite">图表设置</figcaption>
+            <noscript>开启 JavaScript 可以调整条件。正文也列出了主要结果。</noscript>
+          </figure>
+        </div>
+      </section>
+      <section class="chapter" id="part-2">
+        <h2><span>02 /</span>为什么阈值管不到这里</h2>
+        <div class="prose">
+          <p>
+            签名命中后函数直接返回。按开头主键筛选候选、再做模糊评分，都是后面的步骤。阈值管不到已经返回的结果。这里复查的是明确给出标准表的路径，程序里另有从整列数据学习的路径。
+          </p>
+        </div>
+      </section>
+      <section class="chapter" id="part-3">
+        <h2><span>03 /</span>把歧义留在结果里</h2>
+        <div class="prose">
+          <p>
+            我的改法是让每个签名对应一组标准值，精确值另存一张表。每次替换都同时记录原输入、候选集合和命中路径。上表的建议列将有歧义的行送去复核。这是用虚构编码演示的改法。实际错误率还要拿有标注的标准表来测。
+          </p>
+        </div>
+      </section>
+      <section class="chapter resources" id="sources">
+        <h2>数据与资料</h2>
+        <div class="prose">
+          <a
+            class="flow"
+            href="https://github.com/Albert7519/ExcelFuzzyMatching/blob/42121d34a9c780b7d16df472cc1164bf79256076/excel_matcher/services/excel_service.py"
+            >原始匹配代码<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a class="flow" href="https://github.com/Albert7519/ExcelFuzzyMatching"
+            >ExcelFuzzyMatching 仓库<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a>
+        </div>
+      </section>
+      <a class="nav-next" href="/zh/projects/campus-network/"
+        ><span>下一篇</span>校园网络工具<svg
+          aria-hidden="true"
+          class="icon right-icon"
+          viewBox="0 0 24 24"
+        >
+          <path d="M3 12h18m-7-7 7 7-7 7" /></svg
+      ></a>
+    </main>
+    <footer class="bottom frame">
+      <span>© 2026 Aibo Ge</span>
+      <div>
+        <a class="out" href="https://github.com/Albert7519"
+          >GitHub
+          <svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+            <path d="M5 19 19 5M6 5h13v13" /></svg></a
+        ><a href="#top" class="out"
+          >回到顶部<svg aria-hidden="true" class="icon up-icon" viewBox="0 0 24 24">
+            <path d="M12 21V3m-7 7 7-7 7 7" /></svg
+        ></a>
+      </div>
+    </footer>
+  </body>
+</html>

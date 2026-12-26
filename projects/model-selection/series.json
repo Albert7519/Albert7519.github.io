@@ -1,0 +1,258 @@
+[
+  {
+    "seed": 30001,
+    "one": "RBF SVM",
+    "five": "RBF SVM",
+    "a": 0.870775,
+    "b": 0.870775,
+    "svm": 0.870775
+  },
+  {
+    "seed": 30002,
+    "one": "RBF SVM",
+    "five": "RBF SVM",
+    "a": 0.787956,
+    "b": 0.787956,
+    "svm": 0.787956
+  },
+  {
+    "seed": 30003,
+    "one": "RBF SVM",
+    "five": "RBF SVM",
+    "a": 0.780339,
+    "b": 0.780339,
+    "svm": 0.780339
+  },
+  {
+    "seed": 30004,
+    "one": "Random forest",
+    "five": "Extra trees",
+    "a": 0.775414,
+    "b": 0.766572,
+    "svm": 0.735643
+  },
+  {
+    "seed": 30005,
+    "one": "RBF SVM",
+    "five": "RBF SVM",
+    "a": 0.838079,
+    "b": 0.838079,
+    "svm": 0.838079
+  },
+  {
+    "seed": 30006,
+    "one": "RBF SVM",
+    "five": "RBF SVM",
+    "a": 0.710471,
+    "b": 0.710471,
+    "svm": 0.710471
+  },
+  {
+    "seed": 30007,
+    "one": "Extra trees",
+    "five": "Extra trees",
+    "a": 0.832712,
+    "b": 0.832712,
+    "svm": 0.838273
+  },
+  {
+    "seed": 30008,
+    "one": "Extra trees",
+    "five": "RBF SVM",
+    "a": 0.785267,
+    "b": 0.83928,
+    "svm": 0.83928
+  },
+  {
+    "seed": 30009,
+    "one": "RBF SVM",
+    "five": "RBF SVM",
+    "a": 0.722205,
+    "b": 0.722205,
+    "svm": 0.722205
+  },
+  {
+    "seed": 30010,
+    "one": "Random forest",
+    "five": "Extra trees",
+    "a": 0.862767,
+    "b": 0.850368,
+    "svm": 0.862907
+  },
+  {
+    "seed": 30011,
+    "one": "Extra trees",
+    "five": "Extra trees",
+    "a": 0.740788,
+    "b": 0.740788,
+    "svm": 0.767598
+  },
+  {
+    "seed": 30012,
+    "one": "Random forest",
+    "five": "Extra trees",
+    "a": 0.806356,
+    "b": 0.828217,
+    "svm": 0.812909
+  },
+  {
+    "seed": 30013,
+    "one": "Extra trees",
+    "five": "Extra trees",
+    "a": 0.805207,
+    "b": 0.805207,
+    "svm": 0.800367
+  },
+  {
+    "seed": 30014,
+    "one": "Extra trees",
+    "five": "Extra trees",
+    "a": 0.790148,
+    "b": 0.790148,
+    "svm": 0.792818
+  },
+  {
+    "seed": 30015,
+    "one": "RBF SVM",
+    "five": "RBF SVM",
+    "a": 0.786615,
+    "b": 0.786615,
+    "svm": 0.786615
+  },
+  {
+    "seed": 30016,
+    "one": "RBF SVM",
+    "five": "RBF SVM",
+    "a": 0.909964,
+    "b": 0.909964,
+    "svm": 0.909964
+  },
+  {
+    "seed": 30017,
+    "one": "Extra trees",
+    "five": "Extra trees",
+    "a": 0.838936,
+    "b": 0.838936,
+    "svm": 0.825238
+  },
+  {
+    "seed": 30018,
+    "one": "RBF SVM",
+    "five": "Extra trees",
+    "a": 0.776409,
+    "b": 0.803701,
+    "svm": 0.776409
+  },
+  {
+    "seed": 30019,
+    "one": "RBF SVM",
+    "five": "RBF SVM",
+    "a": 0.849847,
+    "b": 0.849847,
+    "svm": 0.849847
+  },
+  {
+    "seed": 30020,
+    "one": "Extra trees",
+    "five": "Extra trees",
+    "a": 0.73907,
+    "b": 0.73907,
+    "svm": 0.722304
+  },
+  {
+    "seed": 30021,
+    "one": "Extra trees",
+    "five": "Random forest",
+    "a": 0.819991,
+    "b": 0.82572,
+    "svm": 0.799819
+  },
+  {
+    "seed": 30022,
+    "one": "RBF SVM",
+    "five": "RBF SVM",
+    "a": 0.790425,
+    "b": 0.790425,
+    "svm": 0.790425
+  },
+  {
+    "seed": 30023,
+    "one": "RBF SVM",
+    "five": "RBF SVM",
+    "a": 0.868106,
+    "b": 0.868106,
+    "svm": 0.868106
+  },
+  {
+    "seed": 30024,
+    "one": "Extra trees",
+    "five": "Extra trees",
+    "a": 0.822297,
+    "b": 0.822297,
+    "svm": 0.818922
+  },
+  {
+    "seed": 30025,
+    "one": "Random forest",
+    "five": "Random forest",
+    "a": 0.878888,
+    "b": 0.878888,
+    "svm": 0.88452
+  },
+  {
+    "seed": 30026,
+    "one": "Extra trees",
+    "five": "Extra trees",
+    "a": 0.808398,
+    "b": 0.808398,
+    "svm": 0.792741
+  },
+  {
+    "seed": 30027,
+    "one": "RBF SVM",
+    "five": "RBF SVM",
+    "a": 0.81746,
+    "b": 0.81746,
+    "svm": 0.81746
+  },
+  {
+    "seed": 30028,
+    "one": "RBF SVM",
+    "five": "RBF SVM",
+    "a": 0.808626,
+    "b": 0.808626,
+    "svm": 0.808626
+  },
+  {
+    "seed": 30029,
+    "one": "RBF SVM",
+    "five": "RBF SVM",
+    "a": 0.77443,
+    "b": 0.77443,
+    "svm": 0.77443
+  },
+  {
+    "seed": 30030,
+    "one": "Extra trees",
+    "five": "Extra trees",
+    "a": 0.823943,
+    "b": 0.823943,
+    "svm": 0.814406
+  },
+  {
+    "seed": 30031,
+    "one": "Extra trees",
+    "five": "RBF SVM",
+    "a": 0.756675,
+    "b": 0.762681,
+    "svm": 0.762681
+  },
+  {
+    "seed": 30032,
+    "one": "RBF SVM",
+    "five": "Extra trees",
+    "a": 0.728098,
+    "b": 0.802783,
+    "svm": 0.728098
+  }
+]

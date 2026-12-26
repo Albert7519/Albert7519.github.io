@@ -6,7 +6,7 @@
     <title>Aibo Ge · Data Science & Engineering</title>
     <meta
       name="description"
-      content="I’m a data science student at XJTLU. I build interactive experiments in machine learning, finance, and imaging."
+      content="I study data science at XJTLU in Suzhou. I build tools for working with messy data and run experiments on how we pick models."
     />
     <meta name="theme-color" content="#fafaf8" />
     <link rel="canonical" href="https://albert7519.github.io/" />
@@ -17,7 +17,7 @@
     <meta property="og:url" content="https://albert7519.github.io/" />
     <meta
       property="og:description"
-      content="I’m a data science student at XJTLU. I build interactive experiments in machine learning, finance, and imaging."
+      content="I study data science at XJTLU in Suzhou. I build tools for working with messy data and run experiments on how we pick models."
     />
     <meta property="og:image" content="https://albert7519.github.io/assets/share.png" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -25,6 +25,7 @@
     <link rel="icon" href="/assets/aibo.svg" type="image/svg+xml" />
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/dm-sans.woff2" />
     <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/notes.css" />
     <script src="/app.js" defer></script>
     <script src="/field.js" defer></script>
   </head>
@@ -49,8 +50,8 @@
         <div class="introtext">
           <h1 id="title" lang="en">Aibo Ge<span class="period">.</span></h1>
           <p>
-            I’m a data science student at XJTLU. I build interactive experiments in machine learning,
-            finance, and imaging.
+            I study data science at XJTLU in Suzhou. I build tools for working with messy data and run
+            experiments on how we pick models.
           </p>
           <a class="btn" href="#work"
             >Explore projects<svg aria-hidden="true" class="icon down-icon" viewBox="0 0 24 24">
@@ -113,20 +114,41 @@
               </svg>
             </div>
             <p>
-              Pick the best of 64 simulated strategies and see how it fares on a fresh year of returns.
+              A simulated search found the right strategy 98% of the time and kept it less than half the
+              time.
             </p></a
-          ><a class="project" data-category="research" href="/projects/tile-coverage/">
+          ><a class="project" data-category="builds" href="/projects/document-extraction/">
             <div class="poster">
-              <img src="/assets/covers/tile-coverage.webp" width="1200" height="720" alt="" />
+              <img
+                src="/assets/covers/document-extraction.webp"
+                width="1200"
+                height="720"
+                loading="lazy"
+                alt=""
+              />
             </div>
             <div class="card-title">
-              <h3>Sampling a Repeating Pattern</h3>
+              <h3>Local Document Extraction</h3>
               <svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
                 <path d="M3 12h18m-7-7 7 7-7 7" />
               </svg>
             </div>
             <p>
-              Change the grid spacing to see why 144 samples can land on just 16 distinct positions.
+              Two pages disagree about the total. Trace what survives the trip from extracted fields to a
+              spreadsheet.
+            </p></a
+          ><a class="project" data-category="builds" href="/projects/retail/">
+            <div class="poster">
+              <img src="/assets/covers/retail.webp" width="1200" height="720" loading="lazy" alt="" />
+            </div>
+            <div class="card-title">
+              <h3>Retail Decision Studio</h3>
+              <svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
+                <path d="M3 12h18m-7-7 7 7-7 7" />
+              </svg>
+            </div>
+            <p>
+              A normal evening calls for twelve rice bowls. What does ordering one fewer buy if it rains?
             </p></a
           ><a class="project" data-category="builds" href="/projects/sonovision/">
             <div class="poster">
@@ -144,24 +166,7 @@
                 <path d="M3 12h18m-7-7 7 7-7 7" />
               </svg>
             </div>
-            <p>
-              Drag a divider across a synthetic scan to see which details disappear as the filter gets
-              stronger.
-            </p></a
-          ><a class="project" data-category="builds" href="/projects/retail/">
-            <div class="poster">
-              <img src="/assets/covers/retail.webp" width="1200" height="720" loading="lazy" alt="" />
-            </div>
-            <div class="card-title">
-              <h3>Retail Decision Studio</h3>
-              <svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
-                <path d="M3 12h18m-7-7 7 7-7 7" />
-              </svg>
-            </div>
-            <p>
-              Order fresh food for the evening rush, then balance missed sales against waste at closing
-              time.
-            </p></a
+            <p>The filter with the lowest total error blurs the boundary I wanted to inspect.</p></a
           ><a class="project" data-category="research" href="/projects/model-selection/">
             <div class="poster">
               <img
@@ -178,51 +183,83 @@
                 <path d="M3 12h18m-7-7 7 7-7 7" />
               </svg>
             </div>
-            <p>
-              Rank four classifiers across twelve data splits and check how often the winner changes.
-            </p></a
-          ><a class="project" data-category="builds" href="/projects/quadrotor/">
+            <p>Four extra partitions changed eight model choices in 32 tasks. Two changes hurt.</p></a
+          ><a class="project" data-category="research" href="/projects/tile-coverage/">
             <div class="poster">
-              <img src="/assets/covers/quadrotor.webp" width="1200" height="720" loading="lazy" alt="" />
+              <img src="/assets/covers/tile-coverage.webp" width="1200" height="720" alt="" />
             </div>
             <div class="card-title">
-              <h3>Quadrotor &amp; Ground Station</h3>
+              <h3>Sampling a Repeating Pattern</h3>
               <svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
                 <path d="M3 12h18m-7-7 7 7-7 7" />
               </svg>
             </div>
             <p>
-              A Windows ground station I built to inspect the serial link to a quadrotor designed with a
-              classmate.
+              Keep the step fixed at three and move only the starting points. Coverage goes from 16 to 48
+              to 144.
             </p></a
           >
         </div>
       </section>
       <section class="other">
         <div class="section-top">
-          <h2>More projects</h2>
+          <h2>More project notes</h2>
           <a href="/archive/" class="all-link"
             >Full archive<svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
               <path d="M3 12h18m-7-7 7 7-7 7" /></svg
           ></a>
         </div>
-        <a class="project-row" id="document-extraction" href="/projects/document-extraction/"
-          ><span class="name">Local Document Extraction</span><span class="cat">Multimodal systems</span
+        <a class="project-row lined" id="humanoid" href="/projects/humanoid/"
+          ><span class="name"
+            >MuJoCo Checkpoint Audit<small
+              >I replayed ten PPO checkpoints from two starting poses. The folder name had promised too
+              much.</small
+            ></span
+          ><span class="cat">Reinforcement learning</span
           ><svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
             <path d="M3 12h18m-7-7 7 7-7 7" /></svg></a
-        ><a class="project-row" id="index-ownership" href="/projects/index-ownership/"
-          ><span class="name">Index Ownership &amp; Market Structure</span
+        ><a class="project-row lined" id="index-ownership" href="/projects/index-ownership/"
+          ><span class="name"
+            >Index Ownership &amp; Market Structure<small
+              >One stock flipped the estimate. A separate audit of 144 filings exposed a timing
+              problem.</small
+            ></span
           ><span class="cat">Empirical finance</span
           ><svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
             <path d="M3 12h18m-7-7 7 7-7 7" /></svg></a
-        ><a class="project-row" id="temporal-validation" href="/projects/temporal-validation/"
-          ><span class="name">Scoring a Trading Rule over Time</span
+        ><a class="project-row lined" id="temporal-validation" href="/projects/temporal-validation/"
+          ><span class="name"
+            >A Trading Rule over Time<small
+              >A competition score swung by 62.09 points between two adjacent fortnights.</small
+            ></span
           ><span class="cat">Temporal validation</span
           ><svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
             <path d="M3 12h18m-7-7 7 7-7 7" /></svg></a
-        ><a class="project-row" id="humanoid" href="/projects/humanoid/"
-          ><span class="name">Humanoid Stand-up in MuJoCo</span
-          ><span class="cat">Reinforcement learning</span
+        ><a class="project-row lined" id="quadrotor" href="/projects/quadrotor/"
+          ><span class="name"
+            >Quadrotor &amp; Ground Station<small
+              >A two-person aircraft project and the Windows serial monitor I wrote to inspect the
+              bytes.</small
+            ></span
+          ><span class="cat">Embedded systems</span
+          ><svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
+            <path d="M3 12h18m-7-7 7 7-7 7" /></svg></a
+        ><a class="project-row lined" id="excel-matching" href="/projects/excel-matching/"
+          ><span class="name"
+            >Excel Fuzzy Matching<small
+              >Swap two spreadsheet rows and the same product code resolves to a different
+              standard.</small
+            ></span
+          ><span class="cat">Data tools</span
+          ><svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
+            <path d="M3 12h18m-7-7 7 7-7 7" /></svg></a
+        ><a class="project-row lined" id="campus-network" href="/projects/campus-network/"
+          ><span class="name"
+            >Campus Network Utility<small
+              >A two-hour burst of faster checks adds 216 polls. A late event keeps that counter
+              running.</small
+            ></span
+          ><span class="cat">Utilities</span
           ><svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
             <path d="M3 12h18m-7-7 7 7-7 7" /></svg
         ></a>

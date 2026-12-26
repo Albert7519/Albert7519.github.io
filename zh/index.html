@@ -6,7 +6,7 @@
     <title>Aibo Ge · 数据科学与工程</title>
     <meta
       name="description"
-      content="我在西交利物浦大学学习数据科学，喜欢把机器学习、金融和图像处理中的问题做成可以动手试的实验。"
+      content="我在苏州的西交利物浦大学读数据科学。我做过票据识别和表格清洗工具，也喜欢研究换一批数据后，我们还会不会选中同一个模型。"
     />
     <meta name="theme-color" content="#fafaf8" />
     <link rel="canonical" href="https://albert7519.github.io/zh/" />
@@ -17,7 +17,7 @@
     <meta property="og:url" content="https://albert7519.github.io/zh/" />
     <meta
       property="og:description"
-      content="我在西交利物浦大学学习数据科学，喜欢把机器学习、金融和图像处理中的问题做成可以动手试的实验。"
+      content="我在苏州的西交利物浦大学读数据科学。我做过票据识别和表格清洗工具，也喜欢研究换一批数据后，我们还会不会选中同一个模型。"
     />
     <meta property="og:image" content="https://albert7519.github.io/assets/share.png" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -25,6 +25,7 @@
     <link rel="icon" href="/assets/aibo.svg" type="image/svg+xml" />
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/dm-sans.woff2" />
     <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/notes.css" />
     <script src="/app.js" defer></script>
     <script src="/field.js" defer></script>
   </head>
@@ -49,7 +50,7 @@
         <div class="introtext">
           <h1 id="title" lang="en">Aibo Ge<span class="period">.</span></h1>
           <p>
-            我在西交利物浦大学学习数据科学，喜欢把机器学习、金融和图像处理中的问题做成可以动手试的实验。
+            我在苏州的西交利物浦大学读数据科学。我做过票据识别和表格清洗工具，也喜欢研究换一批数据后，我们还会不会选中同一个模型。
           </p>
           <a class="btn" href="#work"
             >浏览作品<svg aria-hidden="true" class="icon down-icon" viewBox="0 0 24 24">
@@ -111,18 +112,35 @@
                 <path d="M3 12h18m-7-7 7 7-7 7" />
               </svg>
             </div>
-            <p>从 64 个模拟策略中选出回测冠军，再看它在新一年的表现。</p></a
-          ><a class="project" data-category="research" href="/zh/projects/tile-coverage/">
+            <p>搜索有 98% 的机会找到正确策略，为什么最终只留下不到一半？</p></a
+          ><a class="project" data-category="builds" href="/zh/projects/document-extraction/">
             <div class="poster">
-              <img src="/assets/covers/tile-coverage.webp" width="1200" height="720" alt="" />
+              <img
+                src="/assets/covers/document-extraction.webp"
+                width="1200"
+                height="720"
+                loading="lazy"
+                alt=""
+              />
             </div>
             <div class="card-title">
-              <h3>周期图案采样</h3>
+              <h3>本地文档字段提取</h3>
               <svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
                 <path d="M3 12h18m-7-7 7 7-7 7" />
               </svg>
             </div>
-            <p>调整网格步长，看看为什么 144 个采样点可能只覆盖 16 个位置。</p></a
+            <p>两页发票给了不同总额。跟着字段走一遍，看看最后写进表格的是哪一个。</p></a
+          ><a class="project" data-category="builds" href="/zh/projects/retail/">
+            <div class="poster">
+              <img src="/assets/covers/retail.webp" width="1200" height="720" loading="lazy" alt="" />
+            </div>
+            <div class="card-title">
+              <h3>生鲜补货模拟器</h3>
+              <svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
+                <path d="M3 12h18m-7-7 7 7-7 7" />
+              </svg>
+            </div>
+            <p>正常客流该订 12 份盖饭。如果下雨，少订一份能省多少？</p></a
           ><a class="project" data-category="builds" href="/zh/projects/sonovision/">
             <div class="poster">
               <img
@@ -139,18 +157,7 @@
                 <path d="M3 12h18m-7-7 7 7-7 7" />
               </svg>
             </div>
-            <p>拖动分隔线，对比滤波前后的合成图像，观察哪些细节会消失。</p></a
-          ><a class="project" data-category="builds" href="/zh/projects/retail/">
-            <div class="poster">
-              <img src="/assets/covers/retail.webp" width="1200" height="720" loading="lazy" alt="" />
-            </div>
-            <div class="card-title">
-              <h3>生鲜补货模拟器</h3>
-              <svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
-                <path d="M3 12h18m-7-7 7 7-7 7" />
-              </svg>
-            </div>
-            <p>为晚高峰确定补货量，打烊时再核对损耗和错过的订单。</p></a
+            <p>全图误差最小的滤波半径，恰好模糊了我想看的边界。</p></a
           ><a class="project" data-category="research" href="/zh/projects/model-selection/">
             <div class="poster">
               <img
@@ -167,43 +174,71 @@
                 <path d="M3 12h18m-7-7 7 7-7 7" />
               </svg>
             </div>
-            <p>固定样本，改变 12 次数据划分，观察四个分类器的排名变化。</p></a
-          ><a class="project" data-category="builds" href="/zh/projects/quadrotor/">
+            <p>32 个任务多做四次划分，改变了 8 次选择，其中两次变差。</p></a
+          ><a class="project" data-category="research" href="/zh/projects/tile-coverage/">
             <div class="poster">
-              <img src="/assets/covers/quadrotor.webp" width="1200" height="720" loading="lazy" alt="" />
+              <img src="/assets/covers/tile-coverage.webp" width="1200" height="720" alt="" />
             </div>
             <div class="card-title">
-              <h3>四旋翼与地面站</h3>
+              <h3>周期图案采样</h3>
               <svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
                 <path d="M3 12h18m-7-7 7 7-7 7" />
               </svg>
             </div>
-            <p>和同学一起做四旋翼时，我开发了 Windows 地面站，用来查看串口收发的字节。</p></a
+            <p>步长固定为 3，只改起点，覆盖位置从 16 增至 48，再到 144。</p></a
           >
         </div>
       </section>
       <section class="other">
         <div class="section-top">
-          <h2>更多项目</h2>
+          <h2>项目手记</h2>
           <a href="/zh/archive/" class="all-link"
             >全部作品<svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
               <path d="M3 12h18m-7-7 7 7-7 7" /></svg
           ></a>
         </div>
-        <a class="project-row" id="document-extraction" href="/zh/projects/document-extraction/"
-          ><span class="name">本地文档字段提取</span><span class="cat">多模态系统</span
+        <a class="project-row lined" id="humanoid" href="/zh/projects/humanoid/"
+          ><span class="name"
+            >MuJoCo 模型复查<small
+              >我从两种初始姿态回放了十个 PPO 模型，发现文件夹名容易让人误解结果。</small
+            ></span
+          ><span class="cat">强化学习</span
           ><svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
             <path d="M3 12h18m-7-7 7 7-7 7" /></svg></a
-        ><a class="project-row" id="index-ownership" href="/zh/projects/index-ownership/"
-          ><span class="name">指数基金持仓与市场结构</span><span class="cat">实证金融</span
+        ><a class="project-row lined" id="index-ownership" href="/zh/projects/index-ownership/"
+          ><span class="name"
+            >指数基金持仓与市场结构<small
+              >少一只股票，估计值就变号。再查 144 份申报，还发现了时间问题。</small
+            ></span
+          ><span class="cat">实证金融</span
           ><svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
             <path d="M3 12h18m-7-7 7 7-7 7" /></svg></a
-        ><a class="project-row" id="temporal-validation" href="/zh/projects/temporal-validation/"
-          ><span class="name">同一交易规则在不同时段的表现</span><span class="cat">时间序列验证</span
+        ><a class="project-row lined" id="temporal-validation" href="/zh/projects/temporal-validation/"
+          ><span class="name"
+            >比赛规则的时间验证<small>同一条比赛规则，前后两段各 14 天的分数相差 62.09。</small></span
+          ><span class="cat">时间序列验证</span
           ><svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
             <path d="M3 12h18m-7-7 7 7-7 7" /></svg></a
-        ><a class="project-row" id="humanoid" href="/zh/projects/humanoid/"
-          ><span class="name">MuJoCo 人形机器人起身训练</span><span class="cat">强化学习</span
+        ><a class="project-row lined" id="quadrotor" href="/zh/projects/quadrotor/"
+          ><span class="name"
+            >四旋翼与地面站<small
+              >两个人的飞行器项目，和我为检查串口字节写的 Windows 地面站。</small
+            ></span
+          ><span class="cat">嵌入式系统</span
+          ><svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
+            <path d="M3 12h18m-7-7 7 7-7 7" /></svg></a
+        ><a class="project-row lined" id="excel-matching" href="/zh/projects/excel-matching/"
+          ><span class="name"
+            >Excel 模糊匹配<small>对调标准表里的两行，同一条商品编码会匹配到不同标准值。</small></span
+          ><span class="cat">数据工具</span
+          ><svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
+            <path d="M3 12h18m-7-7 7 7-7 7" /></svg></a
+        ><a class="project-row lined" id="campus-network" href="/zh/projects/campus-network/"
+          ><span class="name"
+            >校园网络工具<small
+              >两小时高频检查多出 216 次轮询。预计时间过去以后，计数还在增加。</small
+            ></span
+          ><span class="cat">实用工具</span
           ><svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
             <path d="M3 12h18m-7-7 7 7-7 7" /></svg
         ></a>

@@ -6,7 +6,7 @@
     <title>Local Document Extraction · Aibo Ge</title>
     <meta
       name="description"
-      content="Two tools for turning documents into structured fields. One lets a person refine a template while reading a document. The other handles a queue of multi-page jobs."
+      content="Page two says CNY 120. Page three says CNY 98. My batch extractor keeps 120. It gives the same answer in all six possible page completion orders, including the ones where 98 is a correction."
     />
     <meta name="theme-color" content="#fafaf8" />
     <link rel="canonical" href="https://albert7519.github.io/projects/document-extraction/" />
@@ -25,14 +25,20 @@
     <meta property="og:url" content="https://albert7519.github.io/projects/document-extraction/" />
     <meta
       property="og:description"
-      content="Two tools for turning documents into structured fields. One lets a person refine a template while reading a document. The other handles a queue of multi-page jobs."
+      content="Page two says CNY 120. Page three says CNY 98. My batch extractor keeps 120. It gives the same answer in all six possible page completion orders, including the ones where 98 is a correction."
     />
-    <meta property="og:image" content="https://albert7519.github.io/assets/share.png" />
+    <meta
+      property="og:image"
+      content="https://albert7519.github.io/assets/covers/document-extraction.webp"
+    />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="apple-touch-icon" href="/assets/mark.png" />
     <link rel="icon" href="/assets/aibo.svg" type="image/svg+xml" />
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/dm-sans.woff2" />
     <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/notes.css" />
+    <script src="/projects/document-extraction/reconcile.js" defer></script>
+    <script src="/evidence.js" defer></script>
   </head>
   <body id="top">
     <a href="#main" class="skip">Skip to content</a>
@@ -57,60 +63,226 @@
         >
       </nav>
     </header>
-    <main id="main" class="frame reading">
-      <a class="back" href="/#work"
+    <main id="main" class="frame reading notes">
+      <a class="back" href="/archive/#document-extraction"
         ><svg aria-hidden="true" class="icon left-icon" viewBox="0 0 24 24">
           <path d="M21 12H3m7 7-7-7 7-7" /></svg
         >All projects</a
       >
       <header class="detail">
-        <p class="eyebrow">Project notes &nbsp;/&nbsp; Multimodal systems</p>
-        <h1 class="page-title">Local Document Extraction</h1>
-        <p class="deck">
-          Two tools for turning documents into structured fields. One lets a person refine a template
-          while reading a document. The other handles a queue of multi-page jobs.
-        </p>
-        <div class="cta-row">
-          <a class="flow" href="https://github.com/Albert7519/LightVLMInvoice"
-            >Async implementation<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
-              <path d="M5 19 19 5M6 5h13v13" /></svg></a
-          ><a class="flow" href="https://github.com/Albert7519/LocalLlmOcr"
-            >Local template editor<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+        <div class="lead">
+          <p class="eyebrow">Local Document Extraction <span> / </span> Multimodal systems</p>
+          <h1 class="page-title">One invoice, two totals</h1>
+          <p class="deck">
+            Page two says CNY 120. Page three says CNY 98. My batch extractor keeps 120. It gives the
+            same answer in all six possible page completion orders, including the ones where 98 is a
+            correction.
+          </p>
+          <div class="cta-row">
+            <a class="flow" href="#inspect"
+              >Explore the result<svg aria-hidden="true" class="icon down-icon" viewBox="0 0 24 24">
+                <path d="M12 3v18m-7-7 7 7 7-7" /></svg></a
+            ><a
+              class="flow"
+              href="https://github.com/Albert7519/LightVLMInvoice/blob/3a6da8daf547f23a351d0ea398bfa1b39443aa47/backend/tasks.py"
+              >Original merge code<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+                <path d="M5 19 19 5M6 5h13v13" /></svg></a
+            ><a class="flow" href="#sources"
+              >Data & references<svg aria-hidden="true" class="icon down-icon" viewBox="0 0 24 24">
+                <path d="M12 3v18m-7-7 7 7 7-7" /></svg
+            ></a>
+          </div>
+        </div>
+        <figure class="plate">
+          <svg
+            viewBox="0 0 360 236"
+            role="img"
+            aria-label="Fabricated invoice A-407, three pages in source order."
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <rect x="4" y="19" width="107" height="147" rx="3" fill="#e3e6ea" />
+            <rect x="5" y="20" width="105" height="145" rx="2" fill="white" />
+            <text x="14" y="42" fill="#17223b" font-size="13" text-anchor="start" font-weight="450">
+              A-407
+            </text>
+            <text x="100" y="42" fill="#59647b" font-size="12" text-anchor="end" font-weight="450">
+              01
+            </text>
+            <rect x="14" y="56" width="55" height="3" rx="0" fill="#dce1eb" />
+            <rect x="14" y="67" width="87" height="3" rx="0" fill="#dce1eb" />
+            <rect x="14" y="78" width="87" height="3" rx="0" fill="#dce1eb" />
+            <rect x="14" y="89" width="55" height="3" rx="0" fill="#dce1eb" />
+            <rect x="14" y="100" width="87" height="3" rx="0" fill="#dce1eb" />
+            <line
+              x1="14"
+              y1="121"
+              x2="100"
+              y2="121"
+              stroke="#bdc6d7"
+              stroke-width="1"
+              stroke-dasharray="3 2"
+            />
+            <text x="100" y="146" fill="#59647b" font-size="16" text-anchor="end" font-weight="450">
+              —
+            </text>
+            <rect x="124" y="19" width="107" height="147" rx="3" fill="#e3e6ea" />
+            <rect x="125" y="20" width="105" height="145" rx="2" fill="white" />
+            <text x="134" y="42" fill="#17223b" font-size="13" text-anchor="start" font-weight="450">
+              A-407
+            </text>
+            <text x="220" y="42" fill="#59647b" font-size="12" text-anchor="end" font-weight="450">
+              02
+            </text>
+            <rect x="134" y="56" width="55" height="3" rx="0" fill="#dce1eb" />
+            <rect x="134" y="67" width="87" height="3" rx="0" fill="#dce1eb" />
+            <rect x="134" y="78" width="87" height="3" rx="0" fill="#dce1eb" />
+            <rect x="134" y="89" width="55" height="3" rx="0" fill="#dce1eb" />
+            <rect x="134" y="100" width="87" height="3" rx="0" fill="#dce1eb" />
+            <line
+              x1="134"
+              y1="121"
+              x2="220"
+              y2="121"
+              stroke="#bdc6d7"
+              stroke-width="1"
+              stroke-dasharray="3 2"
+            />
+            <text x="220" y="146" fill="#1645fa" font-size="16" text-anchor="end" font-weight="450">
+              120.00
+            </text>
+            <rect x="244" y="19" width="107" height="147" rx="3" fill="#e3e6ea" />
+            <rect x="245" y="20" width="105" height="145" rx="2" fill="white" />
+            <text x="254" y="42" fill="#17223b" font-size="13" text-anchor="start" font-weight="450">
+              A-407
+            </text>
+            <text x="340" y="42" fill="#59647b" font-size="12" text-anchor="end" font-weight="450">
+              03
+            </text>
+            <rect x="254" y="56" width="55" height="3" rx="0" fill="#dce1eb" />
+            <rect x="254" y="67" width="87" height="3" rx="0" fill="#dce1eb" />
+            <rect x="254" y="78" width="87" height="3" rx="0" fill="#dce1eb" />
+            <rect x="254" y="89" width="55" height="3" rx="0" fill="#dce1eb" />
+            <rect x="254" y="100" width="87" height="3" rx="0" fill="#dce1eb" />
+            <line
+              x1="254"
+              y1="121"
+              x2="340"
+              y2="121"
+              stroke="#bdc6d7"
+              stroke-width="1"
+              stroke-dasharray="3 2"
+            />
+            <text x="340" y="146" fill="#c1470b" font-size="16" text-anchor="end" font-weight="450">
+              98.00
+            </text>
+            <line x1="177" y1="169" x2="177" y2="192" stroke="#1645fa" stroke-width="1.5" />
+            <line x1="297" y1="169" x2="297" y2="192" stroke="#c1470b" stroke-width="1.5" />
+            <line x1="177" y1="192" x2="297" y2="192" stroke="#59647b" stroke-width="1" />
+            <text x="237" y="217" fill="#17223b" font-size="13" text-anchor="middle" font-weight="450">
+              Two totals
+            </text>
+          </svg>
+          <figcaption>Fabricated invoice A-407, three pages in source order.</figcaption>
+        </figure>
+      </header>
+      <section class="chapter" id="part-1">
+        <h2><span>01 /</span>Where the smaller number goes</h2>
+        <div class="prose">
+          <p>
+            I built two ways to extract fields. In LocalLlmOcr a person can edit a field definition in
+            Streamlit, inspect the document and retry with Qwen-VL. In LightVLMInvoice a FastAPI endpoint
+            queues a Celery task. A worker fans the pages out to a thread pool, with five workers by
+            default.
+          </p>
+          <p>
+            As pages finish, the progress indicator moves from 30% to 90%. A failed future can advance
+            the counter too. The worker restores page order, groups by invoice number, appends line items
+            and fills blank fields. It compares parsed totals and keeps the larger one. That helps when
+            the first amount is a subtotal. A downward correction has exactly the wrong shape for that
+            rule.
+          </p>
+          <a
+            class="flow"
+            href="https://github.com/Albert7519/LightVLMInvoice/blob/3a6da8daf547f23a351d0ea398bfa1b39443aa47/backend/tasks.py"
+            >Original merge code<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
               <path d="M5 19 19 5M6 5h13v13" /></svg
           ></a>
         </div>
-      </header>
-      <figure class="story-figure">
-        <img
-          src="/assets/extraction.webp"
-          width="1500"
-          height="660"
-          alt="An illustrative document becomes a structured record."
-        />
-        <figcaption>An illustrative document becomes a structured record.</figcaption>
-      </figure>
-      <article class="story">
-        <h2>One document at a time</h2>
-        <p>
-          The local Streamlit application places an editable list of fields beside the document. A
-          vision-language model proposes values. The user can inspect a result, change a field definition
-          and try again before exporting the record.
-        </p>
-        <p>
-          For longer jobs I split the pipeline into upload, inference and export. FastAPI accepts a job
-          and Celery workers process the pages. The browser checks progress and offers the completed
-          spreadsheet.
-        </p>
-        <h2>Evaluation</h2>
-        <p>
-          The implementations show how a user can supervise extraction. Comparing recognition quality
-          across document types would require labeled fields and a consistent rule for deciding what
-          counts as a match.
-        </p>
-      </article>
-      <a class="nav-next" href="/projects/index-ownership/"
-        ><span>Next project</span>Index Ownership &amp; Market Structure
-        <svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
+      </section>
+      <section class="chapter" id="part-2">
+        <h2><span>02 /</span>The case that changed the design</h2>
+        <div class="prose">
+          <p>
+            I ran the original merge block in isolation on fabricated records. Changing the last page to
+            USD 160 left the first currency, CNY, in place while replacing the amount with 160. All six
+            completion orders produced the same combination. I never passed a real invoice through this
+            test.
+          </p>
+          <p>
+            The check below is a proposed review step for a file expected to contain one invoice. Switch
+            the page set to see when it withholds a total. The proposed check runs here in the browser
+            and is separate from the original worker.
+          </p>
+          <figure class="exhibit" data-case="document-extraction" id="inspect">
+            <div id="conditions"></div>
+            <div id="chart-body"></div>
+            <figcaption id="chart-caption" aria-live="polite">Figure settings</figcaption>
+            <noscript
+              >Enable JavaScript to change settings. The figures are also discussed in the
+              text.</noscript
+            >
+          </figure>
+        </div>
+      </section>
+      <section class="chapter" id="part-3">
+        <h2><span>03 /</span>A narrower export rule</h2>
+        <div class="prose">
+          <p>
+            Require each expected page exactly once, no failed page, and one consistent vendor, invoice
+            number and currency. Compare nonblank totals in integer minor units and accept exactly one
+            distinct value. That allows a cover sheet with no total. Conflicting values need a person who
+            can read the original context.
+          </p>
+          <p>
+            Two identical misreads still pass. So would some duplicate line items. To measure extraction
+            quality I would label source spans and final invoice fields separately, then report both
+            incorrect automatic exports and the fraction sent for review. The current tests exercise
+            reconciliation only.
+          </p>
+        </div>
+      </section>
+      <section class="chapter resources" id="sources">
+        <h2>Data & references</h2>
+        <div class="prose">
+          <a
+            class="flow"
+            href="https://github.com/Albert7519/LightVLMInvoice/blob/3a6da8daf547f23a351d0ea398bfa1b39443aa47/backend/tasks.py"
+            >Original merge code<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a class="flow" href="https://github.com/Albert7519/LocalLlmOcr"
+            >Interactive extractor<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a class="flow" href="/projects/document-extraction/reconcile.js"
+            >Proposed review step<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a
+            class="flow"
+            href="https://github.com/Albert7519/Albert7519.github.io/blob/main/tests/notes.test.js"
+            >Tests with fictional records<svg
+              aria-hidden="true"
+              class="icon out-icon"
+              viewBox="0 0 24 24"
+            >
+              <path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a>
+        </div>
+      </section>
+      <a class="nav-next" href="/projects/retail/"
+        ><span>Read next</span>Retail Decision Studio<svg
+          aria-hidden="true"
+          class="icon right-icon"
+          viewBox="0 0 24 24"
+        >
           <path d="M3 12h18m-7-7 7 7-7 7" /></svg
       ></a>
     </main>

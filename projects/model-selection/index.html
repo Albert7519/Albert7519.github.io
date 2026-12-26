@@ -6,7 +6,7 @@
     <title>Model Selection Stability · Aibo Ge</title>
     <meta
       name="description"
-      content="I compared four classifiers on the same 480 synthetic observations. The RBF SVM won ten of twelve partitions. Extra Trees won the other two. Move the seed to see how the rankings change."
+      content="On one synthetic dataset the winner changed twice in twelve partitions. That left a more useful question. If I spent five times as much on model selection, would I get a better prediction on new examples?"
     />
     <meta name="theme-color" content="#fafaf8" />
     <link rel="canonical" href="https://albert7519.github.io/projects/model-selection/" />
@@ -21,7 +21,7 @@
     <meta property="og:url" content="https://albert7519.github.io/projects/model-selection/" />
     <meta
       property="og:description"
-      content="I compared four classifiers on the same 480 synthetic observations. The RBF SVM won ten of twelve partitions. Extra Trees won the other two. Move the seed to see how the rankings change."
+      content="On one synthetic dataset the winner changed twice in twelve partitions. That left a more useful question. If I spent five times as much on model selection, would I get a better prediction on new examples?"
     />
     <meta
       property="og:image"
@@ -33,6 +33,8 @@
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/dm-sans.woff2" />
     <link rel="stylesheet" href="/style.css" />
     <link rel="stylesheet" href="/lab.css" />
+    <link rel="stylesheet" href="/notes.css" />
+    <script src="/evidence.js" defer></script>
     <script src="/projects/model-selection/demo.js" defer></script>
   </head>
   <body id="top">
@@ -58,110 +60,297 @@
         >
       </nav>
     </header>
-    <main id="main" class="frame reading">
-      <a class="back" href="/#work"
+    <main id="main" class="frame reading notes">
+      <a class="back" href="/archive/#model-selection"
         ><svg aria-hidden="true" class="icon left-icon" viewBox="0 0 24 24">
           <path d="M21 12H3m7 7-7-7 7-7" /></svg
         >All projects</a
       >
       <header class="detail">
-        <p class="eyebrow">Model Selection Stability &nbsp;/&nbsp; Machine learning</p>
-        <h1 class="page-title">Does the winner depend on the split?</h1>
-        <p class="deck">
-          I compared four classifiers on the same 480 synthetic observations. The RBF SVM won ten of
-          twelve partitions. Extra Trees won the other two. Move the seed to see how the rankings change.
-        </p>
-        <div class="cta-row">
-          <a class="flow" href="https://github.com/Albert7519/split-stability-lab"
-            >View source<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+        <div class="lead">
+          <p class="eyebrow">Model Selection Stability <span> / </span> Machine learning</p>
+          <h1 class="page-title">Would I pay for 48 more fits?</h1>
+          <p class="deck">
+            On one synthetic dataset the winner changed twice in twelve partitions. That left a more
+            useful question. If I spent five times as much on model selection, would I get a better
+            prediction on new examples?
+          </p>
+          <div class="cta-row">
+            <a class="flow" href="#inspect"
+              >Explore the result<svg aria-hidden="true" class="icon down-icon" viewBox="0 0 24 24">
+                <path d="M12 3v18m-7-7 7 7 7-7" /></svg></a
+            ><a class="flow" href="#demo"
+              >Try the demo<svg aria-hidden="true" class="icon down-icon" viewBox="0 0 24 24">
+                <path d="M12 3v18m-7-7 7 7 7-7" /></svg></a
+            ><a class="flow" href="https://github.com/Albert7519/split-stability-lab"
+              >GitHub<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+                <path d="M5 19 19 5M6 5h13v13" /></svg></a
+            ><a class="flow" href="#sources"
+              >Data & references<svg aria-hidden="true" class="icon down-icon" viewBox="0 0 24 24">
+                <path d="M12 3v18m-7-7 7 7 7-7" /></svg
+            ></a>
+          </div>
+        </div>
+        <figure class="plate">
+          <svg
+            viewBox="0 0 360 236"
+            role="img"
+            aria-label="Each bar is a task, sorted by the gain from five partitions."
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <text x="4" y="20" fill="#59647b" font-size="13" text-anchor="start" font-weight="450">
+              Δ held-out AP
+            </text>
+            <text x="356" y="20" fill="#59647b" font-size="13" text-anchor="end" font-weight="450">
+              32 tasks
+            </text>
+            <line x1="2" y1="48.9" x2="358" y2="48.9" stroke="#dce1eb" stroke-width="1" />
+            <line x1="2" y1="109.45" x2="358" y2="109.45" stroke="#dce1eb" stroke-width="1" />
+            <line x1="2" y1="170" x2="358" y2="170" stroke="#bdc6d7" stroke-width="1" />
+            <line x1="2" y1="204.6" x2="358" y2="204.6" stroke="#dce1eb" stroke-width="1" />
+            <rect x="3" y="40.795" width="7" height="129.205" rx="1" fill="#1645fa" />
+            <rect x="14.18" y="76.5575" width="7" height="93.4425" rx="1" fill="#1645fa" />
+            <rect x="25.36" y="122.785" width="7" height="47.2152" rx="1" fill="#1645fa" />
+            <rect x="36.54" y="132.18" width="7" height="37.8195" rx="1" fill="#1645fa" />
+            <rect x="47.72" y="159.61" width="7" height="10.3904" rx="1" fill="#1645fa" />
+            <rect x="58.9" y="160.089" width="7" height="9.91117" rx="1" fill="#1645fa" />
+            <rect x="70.08" y="169" width="7" height="3" rx="1" fill="#7e889d" />
+            <rect x="81.26" y="169" width="7" height="3" rx="1" fill="#7e889d" />
+            <rect x="92.44" y="169" width="7" height="3" rx="1" fill="#7e889d" />
+            <rect x="103.62" y="169" width="7" height="3" rx="1" fill="#7e889d" />
+            <rect x="114.8" y="169" width="7" height="3" rx="1" fill="#7e889d" />
+            <rect x="125.98" y="169" width="7" height="3" rx="1" fill="#7e889d" />
+            <rect x="137.16" y="169" width="7" height="3" rx="1" fill="#7e889d" />
+            <rect x="148.34" y="169" width="7" height="3" rx="1" fill="#7e889d" />
+            <rect x="159.52" y="169" width="7" height="3" rx="1" fill="#7e889d" />
+            <rect x="170.7" y="169" width="7" height="3" rx="1" fill="#7e889d" />
+            <rect x="181.88" y="169" width="7" height="3" rx="1" fill="#7e889d" />
+            <rect x="193.06" y="169" width="7" height="3" rx="1" fill="#7e889d" />
+            <rect x="204.24" y="169" width="7" height="3" rx="1" fill="#7e889d" />
+            <rect x="215.42" y="169" width="7" height="3" rx="1" fill="#7e889d" />
+            <rect x="226.6" y="169" width="7" height="3" rx="1" fill="#7e889d" />
+            <rect x="237.78" y="169" width="7" height="3" rx="1" fill="#7e889d" />
+            <rect x="248.96" y="169" width="7" height="3" rx="1" fill="#7e889d" />
+            <rect x="260.14" y="169" width="7" height="3" rx="1" fill="#7e889d" />
+            <rect x="271.32" y="169" width="7" height="3" rx="1" fill="#7e889d" />
+            <rect x="282.5" y="169" width="7" height="3" rx="1" fill="#7e889d" />
+            <rect x="293.68" y="169" width="7" height="3" rx="1" fill="#7e889d" />
+            <rect x="304.86" y="169" width="7" height="3" rx="1" fill="#7e889d" />
+            <rect x="316.04" y="169" width="7" height="3" rx="1" fill="#7e889d" />
+            <rect x="327.22" y="169" width="7" height="3" rx="1" fill="#7e889d" />
+            <rect x="338.4" y="169" width="7" height="15.2967" rx="1" fill="#c1470b" />
+            <rect x="349.58" y="169" width="7" height="21.4503" rx="1" fill="#c1470b" />
+            <text x="20" y="44" fill="#1645fa" font-size="13" text-anchor="start" font-weight="450">
+              +0.0747
+            </text>
+            <text x="341" y="214" fill="#c1470b" font-size="13" text-anchor="end" font-weight="450">
+              −0.0124
+            </text>
+            <text x="191" y="155" fill="#59647b" font-size="13" text-anchor="middle" font-weight="450">
+              24 ties
+            </text>
+          </svg>
+          <figcaption>Each bar is a task, sorted by the gain from five partitions.</figcaption>
+        </figure>
+      </header>
+      <section class="chapter" id="part-1">
+        <h2><span>01 /</span>Two decisions, one test set</h2>
+        <div class="prose">
+          <p>
+            For each of 32 tasks I generated 960 observations together, then randomly locked away half.
+            The remaining 480 fed four fixed pipelines for logistic regression, RBF SVM, random forest
+            and Extra Trees. Preprocessing was fitted inside each fold.
+          </p>
+          <p>
+            One rule ranks by a single three-fold average. The other uses the mean over five three-fold
+            partitions, including the first. That costs 12 versus 60 fits before refitting. I scored the
+            choices on the same held-out half using average precision (AP), which summarizes the
+            precision–recall curve.
+          </p>
+          <figure
+            class="exhibit"
+            data-case="model-selection"
+            data-source="/projects/model-selection/series.json"
+            id="inspect"
+          >
+            <div id="conditions"></div>
+            <div id="chart-body"></div>
+            <figcaption id="chart-caption" aria-live="polite">Figure settings</figcaption>
+            <noscript
+              >Enable JavaScript to change settings. The figures are also discussed in the
+              text.</noscript
+            >
+          </figure>
+        </div>
+      </section>
+      <section class="chapter" id="part-2">
+        <h2><span>02 /</span>Most decisions survived</h2>
+        <div class="prose">
+          <p>
+            In 18 tasks at least two models won individual partitions. Only eight decisions changed after
+            averaging. Six improved, two deteriorated, and 24 tied exactly. Task 30032 gained 0.0747 AP
+            by switching from SVM to Extra Trees. On 30010 a switch from random forest to Extra Trees
+            lost 0.0124.
+          </p>
+          <p>
+            The two largest gains add up to about three quarters of the net gain. I picked those examples
+            after seeing the scores. Across all tasks mean AP rose from 0.80333 to 0.80859, a paired
+            difference of 0.00526 with a standard error of 0.00303. Always using the SVM scored 0.80282
+            with no selection fits.
+          </p>
+          <p>
+            For this generator I’d keep the fixed SVM as a baseline and report the 32 paired differences
+            alongside any new selector. A different class balance or model family could change the
+            trade-off.
+          </p>
+          <a class="flow" href="https://github.com/Albert7519/split-stability-lab/blob/main/paired.py"
+            >Generator and paired comparison<svg
+              aria-hidden="true"
+              class="icon out-icon"
+              viewBox="0 0 24 24"
+            >
               <path d="M5 19 19 5M6 5h13v13" /></svg
           ></a>
         </div>
-      </header>
-      <article class="lab">
-        <noscript>Enable JavaScript to run the interactive experiment.</noscript>
-        <section class="experiment-box" aria-labelledby="s1">
-          <div class="topline">
-            <h2 id="s1">Model ranking by split</h2>
-            <span class="stamp" id="context"></span>
-          </div>
-          <div class="surface">
-            <div class="visual">
-              <p class="cap">Inner mean average precision · higher is better</p>
-              <div id="ranking"></div>
-              <p class="small" id="axis"></p>
-            </div>
-            <div class="dash">
-              <div class="wide">
-                <label for="seed">Partition seed <output id="current"></output></label>
-                <input type="range" min="100" max="111" value="100" id="seed" step="1" />
-              </div>
-              <div class="wide">
-                <p class="label">Wins in 12 partitions</p>
-                <p class="small" id="counts"></p>
-              </div>
-              <p class="note wide" id="info"></p>
-            </div>
-          </div>
-          <div class="metrics" aria-live="polite">
-            <div><span>Winning AP</span><strong id="winning"></strong></div>
-            <div><span>Lead over second</span><strong id="lead"></strong></div>
-            <div><span>Outer pooled AP</span><strong id="outer"></strong></div>
-          </div>
-        </section>
-        <p class="explain" id="caption"></p>
-        <div class="notes">
-          <section>
-            <h2>What changes with the seed?</h2>
-            <p>
-              Hold the observations, feature values and model settings fixed. A different partition
-              changes which examples each model sees during training. Close scores can switch places.
-              Counting first-place finishes reveals information a single ranking hides.
-            </p>
-          </section>
-          <section>
-            <h2>Why two different AP values?</h2>
-            <p>
-              The ranking shows average precision (AP) averaged across validation folds during selection.
-              The outer score pools predictions made for held-out observations across five folds. It
-              estimates how the full selection procedure performs. It stays fixed while you inspect
-              alternative inner splits.
-            </p>
-          </section>
+      </section>
+      <section class="chapter" id="part-3">
+        <h2><span>03 /</span>Where the question began</h2>
+        <div class="prose">
+          <p>
+            Here the dataset stays fixed. RBF SVM wins ten partitions and Extra Trees wins two. The
+            twelve splits reuse observations. Expand the nested evaluation to see the separate outer
+            scoring stage.
+          </p>
         </div>
-        <details>
-          <summary>Inspect the five outer folds</summary>
-          <p>
-            The same 480 observations contain missing features. Each outer training set gets a fresh
-            three-fold search over four model families. Median imputation and scaling are fitted inside
-            each training fold. The table shows how the winners change across the five outer folds.
-          </p>
-          <div class="tablebox">
-            <table>
-              <thead>
-                <tr>
-                  <th>Fold</th>
-                  <th>Selected family</th>
-                  <th>Rows</th>
-                  <th>AP</th>
-                </tr>
-              </thead>
-              <tbody id="audit"></tbody>
-            </table>
+      </section>
+      <div class="pilot" id="demo">
+        <article class="lab">
+          <noscript>Enable JavaScript to run the interactive experiment.</noscript>
+          <section class="experiment-box" aria-labelledby="s1">
+            <div class="topline">
+              <h2 id="s1">Model ranking by split</h2>
+              <span class="stamp" id="context"></span>
+            </div>
+            <div class="surface">
+              <div class="visual">
+                <p class="cap">Inner mean average precision · higher is better</p>
+                <div id="ranking"></div>
+                <p class="small" id="axis"></p>
+              </div>
+              <div class="dash">
+                <div class="wide">
+                  <label for="seed">Partition seed <output id="current"></output></label>
+                  <input type="range" min="100" max="111" value="100" id="seed" step="1" />
+                </div>
+                <div class="wide">
+                  <p class="label">Wins in 12 partitions</p>
+                  <p class="small" id="counts"></p>
+                </div>
+                <p class="note wide" id="info"></p>
+              </div>
+            </div>
+            <div class="metrics" aria-live="polite">
+              <div><span>Winning AP</span><strong id="winning"></strong></div>
+              <div><span>Lead over second</span><strong id="lead"></strong></div>
+              <div><span>Outer pooled AP</span><strong id="outer"></strong></div>
+            </div>
+          </section>
+          <p class="explain" id="caption"></p>
+          <div class="notes">
+            <section>
+              <h2>What changes with the seed?</h2>
+              <p>
+                Hold the observations, feature values and model settings fixed. A different partition
+                changes which examples each model sees during training. Close scores can switch places.
+                Counting first-place finishes reveals information a single ranking hides.
+              </p>
+            </section>
+            <section>
+              <h2>Why two different AP values?</h2>
+              <p>
+                The ranking shows average precision (AP) averaged across validation folds during
+                selection. The outer score pools predictions made for held-out observations across five
+                folds. It estimates how the full selection procedure performs. It stays fixed while you
+                inspect alternative inner splits.
+              </p>
+            </section>
           </div>
-          <p>
-            The twelve ranking runs reuse the same observations. Their rankings are correlated. Only a
-            fresh sample can tell us how well the selection process transfers to new data.
+          <details>
+            <summary>Inspect the five outer folds</summary>
+            <p>
+              The same 480 observations contain missing features. Each outer training set gets a fresh
+              three-fold search over four model families. Median imputation and scaling are fitted inside
+              each training fold. The table shows how the winners change across the five outer folds.
+            </p>
+            <div class="tablebox">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Fold</th>
+                    <th>Selected family</th>
+                    <th>Rows</th>
+                    <th>AP</th>
+                  </tr>
+                </thead>
+                <tbody id="audit"></tbody>
+              </table>
+            </div>
+            <p>
+              The twelve ranking runs reuse the same observations. Their rankings are correlated. Only a
+              fresh sample can tell us how well the selection process transfers to new data.
+            </p>
+          </details>
+          <p class="credit">
+            Aibo Ge · Independent simulation. All observations and labels are generated locally.
+            Interactive edition developed with AI assistance.
           </p>
-        </details>
-        <p class="credit">
-          Aibo Ge · Independent simulation. All observations and labels are generated locally.
-          Interactive edition developed with AI assistance.
-        </p>
-      </article>
-      <a class="nav-next" href="/projects/quadrotor/"
-        ><span>Next project</span>Quadrotor &amp; Ground Station
-        <svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
+        </article>
+      </div>
+      <section class="chapter resources" id="sources">
+        <h2>Data & references</h2>
+        <div class="prose">
+          <a class="flow" href="https://github.com/Albert7519/split-stability-lab"
+            >Source and reproduction instructions<svg
+              aria-hidden="true"
+              class="icon out-icon"
+              viewBox="0 0 24 24"
+            >
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a class="flow" href="https://github.com/Albert7519/split-stability-lab/blob/main/paired.py"
+            >Generator and paired comparison<svg
+              aria-hidden="true"
+              class="icon out-icon"
+              viewBox="0 0 24 24"
+            >
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a class="flow" href="https://github.com/Albert7519/split-stability-lab/blob/main/paired.json"
+            >All scores and fold winners<svg
+              aria-hidden="true"
+              class="icon out-icon"
+              viewBox="0 0 24 24"
+            >
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a
+            class="flow"
+            href="https://scikit-learn.org/stable/auto_examples/model_selection/plot_nested_cross_validation_iris.html"
+            >scikit-learn · Nested validation<svg
+              aria-hidden="true"
+              class="icon out-icon"
+              viewBox="0 0 24 24"
+            >
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a class="flow" href="/projects/model-selection/series.json"
+            >Figure data · JSON<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a>
+        </div>
+      </section>
+      <a class="nav-next" href="/projects/tile-coverage/"
+        ><span>Read next</span>Sampling a Repeating Pattern<svg
+          aria-hidden="true"
+          class="icon right-icon"
+          viewBox="0 0 24 24"
+        >
           <path d="M3 12h18m-7-7 7 7-7 7" /></svg
       ></a>
     </main>

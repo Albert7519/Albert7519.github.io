@@ -6,7 +6,7 @@
     <title>SonoVision · Aibo Ge</title>
     <meta
       name="description"
-      content="Smoothing an image can hide a thin boundary. Drag the divider to compare the same region before and after filtering, then export both views with their settings. Every pixel comes from a generated test pattern."
+      content="The thin rim of the left circle takes up just 0.67% of the synthetic scan. I tried scoring those pixels separately. The best smoothing radius fell from four pixels to one."
     />
     <meta name="theme-color" content="#fafaf8" />
     <link rel="canonical" href="https://albert7519.github.io/projects/sonovision/" />
@@ -17,7 +17,7 @@
     <meta property="og:url" content="https://albert7519.github.io/projects/sonovision/" />
     <meta
       property="og:description"
-      content="Smoothing an image can hide a thin boundary. Drag the divider to compare the same region before and after filtering, then export both views with their settings. Every pixel comes from a generated test pattern."
+      content="The thin rim of the left circle takes up just 0.67% of the synthetic scan. I tried scoring those pixels separately. The best smoothing radius fell from four pixels to one."
     />
     <meta property="og:image" content="https://albert7519.github.io/assets/covers/sonovision.webp" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -26,6 +26,8 @@
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/dm-sans.woff2" />
     <link rel="stylesheet" href="/style.css" />
     <link rel="stylesheet" href="/lab.css" />
+    <link rel="stylesheet" href="/notes.css" />
+    <script src="/evidence.js" defer></script>
     <script src="/projects/sonovision/demo.js" defer></script>
   </head>
   <body id="top">
@@ -51,132 +53,363 @@
         >
       </nav>
     </header>
-    <main id="main" class="frame reading">
-      <a class="back" href="/#work"
+    <main id="main" class="frame reading notes">
+      <a class="back" href="/archive/#sonovision"
         ><svg aria-hidden="true" class="icon left-icon" viewBox="0 0 24 24">
           <path d="M21 12H3m7 7-7-7 7-7" /></svg
         >All projects</a
       >
       <header class="detail">
-        <p class="eyebrow">SonoVision &nbsp;/&nbsp; Image processing</p>
-        <h1 class="page-title">What disappears with the noise?</h1>
-        <p class="deck">
-          Smoothing an image can hide a thin boundary. Drag the divider to compare the same region before
-          and after filtering, then export both views with their settings. Every pixel comes from a
-          generated test pattern.
-        </p>
-        <div class="cta-row">
-          <a class="flow" href="https://github.com/Albert7519/sonovision-review"
-            >View source<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+        <div class="lead">
+          <p class="eyebrow">SonoVision <span> / </span> Image processing</p>
+          <h1 class="page-title">The 1,113 pixels I almost averaged away</h1>
+          <p class="deck">
+            The thin rim of the left circle takes up just 0.67% of the synthetic scan. I tried scoring
+            those pixels separately. The best smoothing radius fell from four pixels to one.
+          </p>
+          <div class="cta-row">
+            <a class="flow" href="#inspect"
+              >Explore the result<svg aria-hidden="true" class="icon down-icon" viewBox="0 0 24 24">
+                <path d="M12 3v18m-7-7 7 7 7-7" /></svg></a
+            ><a class="flow" href="#demo"
+              >Try the demo<svg aria-hidden="true" class="icon down-icon" viewBox="0 0 24 24">
+                <path d="M12 3v18m-7-7 7 7 7-7" /></svg></a
+            ><a class="flow" href="https://github.com/Albert7519/sonovision-review"
+              >GitHub<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+                <path d="M5 19 19 5M6 5h13v13" /></svg></a
+            ><a class="flow" href="#sources"
+              >Data & references<svg aria-hidden="true" class="icon down-icon" viewBox="0 0 24 24">
+                <path d="M12 3v18m-7-7 7 7 7-7" /></svg
+            ></a>
+          </div>
+        </div>
+        <figure class="plate">
+          <svg
+            viewBox="0 0 360 236"
+            role="img"
+            aria-label="Mean RMSE by radius in pixels. Rings mark the three minima."
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <line x1="32" y1="195" x2="350" y2="195" stroke="#dce1eb" stroke-width="1" />
+            <text x="23" y="200" fill="#59647b" font-size="12" text-anchor="end" font-weight="450">
+              0
+            </text>
+            <line x1="32" y1="158" x2="350" y2="158" stroke="#dce1eb" stroke-width="1" />
+            <text x="23" y="163" fill="#59647b" font-size="12" text-anchor="end" font-weight="450">
+              10
+            </text>
+            <line x1="32" y1="121" x2="350" y2="121" stroke="#dce1eb" stroke-width="1" />
+            <text x="23" y="126" fill="#59647b" font-size="12" text-anchor="end" font-weight="450">
+              20
+            </text>
+            <line x1="32" y1="84" x2="350" y2="84" stroke="#dce1eb" stroke-width="1" />
+            <text x="23" y="89" fill="#59647b" font-size="12" text-anchor="end" font-weight="450">
+              30
+            </text>
+            <line x1="32" y1="47" x2="350" y2="47" stroke="#dce1eb" stroke-width="1" />
+            <text x="23" y="52" fill="#59647b" font-size="12" text-anchor="end" font-weight="450">
+              40
+            </text>
+            <circle cx="40" cy="17" r="4" fill="#1645fa" />
+            <text x="51" y="21" fill="#17223b" font-size="12.4" text-anchor="start" font-weight="450">
+              Sector
+            </text>
+            <polyline
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              fill="none"
+              stroke="#1645fa"
+              stroke-width="2"
+              points="34.00,70.12 53.40,152.82 72.80,167.94 92.20,172.04 111.60,172.11 150.40,168.71 189.20,164.56 266.80,157.28 344.40,151.34"
+            />
+            <circle cx="34" cy="70.1179" r="2.4" fill="#1645fa" />
+            <circle cx="53.4" cy="152.82" r="2.4" fill="#1645fa" />
+            <circle cx="72.8" cy="167.94" r="2.4" fill="#1645fa" />
+            <circle cx="92.2" cy="172.036" r="2.4" fill="#1645fa" />
+            <circle cx="111.6" cy="172.114" r="2.4" fill="#1645fa" />
+            <circle cx="150.4" cy="168.708" r="2.4" fill="#1645fa" />
+            <circle cx="189.2" cy="164.562" r="2.4" fill="#1645fa" />
+            <circle cx="266.8" cy="157.284" r="2.4" fill="#1645fa" />
+            <circle cx="344.4" cy="151.339" r="2.4" fill="#1645fa" />
+            <circle cx="111.6" cy="172.114" r="6" fill="#1645fa" />
+            <circle cx="111.6" cy="172.114" r="2.4" fill="white" />
+            <circle cx="144" cy="17" r="4" fill="#c1470b" />
+            <text x="155" y="21" fill="#17223b" font-size="12.4" text-anchor="start" font-weight="450">
+              Rim
+            </text>
+            <polyline
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              fill="none"
+              stroke="#c1470b"
+              stroke-width="2"
+              points="34.00,45.70 53.40,123.86 72.80,114.17 92.20,96.90 111.60,82.30 150.40,62.74 189.20,51.43 266.80,39.85 344.40,34.10"
+            />
+            <circle cx="34" cy="45.6997" r="2.4" fill="#c1470b" />
+            <circle cx="53.4" cy="123.862" r="2.4" fill="#c1470b" />
+            <circle cx="72.8" cy="114.166" r="2.4" fill="#c1470b" />
+            <circle cx="92.2" cy="96.898" r="2.4" fill="#c1470b" />
+            <circle cx="111.6" cy="82.3037" r="2.4" fill="#c1470b" />
+            <circle cx="150.4" cy="62.7402" r="2.4" fill="#c1470b" />
+            <circle cx="189.2" cy="51.4303" r="2.4" fill="#c1470b" />
+            <circle cx="266.8" cy="39.8493" r="2.4" fill="#c1470b" />
+            <circle cx="344.4" cy="34.0994" r="2.4" fill="#c1470b" />
+            <circle cx="53.4" cy="123.862" r="6" fill="#c1470b" />
+            <circle cx="53.4" cy="123.862" r="2.4" fill="white" />
+            <circle cx="248" cy="17" r="4" fill="#007760" />
+            <text x="259" y="21" fill="#17223b" font-size="12.4" text-anchor="start" font-weight="450">
+              Core
+            </text>
+            <polyline
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              fill="none"
+              stroke="#007760"
+              stroke-width="2"
+              points="34.00,159.71 53.40,183.14 72.80,187.80 92.20,189.73 111.60,190.66 150.40,191.04 189.20,190.40 266.80,186.91 344.40,176.44"
+            />
+            <circle cx="34" cy="159.706" r="2.4" fill="#007760" />
+            <circle cx="53.4" cy="183.145" r="2.4" fill="#007760" />
+            <circle cx="72.8" cy="187.803" r="2.4" fill="#007760" />
+            <circle cx="92.2" cy="189.727" r="2.4" fill="#007760" />
+            <circle cx="111.6" cy="190.657" r="2.4" fill="#007760" />
+            <circle cx="150.4" cy="191.044" r="2.4" fill="#007760" />
+            <circle cx="189.2" cy="190.405" r="2.4" fill="#007760" />
+            <circle cx="266.8" cy="186.911" r="2.4" fill="#007760" />
+            <circle cx="344.4" cy="176.436" r="2.4" fill="#007760" />
+            <circle cx="150.4" cy="191.044" r="6" fill="#007760" />
+            <circle cx="150.4" cy="191.044" r="2.4" fill="white" />
+            <text x="34" y="219" fill="#59647b" font-size="13" text-anchor="middle" font-weight="450">
+              0
+            </text>
+            <text x="53.4" y="219" fill="#59647b" font-size="13" text-anchor="middle" font-weight="450">
+              1
+            </text>
+            <text x="72.8" y="219" fill="#59647b" font-size="13" text-anchor="middle" font-weight="450">
+              2
+            </text>
+            <text x="92.2" y="219" fill="#59647b" font-size="13" text-anchor="middle" font-weight="450">
+              3
+            </text>
+            <text x="111.6" y="219" fill="#59647b" font-size="13" text-anchor="middle" font-weight="450">
+              4
+            </text>
+            <text x="150.4" y="219" fill="#59647b" font-size="13" text-anchor="middle" font-weight="450">
+              6
+            </text>
+            <text x="189.2" y="219" fill="#59647b" font-size="13" text-anchor="middle" font-weight="450">
+              8
+            </text>
+            <text x="266.8" y="219" fill="#59647b" font-size="13" text-anchor="middle" font-weight="450">
+              12
+            </text>
+            <text x="344.4" y="219" fill="#59647b" font-size="13" text-anchor="middle" font-weight="450">
+              16
+            </text>
+          </svg>
+          <figcaption>Mean RMSE by radius in pixels. Rings mark the three minima.</figcaption>
+        </figure>
+      </header>
+      <section class="chapter" id="part-1">
+        <h2><span>01 /</span>Three ways to score one image</h2>
+        <div class="prose">
+          <p>
+            The source is a 720 × 432 test pattern with three targets. I held the geometry fixed, drew 24
+            noise fields and ran each through the same nine box-filter radii. For every image I computed
+            the root mean squared error (RMSE) in 8-bit intensity units, then averaged those 24 values.
+          </p>
+          <figure
+            class="exhibit"
+            data-case="sonovision"
+            data-source="/projects/sonovision/series.json"
+            id="inspect"
+          >
+            <div id="conditions"></div>
+            <div id="chart-body"></div>
+            <figcaption id="chart-caption" aria-live="polite">Figure settings</figcaption>
+            <noscript
+              >Enable JavaScript to change settings. The figures are also discussed in the
+              text.</noscript
+            >
+          </figure>
+          <p>
+            The whole sector includes 165,627 pixels. At radius four its error falls to 6.19. In the band
+            within two pixels of the left boundary, the same setting scores 30.46. Radius one gets the
+            band down to 19.23. In the quieter centre the minimum moves to six pixels.
+          </p>
+        </div>
+      </section>
+      <section class="chapter" id="part-2">
+        <h2><span>02 /</span>What counts as a clean target?</h2>
+        <div class="prose">
+          <p>
+            For a uniform random variable U the generator’s speckle term √(−log U) has mean √π/2. I
+            replaced the random terms by their means before clipping and quantization. This gives a known
+            idealized image. Clipping still separates that reference from the expected value of the
+            stored pixels.
+          </p>
+          <p>
+            Two summed-area tables keep the black background out of the filter. One accumulates
+            intensity, the other counts valid pixels. Near the sector edge the denominator shrinks with
+            the valid area, so black pixels outside the sector cannot darken it.
+          </p>
+          <a class="flow" href="https://github.com/Albert7519/sonovision-review/blob/main/study.js"
+            >Masks and scoring code<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
               <path d="M5 19 19 5M6 5h13v13" /></svg
           ></a>
         </div>
-      </header>
-      <article class="lab">
-        <noscript>Enable JavaScript to run the interactive experiment.</noscript>
-        <section class="experiment-box" aria-labelledby="s1">
-          <div class="topline">
-            <h2 id="s1">Image comparison</h2>
-            <span class="stamp">Synthetic phantom · demonstration only</span>
-          </div>
-          <div class="surface">
-            <div class="visual">
-              <div class="image-label">
-                <span class="green">Original</span><span class="yellow">Box mean</span>
-              </div>
-              <canvas
-                id="scan"
-                width="1440"
-                height="864"
-                aria-label="A simulated sector with three geometric targets. Original texture on the left, smoothed texture on the right."
-              ></canvas>
-              <p class="cap" id="touch"></p>
+      </section>
+      <section class="chapter" id="part-3">
+        <h2><span>03 /</span>Why the original stays visible</h2>
+        <div class="prose">
+          <p>
+            My part in the team project was the comparison interface and export design. Here the divider
+            tracks the same coordinates on both images. At 2× magnification, compare radii one and four
+            near the left circle. The export preserves both views and settings.
+          </p>
+          <p>
+            At radius zero the live change metric is zero by construction. It compares against the noisy
+            input. The error relative to the reference is still 33.75 over the sector. That is why the
+            two readouts disagree. This experiment uses only a generated pattern and cannot assess
+            clinical image quality.
+          </p>
+        </div>
+      </section>
+      <div class="pilot" id="demo">
+        <article class="lab">
+          <noscript>Enable JavaScript to run the interactive experiment.</noscript>
+          <section class="experiment-box" aria-labelledby="s1">
+            <div class="topline">
+              <h2 id="s1">Image comparison</h2>
+              <span class="stamp">Synthetic phantom · demonstration only</span>
             </div>
-            <div class="dash">
-              <div class="wide">
-                <p class="label">Layout</p>
-                <div class="options" id="mode">
-                  <button value="wipe">Wipe</button><button value="pair">Side by side</button>
+            <div class="surface">
+              <div class="visual">
+                <div class="image-label">
+                  <span class="green">Original</span><span class="yellow">Box mean</span>
+                </div>
+                <canvas
+                  id="scan"
+                  width="1440"
+                  height="864"
+                  aria-label="A simulated sector with three geometric targets. Original texture on the left, smoothed texture on the right."
+                ></canvas>
+                <p class="cap" id="touch"></p>
+              </div>
+              <div class="dash">
+                <div class="wide">
+                  <p class="label">Layout</p>
+                  <div class="options" id="mode">
+                    <button value="wipe">Wipe</button><button value="pair">Side by side</button>
+                  </div>
+                </div>
+                <div id="slide" class="wide">
+                  <label for="split">Divider <output id="percent"></output></label
+                  ><input type="range" min="5" max="95" value="48" id="split" />
+                </div>
+                <div class="wide">
+                  <label for="radius">Filter radius <output id="rad"></output></label
+                  ><input type="range" min="0" max="8" value="2" id="radius" />
+                </div>
+                <div class="wide">
+                  <label for="zoom">Inspect a region</label
+                  ><select id="zoom">
+                    <option value="all">Entire sector</option>
+                    <option value="left">Left circle · 2×</option>
+                    <option value="right">Right circle · 2×</option>
+                    <option value="lower">Lower circle · 2×</option>
+                  </select>
+                </div>
+                <div class="options wide">
+                  <button id="reset">Reset</button><button id="save" class="cta">Export PNG</button>
                 </div>
               </div>
-              <div id="slide" class="wide">
-                <label for="split">Divider <output id="percent"></output></label
-                ><input type="range" min="5" max="95" value="48" id="split" />
-              </div>
-              <div class="wide">
-                <label for="radius">Filter radius <output id="rad"></output></label
-                ><input type="range" min="0" max="8" value="2" id="radius" />
-              </div>
-              <div class="wide">
-                <label for="zoom">Inspect a region</label
-                ><select id="zoom">
-                  <option value="all">Entire sector</option>
-                  <option value="left">Left circle · 2×</option>
-                  <option value="right">Right circle · 2×</option>
-                  <option value="lower">Lower circle · 2×</option>
-                </select>
-              </div>
-              <div class="options wide">
-                <button id="reset">Reset</button><button id="save" class="cta">Export PNG</button>
-              </div>
             </div>
-          </div>
-          <div class="metrics" aria-live="polite">
-            <div><span>Filter window</span><strong id="windowSize"></strong></div>
-            <div><span>Pixels changed</span><strong id="changed"></strong></div>
-            <div><span>Mean |Δ|</span><strong id="diff"></strong></div>
-          </div>
-        </section>
-        <section id="output-preview" class="experiment-box" aria-labelledby="png-title" hidden>
-          <div class="topline">
-            <h2 id="png-title">Export preview · 1520 × 628</h2>
-            <a id="download" download>Save PNG ↓</a>
-          </div>
-          <img
-            id="png"
-            alt="Labelled pair of generated original and filtered panels with the seed, crop and radius"
-          />
-        </section>
-        <p class="explain">
-          The numbers measure full-sector pixel changes on an 8-bit scale. They say nothing about
-          diagnostic quality. Export always includes the original alongside the filtered image.
-        </p>
-        <div class="notes">
-          <section>
-            <h2>The review constraint</h2>
-            <p>
-              The team proposal explored an operator-controlled comparison for ultrasound teaching. My
-              work focused on the React poster, side-by-side presentation and export layout. This version
-              isolates that interaction for an offline review.
-            </p>
+            <div class="metrics" aria-live="polite">
+              <div><span>Filter window</span><strong id="windowSize"></strong></div>
+              <div><span>Pixels changed</span><strong id="changed"></strong></div>
+              <div><span>Mean |Δ|</span><strong id="diff"></strong></div>
+            </div>
           </section>
-          <section>
-            <h2>Look at the thin rings</h2>
-            <p>
-              Set the radius to zero. The two views should agree exactly. Zoom in on a ring and increase
-              the radius. As the random texture fades, the bright rim also spreads. A more uniform
-              appearance can come at the cost of local detail.
-            </p>
+          <section id="output-preview" class="experiment-box" aria-labelledby="png-title" hidden>
+            <div class="topline">
+              <h2 id="png-title">Export preview · 1520 × 628</h2>
+              <a id="download" download>Save PNG ↓</a>
+            </div>
+            <img
+              id="png"
+              alt="Labelled pair of generated original and filtered panels with the seed, crop and radius"
+            />
           </section>
-        </div>
-        <details>
-          <summary>What generated the image?</summary>
-          <p>
-            A seeded field of variable intensity forms a fan with three circular targets. The smoother
-            uses two integral images to average only nonzero pixels within that fan. Both panels share
-            the same crop rectangle. Neither view contains a medical scan. The prototype has no upload
-            control, persistent storage or remote inference endpoint.
+          <p class="explain">
+            The numbers measure full-sector pixel changes on an 8-bit scale. They say nothing about
+            diagnostic quality. Export always includes the original alongside the filtered image.
           </p>
-        </details>
-        <p class="credit">
-          Aibo Ge · Team concept, individual presentation and comparison design. This new offline
-          prototype uses a synthetic phantom and a conventional filter. No patient data, model inference
-          or clinical validation. Interactive edition developed with AI assistance.
-        </p>
-      </article>
-      <a class="nav-next" href="/projects/retail/"
-        ><span>Next project</span>Retail Decision Studio
-        <svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
+          <div class="notes">
+            <section>
+              <h2>The review constraint</h2>
+              <p>
+                The team proposal explored an operator-controlled comparison for ultrasound teaching. My
+                work focused on the React poster, side-by-side presentation and export layout. This
+                version isolates that interaction for an offline review.
+              </p>
+            </section>
+            <section>
+              <h2>Look at the thin rings</h2>
+              <p>
+                Set the radius to zero. The two views should agree exactly. Zoom in on a ring and
+                increase the radius. As the random texture fades, the bright rim also spreads. A more
+                uniform appearance can come at the cost of local detail.
+              </p>
+            </section>
+          </div>
+          <details>
+            <summary>What generated the image?</summary>
+            <p>
+              A seeded field of variable intensity forms a fan with three circular targets. The smoother
+              uses two integral images to average only nonzero pixels within that fan. Both panels share
+              the same crop rectangle. Neither view contains a medical scan. The prototype has no upload
+              control, persistent storage or remote inference endpoint.
+            </p>
+          </details>
+          <p class="credit">
+            Aibo Ge · Team concept, individual presentation and comparison design. This new offline
+            prototype uses a synthetic phantom and a conventional filter. No patient data, model
+            inference or clinical validation. Interactive edition developed with AI assistance.
+          </p>
+        </article>
+      </div>
+      <section class="chapter resources" id="sources">
+        <h2>Data & references</h2>
+        <div class="prose">
+          <a class="flow" href="https://github.com/Albert7519/sonovision-review"
+            >Source and reproduction instructions<svg
+              aria-hidden="true"
+              class="icon out-icon"
+              viewBox="0 0 24 24"
+            >
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a class="flow" href="https://github.com/Albert7519/sonovision-review/blob/main/study.js"
+            >Masks and scoring code<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a class="flow" href="https://github.com/Albert7519/sonovision-review/blob/main/study.json"
+            >All 24 paired fields<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a class="flow" href="https://github.com/Albert7519/sonovision-review/blob/main/phantom.js"
+            >Renderer and filter<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a class="flow" href="/projects/sonovision/series.json"
+            >Figure data · JSON<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a>
+        </div>
+      </section>
+      <a class="nav-next" href="/projects/model-selection/"
+        ><span>Read next</span>Model Selection Stability<svg
+          aria-hidden="true"
+          class="icon right-icon"
+          viewBox="0 0 24 24"
+        >
           <path d="M3 12h18m-7-7 7 7-7 7" /></svg
       ></a>
     </main>

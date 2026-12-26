@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Excel Fuzzy Matching · Aibo Ge</title>
+    <meta
+      name="description"
+      content="A1-B2 and AB-12 are distinct reference codes. Which one should A-1B2 become? In my Excel matcher the answer depends on which row came first, even at a fuzzy threshold of 100."
+    />
+    <meta name="theme-color" content="#fafaf8" />
+    <link rel="canonical" href="https://albert7519.github.io/projects/excel-matching/" />
+    <link rel="alternate" hreflang="en" href="https://albert7519.github.io/projects/excel-matching/" />
+    <link
+      rel="alternate"
+      hreflang="zh-CN"
+      href="https://albert7519.github.io/zh/projects/excel-matching/"
+    />
+    <meta property="og:title" content="Excel Fuzzy Matching · Aibo Ge" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://albert7519.github.io/projects/excel-matching/" />
+    <meta
+      property="og:description"
+      content="A1-B2 and AB-12 are distinct reference codes. Which one should A-1B2 become? In my Excel matcher the answer depends on which row came first, even at a fuzzy threshold of 100."
+    />
+    <meta property="og:image" content="https://albert7519.github.io/assets/share.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="apple-touch-icon" href="/assets/mark.png" />
+    <link rel="icon" href="/assets/aibo.svg" type="image/svg+xml" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/dm-sans.woff2" />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/notes.css" />
+    <script src="/evidence.js" defer></script>
+  </head>
+  <body id="top">
+    <a href="#main" class="skip">Skip to content</a>
+    <header class="topbar frame">
+      <a href="/" aria-label="Aibo Ge" class="identity"
+        ><img alt="" width="34" height="32" src="/assets/aibo.svg" /><span>Aibo Ge</span></a
+      >
+      <nav aria-label="Main">
+        <a href="/#work" aria-current="page">Work</a><a href="/about/">About</a
+        ><a href="/archive/">Archive</a>
+        <a class="out gh" href="https://github.com/Albert7519" aria-label="GitHub"
+          ><span>GitHub</span
+          ><svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+            <path d="M5 19 19 5M6 5h13v13" /></svg></a
+        ><a
+          href="/zh/projects/excel-matching/"
+          hreflang="zh-CN"
+          lang="zh-CN"
+          class="localize"
+          aria-label="切换到中文"
+          >中文</a
+        >
+      </nav>
+    </header>
+    <main id="main" class="frame reading notes">
+      <a class="back" href="/archive/#excel-matching"
+        ><svg aria-hidden="true" class="icon left-icon" viewBox="0 0 24 24">
+          <path d="M21 12H3m7 7-7-7 7-7" /></svg
+        >All projects</a
+      >
+      <header class="detail">
+        <div class="lead">
+          <p class="eyebrow">Excel Fuzzy Matching <span> / </span> Data tools</p>
+          <h1 class="page-title">A match that bypasses the threshold</h1>
+          <p class="deck">
+            A1-B2 and AB-12 are distinct reference codes. Which one should A-1B2 become? In my Excel
+            matcher the answer depends on which row came first, even at a fuzzy threshold of 100.
+          </p>
+          <div class="cta-row">
+            <a class="flow" href="#inspect"
+              >Explore the result<svg aria-hidden="true" class="icon down-icon" viewBox="0 0 24 24">
+                <path d="M12 3v18m-7-7 7 7 7-7" /></svg></a
+            ><a
+              class="flow"
+              href="https://github.com/Albert7519/ExcelFuzzyMatching/blob/42121d34a9c780b7d16df472cc1164bf79256076/excel_matcher/services/excel_service.py"
+              >Lookup implementation<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+                <path d="M5 19 19 5M6 5h13v13" /></svg></a
+            ><a class="flow" href="#sources"
+              >Data & references<svg aria-hidden="true" class="icon down-icon" viewBox="0 0 24 24">
+                <path d="M12 3v18m-7-7 7 7 7-7" /></svg
+            ></a>
+          </div>
+        </div>
+        <figure class="plate">
+          <svg
+            viewBox="0 0 360 236"
+            role="img"
+            aria-label="Two reference values and a new code share one lookup key."
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <rect x="5" y="17" width="108" height="47" rx="3" fill="#e8ecf4" />
+            <text x="59" y="47" fill="#17223b" font-size="17" text-anchor="middle" font-weight="450">
+              A1-B2
+            </text>
+            <polyline
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              fill="none"
+              stroke="#1645fa"
+              stroke-width="1.6"
+              points="113.00,40.00 144.00,40.00 194.00,112.00 227.00,112.00"
+            />
+            <rect x="5" y="89" width="108" height="47" rx="3" fill="#e8ecf4" />
+            <text x="59" y="119" fill="#17223b" font-size="17" text-anchor="middle" font-weight="450">
+              AB-12
+            </text>
+            <polyline
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              fill="none"
+              stroke="#1645fa"
+              stroke-width="1.6"
+              points="113.00,112.00 144.00,112.00 194.00,112.00 227.00,112.00"
+            />
+            <rect x="5" y="161" width="108" height="47" rx="3" fill="#e8ecf4" />
+            <text x="59" y="191" fill="#17223b" font-size="17" text-anchor="middle" font-weight="450">
+              A-1B2
+            </text>
+            <polyline
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              fill="none"
+              stroke="#1645fa"
+              stroke-width="1.6"
+              points="113.00,184.00 144.00,184.00 194.00,112.00 227.00,112.00"
+            />
+            <rect x="227" y="88" width="127" height="48" rx="3" fill="#e6ecff" />
+            <text x="290" y="118" fill="#1645fa" font-size="19" text-anchor="middle" font-weight="450">
+              AB_12
+            </text>
+          </svg>
+          <figcaption>Two reference values and a new code share one lookup key.</figcaption>
+        </figure>
+      </header>
+      <section class="chapter" id="part-1">
+        <h2><span>01 /</span>Five inputs, two row orders</h2>
+        <div class="prose">
+          <p>
+            I isolated the explicit reference import and the first two lookup branches from the Django
+            service. It trims and uppercases the input, checks for an initial alphanumeric key, then
+            tries an exact lookup. Exact reference spellings still resolve individually.
+          </p>
+          <p>
+            For the next lookup it concatenates all ASCII letters and all digits into separate groups.
+            Both references produce AB_12. The first registration owns that key. Swapping reference order
+            changed the result for two of the five inputs at thresholds 80 and 100.
+          </p>
+          <figure class="exhibit" data-case="excel-matching" id="inspect">
+            <div id="conditions"></div>
+            <div id="chart-body"></div>
+            <figcaption id="chart-caption" aria-live="polite">Figure settings</figcaption>
+            <noscript
+              >Enable JavaScript to change settings. The figures are also discussed in the
+              text.</noscript
+            >
+          </figure>
+        </div>
+      </section>
+      <section class="chapter" id="part-2">
+        <h2><span>02 /</span>Why the slider cannot help</h2>
+        <div class="prose">
+          <p>
+            The signature hit returns immediately. Candidate filtering by leading key and fuzzy scoring
+            come later. Raising the threshold has no effect on an earlier return. The trace targets the
+            explicit reference loader. The service also has a separate path for learning from a column.
+          </p>
+        </div>
+      </section>
+      <section class="chapter" id="part-3">
+        <h2><span>03 /</span>Keeping a record of ambiguity</h2>
+        <div class="prose">
+          <p>
+            I would keep a set of standards per signature, use a separate map for exact values and write
+            the original input, candidate set and decision path beside any replacement. The proposed
+            column above sends collisions for review. It is a design example using invented codes. Real
+            error rates require a labelled reference sheet.
+          </p>
+        </div>
+      </section>
+      <section class="chapter resources" id="sources">
+        <h2>Data & references</h2>
+        <div class="prose">
+          <a
+            class="flow"
+            href="https://github.com/Albert7519/ExcelFuzzyMatching/blob/42121d34a9c780b7d16df472cc1164bf79256076/excel_matcher/services/excel_service.py"
+            >Lookup implementation<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a class="flow" href="https://github.com/Albert7519/ExcelFuzzyMatching"
+            >ExcelFuzzyMatching repository<svg
+              aria-hidden="true"
+              class="icon out-icon"
+              viewBox="0 0 24 24"
+            >
+              <path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a>
+        </div>
+      </section>
+      <a class="nav-next" href="/projects/campus-network/"
+        ><span>Read next</span>Campus Network Utility<svg
+          aria-hidden="true"
+          class="icon right-icon"
+          viewBox="0 0 24 24"
+        >
+          <path d="M3 12h18m-7-7 7 7-7 7" /></svg
+      ></a>
+    </main>
+    <footer class="bottom frame">
+      <span>© 2026 Aibo Ge</span>
+      <div>
+        <a class="out" href="https://github.com/Albert7519"
+          >GitHub
+          <svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+            <path d="M5 19 19 5M6 5h13v13" /></svg></a
+        ><a href="#top" class="out"
+          >Back to top<svg aria-hidden="true" class="icon up-icon" viewBox="0 0 24 24">
+            <path d="M12 21V3m-7 7 7-7 7 7" /></svg
+        ></a>
+      </div>
+    </footer>
+  </body>
+</html>

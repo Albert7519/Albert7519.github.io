@@ -6,7 +6,7 @@
     <title>生鲜补货模拟器 · Aibo Ge</title>
     <meta
       name="description"
-      content="雨天会减少客流，旧货也可能在晚高峰前到期。先选订货量，再确认订单，最后用实际需求核对销售、报废和缺货。"
+      content="柜台有 12 份盖饭，其中 6 份傍晚六点到期，新货也在这时送到。午后卖断货和打烊时剩下一堆，可能发生在同一天。"
     />
     <meta name="theme-color" content="#fafaf8" />
     <link rel="canonical" href="https://albert7519.github.io/zh/projects/retail/" />
@@ -17,7 +17,7 @@
     <meta property="og:url" content="https://albert7519.github.io/zh/projects/retail/" />
     <meta
       property="og:description"
-      content="雨天会减少客流，旧货也可能在晚高峰前到期。先选订货量，再确认订单，最后用实际需求核对销售、报废和缺货。"
+      content="柜台有 12 份盖饭，其中 6 份傍晚六点到期，新货也在这时送到。午后卖断货和打烊时剩下一堆，可能发生在同一天。"
     />
     <meta property="og:image" content="https://albert7519.github.io/assets/covers/retail.webp" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -26,6 +26,8 @@
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/dm-sans.woff2" />
     <link rel="stylesheet" href="/style.css" />
     <link rel="stylesheet" href="/lab.css" />
+    <link rel="stylesheet" href="/notes.css" />
+    <script src="/evidence.js" defer></script>
     <script src="/zh/projects/retail/demo.js" defer></script>
   </head>
   <body id="top">
@@ -51,155 +53,393 @@
         >
       </nav>
     </header>
-    <main id="main" class="frame reading">
-      <a class="back" href="/zh/#work"
+    <main id="main" class="frame reading notes">
+      <a class="back" href="/zh/archive/#retail"
         ><svg aria-hidden="true" class="icon left-icon" viewBox="0 0 24 24">
           <path d="M21 12H3m7 7-7-7 7-7" /></svg
-        >返回作品</a
+        >全部项目</a
       >
       <header class="detail">
-        <p class="eyebrow">生鲜补货模拟器 &nbsp;/&nbsp; 决策支持</p>
-        <h1 class="page-title">傍晚六点该补多少货？</h1>
-        <p class="deck">
-          雨天会减少客流，旧货也可能在晚高峰前到期。先选订货量，再确认订单，最后用实际需求核对销售、报废和缺货。
-        </p>
-        <div class="cta-row">
-          <a class="flow" href="https://github.com/Albert7519/retail-decision-studio"
-            >查看源码<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+        <div class="lead">
+          <p class="eyebrow">生鲜补货模拟器 <span> / </span> 决策支持</p>
+          <h1 class="page-title">第十二份盖饭</h1>
+          <p class="deck">
+            柜台有 12 份盖饭，其中 6
+            份傍晚六点到期，新货也在这时送到。午后卖断货和打烊时剩下一堆，可能发生在同一天。
+          </p>
+          <div class="cta-row">
+            <a class="flow" href="#inspect"
+              >查看结果<svg aria-hidden="true" class="icon down-icon" viewBox="0 0 24 24">
+                <path d="M12 3v18m-7-7 7 7 7-7" /></svg></a
+            ><a class="flow" href="#demo"
+              >动手试试<svg aria-hidden="true" class="icon down-icon" viewBox="0 0 24 24">
+                <path d="M12 3v18m-7-7 7 7 7-7" /></svg></a
+            ><a class="flow" href="https://github.com/Albert7519/retail-decision-studio"
+              >项目仓库<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+                <path d="M5 19 19 5M6 5h13v13" /></svg></a
+            ><a class="flow" href="#sources"
+              >数据与资料<svg aria-hidden="true" class="icon down-icon" viewBox="0 0 24 24">
+                <path d="M12 3v18m-7-7 7 7 7-7" /></svg
+            ></a>
+          </div>
+        </div>
+        <figure class="plate">
+          <svg
+            viewBox="0 0 360 236"
+            role="img"
+            aria-label="横轴是订量，纵轴是预计少赚的金额。订 11 份时最大损失最低。"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <line x1="36" y1="193" x2="350" y2="193" stroke="#dce1eb" stroke-width="1" />
+            <text x="26" y="198" fill="#59647b" font-size="12" text-anchor="end" font-weight="450">
+              ¥0
+            </text>
+            <line x1="36" y1="158" x2="350" y2="158" stroke="#dce1eb" stroke-width="1" />
+            <text x="26" y="163" fill="#59647b" font-size="12" text-anchor="end" font-weight="450">
+              ¥20
+            </text>
+            <line x1="36" y1="123" x2="350" y2="123" stroke="#dce1eb" stroke-width="1" />
+            <text x="26" y="128" fill="#59647b" font-size="12" text-anchor="end" font-weight="450">
+              ¥40
+            </text>
+            <line x1="36" y1="88" x2="350" y2="88" stroke="#dce1eb" stroke-width="1" />
+            <text x="26" y="93" fill="#59647b" font-size="12" text-anchor="end" font-weight="450">
+              ¥60
+            </text>
+            <line x1="36" y1="53" x2="350" y2="53" stroke="#dce1eb" stroke-width="1" />
+            <text x="26" y="58" fill="#59647b" font-size="12" text-anchor="end" font-weight="450">
+              ¥80
+            </text>
+            <circle cx="41" cy="17" r="4" fill="#1645fa" />
+            <text x="52" y="21" fill="#17223b" font-size="12.4" text-anchor="start" font-weight="450">
+              雨天
+            </text>
+            <polyline
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              fill="none"
+              stroke="#1645fa"
+              stroke-width="2"
+              points="36.00,190.77 74.50,193.00 113.00,188.28 151.50,176.42 190.00,158.18 228.50,135.04 267.00,108.64 305.50,80.37 344.00,51.18"
+            />
+            <circle cx="36" cy="190.768" r="2.8" fill="#1645fa" />
+            <circle cx="74.5" cy="193" r="2.8" fill="#1645fa" />
+            <circle cx="113" cy="188.281" r="2.8" fill="#1645fa" />
+            <circle cx="151.5" cy="176.417" r="2.8" fill="#1645fa" />
+            <circle cx="190" cy="158.184" r="2.8" fill="#1645fa" />
+            <circle cx="228.5" cy="135.041" r="2.8" fill="#1645fa" />
+            <circle cx="267" cy="108.636" r="2.8" fill="#1645fa" />
+            <circle cx="305.5" cy="80.3668" r="2.8" fill="#1645fa" />
+            <circle cx="344" cy="51.1848" r="2.8" fill="#1645fa" />
+            <circle cx="144" cy="17" r="4" fill="#007760" />
+            <text x="155" y="21" fill="#17223b" font-size="12.4" text-anchor="start" font-weight="450">
+              正常
+            </text>
+            <polyline
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              fill="none"
+              stroke="#007760"
+              stroke-width="2"
+              points="36.00,134.34 74.50,152.46 113.00,168.96 151.50,182.43 190.00,191.03 228.50,193.00 267.00,187.25 305.50,173.84 344.00,153.93"
+            />
+            <circle cx="36" cy="134.336" r="2.8" fill="#007760" />
+            <circle cx="74.5" cy="152.457" r="2.8" fill="#007760" />
+            <circle cx="113" cy="168.962" r="2.8" fill="#007760" />
+            <circle cx="151.5" cy="182.427" r="2.8" fill="#007760" />
+            <circle cx="190" cy="191.029" r="2.8" fill="#007760" />
+            <circle cx="228.5" cy="193" r="2.8" fill="#007760" />
+            <circle cx="267" cy="187.255" r="2.8" fill="#007760" />
+            <circle cx="305.5" cy="173.84" r="2.8" fill="#007760" />
+            <circle cx="344" cy="153.93" r="2.8" fill="#007760" />
+            <circle cx="247" cy="17" r="4" fill="#c1470b" />
+            <text x="258" y="21" fill="#17223b" font-size="12.4" text-anchor="start" font-weight="450">
+              繁忙
+            </text>
+            <polyline
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              fill="none"
+              stroke="#c1470b"
+              stroke-width="2"
+              points="36.00,71.21 74.50,90.44 113.00,109.61 151.50,128.59 190.00,147.04 228.50,164.22 267.00,178.85 305.50,189.11 344.00,193.00"
+            />
+            <circle cx="36" cy="71.2075" r="2.8" fill="#c1470b" />
+            <circle cx="74.5" cy="90.439" r="2.8" fill="#c1470b" />
+            <circle cx="113" cy="109.612" r="2.8" fill="#c1470b" />
+            <circle cx="151.5" cy="128.593" r="2.8" fill="#c1470b" />
+            <circle cx="190" cy="147.037" r="2.8" fill="#c1470b" />
+            <circle cx="228.5" cy="164.215" r="2.8" fill="#c1470b" />
+            <circle cx="267" cy="178.845" r="2.8" fill="#c1470b" />
+            <circle cx="305.5" cy="189.108" r="2.8" fill="#c1470b" />
+            <circle cx="344" cy="193" r="2.8" fill="#c1470b" />
+            <line
+              x1="190"
+              y1="43"
+              x2="190"
+              y2="193"
+              stroke="#59647b"
+              stroke-width="1.2"
+              stroke-dasharray="4 3"
+            />
+            <text x="36" y="215" fill="#59647b" font-size="14" text-anchor="middle" font-weight="440">
+              7
+            </text>
+            <text x="74.5" y="215" fill="#59647b" font-size="14" text-anchor="middle" font-weight="440">
+              8
+            </text>
+            <text x="113" y="215" fill="#59647b" font-size="14" text-anchor="middle" font-weight="440">
+              9
+            </text>
+            <text x="151.5" y="215" fill="#59647b" font-size="14" text-anchor="middle" font-weight="440">
+              10
+            </text>
+            <text x="190" y="215" fill="#1645fa" font-size="14" text-anchor="middle" font-weight="650">
+              11
+            </text>
+            <text x="228.5" y="215" fill="#59647b" font-size="14" text-anchor="middle" font-weight="440">
+              12
+            </text>
+            <text x="267" y="215" fill="#59647b" font-size="14" text-anchor="middle" font-weight="440">
+              13
+            </text>
+            <text x="305.5" y="215" fill="#59647b" font-size="14" text-anchor="middle" font-weight="440">
+              14
+            </text>
+            <text x="344" y="215" fill="#59647b" font-size="14" text-anchor="middle" font-weight="440">
+              15
+            </text>
+          </svg>
+          <figcaption>横轴是订量，纵轴是预计少赚的金额。订 11 份时最大损失最低。</figcaption>
+        </figure>
+      </header>
+      <section class="chapter" id="part-1">
+        <h2><span>01 /</span>先结一次账</h2>
+        <div class="prose">
+          <p>
+            假设六点前有 18 人要买，六点后只来 5 人。订 12 份，最终卖了 17 份，报废 7 份，还有 6
+            人没买到。打烊时剩下的 7 份，没法补给下午那 6 位顾客。只看全天需求，很容易漏掉这个限制。
+          </p>
+          <p>
+            原团队项目里，我负责带队和主要开发，做过批次到期与结账核对。这里我用模拟成本单独重建了订货决策。先卖最早到期的货。在每种客流下，枚举两个独立二项分布对应的需求组合。期初库存成本已经发生。
+          </p>
+        </div>
+      </section>
+      <section class="chapter" id="part-2">
+        <h2><span>02 /</span>预报不准的代价</h2>
+        <div class="prose">
+          <p>
+            我先求出各客流情景下的最优订量，这时还不知道具体会来几位顾客。条形越短，提前锁定订单后相对情景最优值少赚得越少。绿色方案把三种情景中最大的预期损失压到最低。
+          </p>
+          <figure
+            class="exhibit"
+            data-case="retail"
+            data-source="/projects/retail/series.json"
+            id="inspect"
+          >
+            <div id="conditions"></div>
+            <div id="chart-body"></div>
+            <figcaption id="chart-caption" aria-live="polite">图表设置</figcaption>
+            <noscript>开启 JavaScript 可以调整条件。正文也列出了主要结果。</noscript>
+          </figure>
+          <p>
+            雨天最优订 8 份，正常 12 份，繁忙 15 份。锁定 12 份时最怕下雨，预计少赚 33.12 元。改为 11
+            份后最怕忙，预计少赚 26.26 元。在正常日，为了这个缓冲少赚 1.13 元。换成沙拉，压低最坏损失要订
+            6 份，三个情景等权平均则订 7 份。
+          </p>
+        </div>
+      </section>
+      <section class="chapter" id="part-3">
+        <h2><span>03 /</span>正常日为何是十二份</h2>
+        <div class="prose">
+          <p>
+            新盖饭售价 26 元，进货 15 元。卖掉多赚 11 元，没卖掉则连同处置费损失 17
+            元。设这额外一份卖掉的概率为 p，边际收益可以手算。
+          </p>
+          <p class="equation">11p − 17(1 − p) = 28p − 17　·　盈亏平衡概率 60.71%</p>
+          <p>
+            第 12 份售出的概率为 64.74%，第 13 份降到
+            48.99%。测试用这项手算结果和完整枚举中相邻订量的收益差逐一核对。所有数字依赖设定的客流分布，不能据此推算真实门店节省了多少钱。
+          </p>
+          <a
+            class="flow"
+            href="https://github.com/Albert7519/retail-decision-studio/blob/main/stress.test.js"
+            >边际收益核对代码<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
               <path d="M5 19 19 5M6 5h13v13" /></svg
           ></a>
         </div>
-      </header>
-      <article class="lab">
-        <noscript>请启用 JavaScript 运行交互实验。</noscript>
-        <section aria-labelledby="s1" class="experiment-box">
-          <div class="topline">
-            <h2 id="s1">下午订货台</h2>
-            <span class="stamp">16:00 – 22:00 · 模拟门店</span>
-          </div>
-          <div class="surface">
-            <div class="visual">
-              <p class="cap">
-                预期贡献（元） /<span class="green">● 最优订货量</span>  
-                <span class="yellow">◆ 你的订货量</span>
-              </p>
-              <svg
-                aria-label="不同订货量对应的预期贡献"
-                class="plot"
-                id="curve"
-                role="img"
-                viewbox="0 0 590 236"
-              ></svg>
-              <div>
-                <label class="label" for="order">订货量（份） <output id="qty"></output></label
-                ><input id="order" max="54" min="0" step="1" type="range" value="12" />
-              </div>
-              <div class="options">
-                <button id="best">采用最优数量</button
-                ><button class="cta" id="confirm">确认并复盘</button>
-              </div>
+      </section>
+      <section class="chapter" id="part-4">
+        <h2><span>04 /</span>试着自己打烊</h2>
+        <div class="prose">
+          <p>
+            先锁定订单，再填实际需求。试试前段 18 人、后段 5
+            人，或者改一下报废成本，看看建议订量什么时候变。下方柜台和上面的固定情景比较分别运行。
+          </p>
+        </div>
+      </section>
+      <div class="pilot" id="demo">
+        <article class="lab">
+          <noscript>请启用 JavaScript 运行交互实验。</noscript>
+          <section aria-labelledby="s1" class="experiment-box">
+            <div class="topline">
+              <h2 id="s1">下午订货台</h2>
+              <span class="stamp">16:00 – 22:00 · 模拟门店</span>
             </div>
-            <div class="dash">
-              <div class="wide">
-                <label for="product">商品 </label
-                ><select id="product">
-                  <option value="0">盖饭</option>
-                  <option value="1">蔬菜沙拉</option>
-                  <option value="2">双饭团</option>
-                </select>
-                <p class="hint" id="pricing"></p>
-              </div>
-              <div class="wide">
-                <p class="label">客流</p>
-                <div class="options" id="traffic">
-                  <button value="Rain">雨天</button><button value="Normal">正常</button
-                  ><button value="Busy">繁忙</button>
+            <div class="surface">
+              <div class="visual">
+                <p class="cap">
+                  预期贡献（元） /<span class="green">● 最优订货量</span>  
+                  <span class="yellow">◆ 你的订货量</span>
+                </p>
+                <svg
+                  aria-label="不同订货量对应的预期贡献"
+                  class="plot"
+                  id="curve"
+                  role="img"
+                  viewbox="0 0 590 236"
+                ></svg>
+                <div>
+                  <label class="label" for="order">订货量（份） <output id="qty"></output></label
+                  ><input id="order" max="54" min="0" step="1" type="range" value="12" />
+                </div>
+                <div class="options">
+                  <button id="best">采用最优数量</button
+                  ><button class="cta" id="confirm">确认并复盘</button>
                 </div>
               </div>
-              <div>
-                <label for="opening">现有库存 <output id="stock"></output></label
-                ><input id="opening" max="24" min="0" type="range" value="12" />
-              </div>
-              <div>
-                <label for="expiring">18 点到期 <output id="old"></output></label
-                ><input id="expiring" max="12" min="0" type="range" value="6" />
-              </div>
-              <div class="wide">
-                <label for="disposal">单份报废成本 <output id="fee"></output></label
-                ><input id="disposal" max="10" min="0" type="range" value="2" />
-              </div>
-            </div>
-          </div>
-          <div aria-live="polite" class="metrics">
-            <div><span>预期贡献</span><strong id="value"></strong></div>
-            <div><span>预计剩余</span><strong id="waste"></strong></div>
-            <div><span>预计缺货</span><strong id="missed"></strong></div>
-          </div>
-        </section>
-        <p class="explain" id="opportunity"></p>
-        <section aria-labelledby="close-title" class="experiment-box" hidden="" id="review">
-          <div class="topline">
-            <h2 id="close-title" tabindex="-1">闭店复盘</h2>
-            <button id="again">修改计划</button>
-          </div>
-          <div class="surface">
-            <div class="visual">
-              <p class="cap" id="receipt"></p>
-              <div class="balance" id="balance"></div>
-              <p class="note" id="reconcile"></p>
-            </div>
-            <div class="dash">
-              <div>
-                <label for="early">到货前需求 <output id="a"></output></label
-                ><input id="early" max="40" min="0" type="range" />
-              </div>
-              <div>
-                <label for="late">到货后需求 <output id="b"></output></label
-                ><input id="late" max="40" min="0" type="range" />
+              <div class="dash">
+                <div class="wide">
+                  <label for="product">商品 </label
+                  ><select id="product">
+                    <option value="0">盖饭</option>
+                    <option value="1">蔬菜沙拉</option>
+                    <option value="2">双饭团</option>
+                  </select>
+                  <p class="hint" id="pricing"></p>
+                </div>
+                <div class="wide">
+                  <p class="label">客流</p>
+                  <div class="options" id="traffic">
+                    <button value="Rain">雨天</button><button value="Normal">正常</button
+                    ><button value="Busy">繁忙</button>
+                  </div>
+                </div>
+                <div>
+                  <label for="opening">现有库存 <output id="stock"></output></label
+                  ><input id="opening" max="24" min="0" type="range" value="12" />
+                </div>
+                <div>
+                  <label for="expiring">18 点到期 <output id="old"></output></label
+                  ><input id="expiring" max="12" min="0" type="range" value="6" />
+                </div>
+                <div class="wide">
+                  <label for="disposal">单份报废成本 <output id="fee"></output></label
+                  ><input id="disposal" max="10" min="0" type="range" value="2" />
+                </div>
               </div>
             </div>
-          </div>
-          <div aria-live="polite" class="metrics">
-            <div><span>实际贡献</span><strong id="actual"></strong></div>
-            <div><span>报废总量</span><strong id="lost"></strong></div>
-            <div><span>未满足需求</span><strong id="miss"></strong></div>
-          </div>
-        </section>
-        <div class="notes">
-          <section>
-            <h2>曲线背后的决策</h2>
-            <p>
-              曲线上的每个点代表一个订货量，从 0 到 54
-              份。模型按概率对前后两个时段所有可能的需求组合加权。晚到的货可以补充晚高峰的库存，却无法挽回
-              18 点前错过的销售。
-            </p>
+            <div aria-live="polite" class="metrics">
+              <div><span>预期贡献</span><strong id="value"></strong></div>
+              <div><span>预计剩余</span><strong id="waste"></strong></div>
+              <div><span>预计缺货</span><strong id="missed"></strong></div>
+            </div>
           </section>
-          <section>
-            <h2>从下单到闭店</h2>
-            <p>
-              原团队项目把订货、批次保质期、闭店盘点和经营复盘串在一起。这里保留系统建议和店长决策之间的交接。确认订单后可以改变实际需求，看看另一个晚上的结果。
-            </p>
+          <p class="explain" id="opportunity"></p>
+          <section aria-labelledby="close-title" class="experiment-box" hidden="" id="review">
+            <div class="topline">
+              <h2 id="close-title" tabindex="-1">闭店复盘</h2>
+              <button id="again">修改计划</button>
+            </div>
+            <div class="surface">
+              <div class="visual">
+                <p class="cap" id="receipt"></p>
+                <div class="balance" id="balance"></div>
+                <p class="note" id="reconcile"></p>
+              </div>
+              <div class="dash">
+                <div>
+                  <label for="early">到货前需求 <output id="a"></output></label
+                  ><input id="early" max="40" min="0" type="range" />
+                </div>
+                <div>
+                  <label for="late">到货后需求 <output id="b"></output></label
+                  ><input id="late" max="40" min="0" type="range" />
+                </div>
+              </div>
+            </div>
+            <div aria-live="polite" class="metrics">
+              <div><span>实际贡献</span><strong id="actual"></strong></div>
+              <div><span>报废总量</span><strong id="lost"></strong></div>
+              <div><span>未满足需求</span><strong id="miss"></strong></div>
+            </div>
           </section>
+          <div class="notes">
+            <section>
+              <h2>曲线背后的决策</h2>
+              <p>
+                曲线上的每个点代表一个订货量，从 0 到 54
+                份。模型按概率对前后两个时段所有可能的需求组合加权。晚到的货可以补充晚高峰的库存，却无法挽回
+                18 点前错过的销售。
+              </p>
+            </section>
+            <section>
+              <h2>从下单到闭店</h2>
+              <p>
+                原团队项目把订货、批次保质期、闭店盘点和经营复盘串在一起。这里保留系统建议和店长决策之间的交接。确认订单后可以改变实际需求，看看另一个晚上的结果。
+              </p>
+            </section>
+          </div>
+          <details>
+            <summary>模型假设和计量单位</summary>
+            <p>
+              两段成交量分别服从独立二项分布，机会数随商品变化。雨天成交概率乘以 0.75，繁忙时乘以
+              1.25。旧货先售。18 点先处理到期批次，再接收新货。闭店时剩余商品全部报废。
+            </p>
+            <p>
+              贡献等于销售收入减去新增采购和报废费用，期初库存成本视为沉没成本。报废总量包含两次清理。价格、客流和成本均为示例，未评估真实门店效果。
+            </p>
+          </details>
+          <p class="credit">
+            Aibo Ge ·
+            我担任原团队项目负责人和主要开发者。演示采用独立的双时段模型和模拟参数，未使用门店数据或团队后台。
+            交互版由 AI 辅助开发。
+          </p>
+        </article>
+      </div>
+      <section class="chapter resources" id="sources">
+        <h2>数据与资料</h2>
+        <div class="prose">
+          <a class="flow" href="https://github.com/Albert7519/retail-decision-studio"
+            >源码与复现说明<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a
+            class="flow"
+            href="https://github.com/Albert7519/retail-decision-studio/blob/main/stress.test.js"
+            >边际收益核对代码<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a
+            class="flow"
+            href="https://github.com/Albert7519/retail-decision-studio/blob/main/engine.js"
+            >需求与库存计算<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a
+            class="flow"
+            href="https://github.com/Albert7519/retail-decision-studio/blob/main/stress.json"
+            >完整订货结果<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a class="flow" href="/projects/retail/series.json"
+            >图表数据 · JSON<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a>
         </div>
-        <details>
-          <summary>模型假设和计量单位</summary>
-          <p>
-            两段成交量分别服从独立二项分布，机会数随商品变化。雨天成交概率乘以 0.75，繁忙时乘以
-            1.25。旧货先售。18 点先处理到期批次，再接收新货。闭店时剩余商品全部报废。
-          </p>
-          <p>
-            贡献等于销售收入减去新增采购和报废费用，期初库存成本视为沉没成本。报废总量包含两次清理。价格、客流和成本均为示例，未评估真实门店效果。
-          </p>
-        </details>
-        <p class="credit">
-          Aibo Ge ·
-          我担任原团队项目负责人和主要开发者。演示采用独立的双时段模型和模拟参数，未使用门店数据或团队后台。
-          交互版由 AI 辅助开发。
-        </p>
-      </article>
-      <a class="nav-next" href="/zh/projects/model-selection/"
-        ><span>下一个项目</span>模型选择稳定性
-        <svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
+      </section>
+      <a class="nav-next" href="/zh/projects/sonovision/"
+        ><span>下一篇</span>SonoVision 图像对照<svg
+          aria-hidden="true"
+          class="icon right-icon"
+          viewBox="0 0 24 24"
+        >
           <path d="M3 12h18m-7-7 7 7-7 7" /></svg
       ></a>
     </main>

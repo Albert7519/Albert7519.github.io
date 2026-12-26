@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>同一交易规则在不同时段的表现 · Aibo Ge</title>
+    <title>比赛规则的时间验证 · Aibo Ge</title>
     <meta
       name="description"
-      content="我用同一条规则重新计算了 Memecoins 比赛的历史得分。连续两个互不重叠的两周窗口分别得到 −21.27 分和 +40.82 分，相差 62.09 分。"
+      content="同一条 Memecoins 比赛规则，2026 年 10 月 27 日至 11 月 9 日得 −21.27 分，11 月 10 日至 23 日得 +40.82 分。两个窗口没有重叠，计分方式保持不变。"
     />
     <meta name="theme-color" content="#fafaf8" />
     <link rel="canonical" href="https://albert7519.github.io/zh/projects/temporal-validation/" />
@@ -20,12 +20,12 @@
       hreflang="zh-CN"
       href="https://albert7519.github.io/zh/projects/temporal-validation/"
     />
-    <meta property="og:title" content="同一交易规则在不同时段的表现 · Aibo Ge" />
+    <meta property="og:title" content="比赛规则的时间验证 · Aibo Ge" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://albert7519.github.io/zh/projects/temporal-validation/" />
     <meta
       property="og:description"
-      content="我用同一条规则重新计算了 Memecoins 比赛的历史得分。连续两个互不重叠的两周窗口分别得到 −21.27 分和 +40.82 分，相差 62.09 分。"
+      content="同一条 Memecoins 比赛规则，2026 年 10 月 27 日至 11 月 9 日得 −21.27 分，11 月 10 日至 23 日得 +40.82 分。两个窗口没有重叠，计分方式保持不变。"
     />
     <meta property="og:image" content="https://albert7519.github.io/assets/share.png" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -33,6 +33,8 @@
     <link rel="icon" href="/assets/aibo.svg" type="image/svg+xml" />
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/dm-sans.woff2" />
     <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/notes.css" />
+    <script src="/evidence.js" defer></script>
   </head>
   <body id="top">
     <a href="#main" class="skip">跳到正文</a>
@@ -57,53 +59,127 @@
         >
       </nav>
     </header>
-    <main id="main" class="frame reading">
-      <a class="back" href="/zh/#work"
+    <main id="main" class="frame reading notes">
+      <a class="back" href="/zh/archive/#temporal-validation"
         ><svg aria-hidden="true" class="icon left-icon" viewBox="0 0 24 24">
           <path d="M21 12H3m7 7-7-7 7-7" /></svg
-        >返回作品</a
+        >全部项目</a
       >
       <header class="detail">
-        <p class="eyebrow">项目记录 &nbsp;/&nbsp; 时间序列验证</p>
-        <h1 class="page-title">同一交易规则在不同时段的表现</h1>
-        <p class="deck">
-          我用同一条规则重新计算了 Memecoins 比赛的历史得分。连续两个互不重叠的两周窗口分别得到 −21.27
-          分和 +40.82 分，相差 62.09 分。
-        </p>
-        <div class="cta-row">
-          <a class="flow" href="https://www.kaggle.com/competitions/memecoins-pump-or-dump/overview"
-            >比赛与评分规则<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+        <div class="lead">
+          <p class="eyebrow">比赛规则的时间验证 <span> / </span> 时间序列验证</p>
+          <h1 class="page-title">最后两周决定了多少？</h1>
+          <p class="deck">
+            同一条 Memecoins 比赛规则，2026 年 10 月 27 日至 11 月 9 日得 −21.27 分，11 月 10 日至 23
+            日得 +40.82 分。两个窗口没有重叠，计分方式保持不变。
+          </p>
+          <div class="cta-row">
+            <a class="flow" href="#inspect"
+              >查看结果<svg aria-hidden="true" class="icon down-icon" viewBox="0 0 24 24">
+                <path d="M12 3v18m-7-7 7 7 7-7" /></svg></a
+            ><a class="flow" href="/projects/temporal-validation/series.json"
+              >三条规则的汇总 · JSON<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+                <path d="M5 19 19 5M6 5h13v13" /></svg></a
+            ><a class="flow" href="#sources"
+              >数据与资料<svg aria-hidden="true" class="icon down-icon" viewBox="0 0 24 24">
+                <path d="M12 3v18m-7-7 7 7 7-7" /></svg
+            ></a>
+          </div>
+        </div>
+        <figure class="plate">
+          <svg
+            viewBox="0 0 360 236"
+            role="img"
+            aria-label="同一规则评分，连续两段各 14 天。"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <text x="6" y="24" fill="#59647b" font-size="13" text-anchor="start" font-weight="450">
+              比赛得分
+            </text>
+            <line x1="6" y1="126" x2="354" y2="126" stroke="#bdc6d7" stroke-width="1" />
+            <rect x="32" y="126" width="108" height="42.54" rx="2" fill="#c1470b" />
+            <text x="86" y="189.54" fill="#c1470b" font-size="17" text-anchor="middle" font-weight="540">
+              −21.27
+            </text>
+            <text x="86" y="218" fill="#59647b" font-size="13" text-anchor="middle" font-weight="450">
+              10/27 – 11/09
+            </text>
+            <rect x="212" y="44.36" width="108" height="81.64" rx="2" fill="#1645fa" />
+            <text x="266" y="34.36" fill="#1645fa" font-size="17" text-anchor="middle" font-weight="540">
+              +40.82
+            </text>
+            <text x="266" y="218" fill="#59647b" font-size="13" text-anchor="middle" font-weight="450">
+              11/10 – 11/23
+            </text>
+          </svg>
+          <figcaption>同一规则评分，连续两段各 14 天。</figcaption>
+        </figure>
+      </header>
+      <section class="chapter" id="part-1">
+        <h2><span>01 /</span>平滑的曲线反复使用了哪些天</h2>
+        <div class="prose">
+          <p>
+            原实验的 37 个滚动窗口里，得分从 −57.28 到 +40.82。窗口每天向前滑动一次，14 天里有 13
+            天还是原来的数据。分数的变化只来自新进来的一天和刚删去的一天。
+          </p>
+          <p class="equation">下一窗得分 − 当前窗得分 = 新增一天得分 − 移出一天得分</p>
+          <p>
+            因此相邻窗口很难充当独立的投票。我选了开头两段没有交集的时间，直观看变化能有多大。选择时我已经看过后一段的结果，这仍是回顾性比较。
+          </p>
+        </div>
+      </section>
+      <section class="chapter" id="part-2">
+        <h2><span>02 /</span>另查 111 个得分</h2>
+        <div class="prose">
+          <p>
+            另一个存档里有三种规则变体，这里记为 A、B、C。对 10 月 5 日至 11 月 23 日的 50
+            天，我先将每日分数四舍五入到小数点后两位，再求每个 14 天窗口的总和。111
+            个结果都和存档吻合。开头那条规则单独讨论。
+          </p>
+          <figure
+            class="exhibit"
+            data-case="temporal-validation"
+            data-source="/projects/temporal-validation/series.json"
+            id="inspect"
+          >
+            <div id="conditions"></div>
+            <div id="chart-body"></div>
+            <figcaption id="chart-caption" aria-live="polite">图表设置</figcaption>
+            <noscript>开启 JavaScript 可以调整条件。正文也列出了主要结果。</noscript>
+          </figure>
+          <p>
+            按总分，B 以 44.66 领先 A 的 41.56。分别去掉各自最高的一天，A 以 30.96 反超 B 的
+            28.52。两边去掉的日期可能不同，这一项衡量得分是否集中。若想比较同一事件的影响，就得在同一天同时删去两边的数据。
+          </p>
+          <p>
+            C 的总分和中位数都最高，最差两周却有 −36.06 分。A 有 29
+            个正分窗口，数量最多，总分却偏低。要说哪条规则稳定，得先说清比赛里最介意哪种损失。
+          </p>
+        </div>
+      </section>
+      <section class="chapter" id="part-3">
+        <h2><span>03 /</span>什么样的测试才足够</h2>
+        <div class="prose">
+          <p>
+            我会在新数据到来前锁定一条规则、评分定义与评估期限。即使前面成绩不好，也保留一段完全没看过的时间做最后检验。此页只给出比赛分数的汇总，未放出交易日志或可执行策略。
+          </p>
+        </div>
+      </section>
+      <section class="chapter resources" id="sources">
+        <h2>数据与资料</h2>
+        <div class="prose">
+          <a class="flow" href="/projects/temporal-validation/series.json"
+            >三条规则的汇总 · JSON<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
               <path d="M5 19 19 5M6 5h13v13" /></svg
           ></a>
         </div>
-      </header>
-      <figure class="story-figure">
-        <img
-          src="/assets/temporal.webp"
-          width="1440"
-          height="640"
-          alt="37 个滚动窗口使用同一个评分规则。"
-        />
-        <figcaption>37 个滚动窗口使用同一个评分规则。</figcaption>
-      </figure>
-      <article class="story">
-        <h2>移动评估窗口</h2>
-        <p>
-          我把 14 天的窗口每天向前移动一天。37 个窗口的得分在 −57.28 到 +40.82 之间。相邻点共享 13
-          天的样本，因此平滑的曲线可能会造成误导。
-        </p>
-        <p>
-          为了去除重叠，我单独比较了 10 月 27 日到 11 月 9 日、11 月 10 日到 23
-          日两个区间。规则和评分方式都保持不变。
-        </p>
-        <h2>回顾性检验的边界</h2>
-        <p>
-          做出部分选择时，后一个窗口已经可见。要做前瞻性评估，需要先固定选择，再给之后到来的新样本打分。
-        </p>
-      </article>
-      <a class="nav-next" href="/zh/projects/humanoid/"
-        ><span>下一个项目</span>MuJoCo 人形机器人起身训练
-        <svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
+      </section>
+      <a class="nav-next" href="/zh/projects/quadrotor/"
+        ><span>下一篇</span>四旋翼与地面站<svg
+          aria-hidden="true"
+          class="icon right-icon"
+          viewBox="0 0 24 24"
+        >
           <path d="M3 12h18m-7-7 7 7-7 7" /></svg
       ></a>
     </main>

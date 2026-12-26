@@ -6,7 +6,7 @@
     <title>指数基金持仓与市场结构 · Aibo Ge</title>
     <meta
       name="description"
-      content="样本构成的轻微变化让固定效应估计发生了符号反转。我逐只剔除样本中的股票，检查两只基金持仓数据中的敏感性。"
+      content="样本里一份截至 1 月 31 日的持仓，3 月 25 日才申报。这个时间差让我重新审视之前做过的一项比较，基金持仓比例和下一个月的股价波幅到底有什么关系？"
     />
     <meta name="theme-color" content="#fafaf8" />
     <link rel="canonical" href="https://albert7519.github.io/zh/projects/index-ownership/" />
@@ -21,7 +21,7 @@
     <meta property="og:url" content="https://albert7519.github.io/zh/projects/index-ownership/" />
     <meta
       property="og:description"
-      content="样本构成的轻微变化让固定效应估计发生了符号反转。我逐只剔除样本中的股票，检查两只基金持仓数据中的敏感性。"
+      content="样本里一份截至 1 月 31 日的持仓，3 月 25 日才申报。这个时间差让我重新审视之前做过的一项比较，基金持仓比例和下一个月的股价波幅到底有什么关系？"
     />
     <meta property="og:image" content="https://albert7519.github.io/assets/share.png" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -29,6 +29,8 @@
     <link rel="icon" href="/assets/aibo.svg" type="image/svg+xml" />
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/dm-sans.woff2" />
     <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/notes.css" />
+    <script src="/evidence.js" defer></script>
   </head>
   <body id="top">
     <a href="#main" class="skip">跳到正文</a>
@@ -53,53 +55,155 @@
         >
       </nav>
     </header>
-    <main id="main" class="frame reading">
-      <a class="back" href="/zh/#work"
+    <main id="main" class="frame reading notes">
+      <a class="back" href="/zh/archive/#index-ownership"
         ><svg aria-hidden="true" class="icon left-icon" viewBox="0 0 24 24">
           <path d="M21 12H3m7 7-7-7 7-7" /></svg
-        >返回作品</a
+        >全部项目</a
       >
       <header class="detail">
-        <p class="eyebrow">项目记录 &nbsp;/&nbsp; 实证金融</p>
-        <h1 class="page-title">指数基金持仓与市场结构</h1>
-        <p class="deck">
-          样本构成的轻微变化让固定效应估计发生了符号反转。我逐只剔除样本中的股票，检查两只基金持仓数据中的敏感性。
-        </p>
-        <div class="cta-row">
-          <a
+        <div class="lead">
+          <p class="eyebrow">指数基金持仓与市场结构 <span> / </span> 实证金融</p>
+          <h1 class="page-title">月末究竟能知道多少持仓信息？</h1>
+          <p class="deck">
+            样本里一份截至 1 月 31 日的持仓，3 月 25
+            日才申报。这个时间差让我重新审视之前做过的一项比较，基金持仓比例和下一个月的股价波幅到底有什么关系？
+          </p>
+          <div class="cta-row">
+            <a class="flow" href="#inspect"
+              >查看结果<svg aria-hidden="true" class="icon down-icon" viewBox="0 0 24 24">
+                <path d="M12 3v18m-7-7 7 7 7-7" /></svg></a
+            ><a class="flow" href="/projects/index-ownership/series.json"
+              >申报登记表 · JSON<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+                <path d="M5 19 19 5M6 5h13v13" /></svg></a
+            ><a class="flow" href="#sources"
+              >数据与资料<svg aria-hidden="true" class="icon down-icon" viewBox="0 0 24 24">
+                <path d="M12 3v18m-7-7 7 7 7-7" /></svg
+            ></a>
+          </div>
+        </div>
+        <figure class="plate">
+          <svg
+            viewBox="0 0 360 236"
+            role="img"
+            aria-label="早期试算，持仓构成比例每提高 10 个百分点。"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <text x="3" y="22" fill="#59647b" font-size="13" text-anchor="start" font-weight="450">
+              价格波幅变化估计值（百分点）
+            </text>
+            <line
+              x1="279"
+              y1="40"
+              x2="279"
+              y2="218"
+              stroke="#bdc6d7"
+              stroke-width="1"
+              stroke-dasharray="4 3"
+            />
+            <text x="3" y="61" fill="#17223b" font-size="13" text-anchor="start" font-weight="450">
+              五只股票
+            </text>
+            <line x1="3" y1="76" x2="353" y2="76" stroke="#dce1eb" stroke-width="1" />
+            <line x1="279" y1="76" x2="254.16" y2="76" stroke="#1645fa" stroke-width="3.2" />
+            <circle cx="254.16" cy="76" r="5" fill="#1645fa" />
+            <text x="244.16" y="81" fill="#1645fa" font-size="14" text-anchor="end" font-weight="450">
+              −0.46
+            </text>
+            <text x="3" y="122" fill="#17223b" font-size="13" text-anchor="start" font-weight="450">
+              剔除英伟达
+            </text>
+            <line x1="3" y1="137" x2="353" y2="137" stroke="#dce1eb" stroke-width="1" />
+            <line x1="279" y1="137" x2="295.74" y2="137" stroke="#c1470b" stroke-width="3.2" />
+            <circle cx="295.74" cy="137" r="5" fill="#c1470b" />
+            <text x="305.74" y="142" fill="#c1470b" font-size="14" text-anchor="start" font-weight="450">
+              +0.31
+            </text>
+            <text x="3" y="183" fill="#17223b" font-size="13" text-anchor="start" font-weight="450">
+              剔除亚马逊
+            </text>
+            <line x1="3" y1="198" x2="353" y2="198" stroke="#dce1eb" stroke-width="1" />
+            <line x1="279" y1="198" x2="101.88" y2="198" stroke="#1645fa" stroke-width="3.2" />
+            <circle cx="101.88" cy="198" r="5" fill="#1645fa" />
+            <text x="91.88" y="203" fill="#1645fa" font-size="14" text-anchor="end" font-weight="450">
+              −3.28
+            </text>
+          </svg>
+          <figcaption>早期试算，持仓构成比例每提高 10 个百分点。</figcaption>
+        </figure>
+      </header>
+      <section class="chapter" id="part-1">
+        <h2><span>01 /</span>拿掉一只股票之后</h2>
+        <div class="prose">
+          <p>
+            先导研究从最早的报告挑出五只股票，跟踪五期。对每只股票，我用指数基金持股量除以两只基金的合计持股量。这个分母刻画两只基金之间的持仓构成。要衡量它们持有整家公司的比例，还得知道发行在外股数。
+          </p>
+          <p>
+            结果变量为下一完整自然月每日最高价与最低价之比的对数均值，以百分点表示。控制股票和时期固定效应后，持仓指标每增加
+            10 个百分点，记录中的估计值为 −0.46 个百分点。去掉英伟达变成 +0.31，去掉亚马逊则变成 −3.28。
+          </p>
+          <p>
+            我保留了当时的敏感性结果，但没找回完全相同的底层面板。上面的三个数字来自早期分析。只要去掉一只股票就变号，很难据此判断影响方向。
+          </p>
+        </div>
+      </section>
+      <section class="chapter" id="part-2">
+        <h2><span>02 /</span>换一份数据核对日期</h2>
+        <div class="prose">
+          <p>
+            随后我换用一份独立登记表，核对了 9 个基金系列的 144 份公开 NPORT-P 申报，报告期在 2022 至
+            2025 年之间。每个申报编号只计一次，申报日减去报告日，按自然日计算。
+          </p>
+          <figure
+            class="exhibit"
+            data-case="index-ownership"
+            data-source="/projects/index-ownership/series.json"
+            id="inspect"
+          >
+            <div id="conditions"></div>
+            <div id="chart-body"></div>
+            <figcaption id="chart-caption" aria-live="polite">图表设置</figcaption>
+            <noscript>开启 JavaScript 可以调整条件。正文也列出了主要结果。</noscript>
+          </figure>
+          <p>
+            每个报告年有 36 条记录，年度中位数依次为 57、57、58 和 57 天。对月末报告而言，最短的 53
+            天也越过了下个月月底。以申报号 0001752724-22-073293 为例，3 月提交材料时，2022 年 2
+            月已经全部过去。
+          </p>
+          <p>
+            日期能说明这批材料何时申报。持仓还可能通过其他渠道披露，单靠申报日也无法精确定位公众拿到数据的时刻。这
+            9 个系列不能还原前面的两基金回归。
+          </p>
+        </div>
+      </section>
+      <section class="chapter" id="part-3">
+        <h2><span>03 /</span>重建面板要保留哪些日期</h2>
+        <div class="prose">
+          <p>
+            描述历史相关性时，我会保留持仓对应的报告日，并注明是回顾性分析。要做能在当时执行的预测，就得为每版数据保留可核实的首次公开时间，之后才开始评分，修订版另存。下载文件依次列出申报编号、系列、报告日、申报日、间隔天数。
+          </p>
+        </div>
+      </section>
+      <section class="chapter resources" id="sources">
+        <h2>数据与资料</h2>
+        <div class="prose">
+          <a class="flow" href="/projects/index-ownership/series.json"
+            >申报登记表 · JSON<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a
             class="flow"
-            href="https://www.sec.gov/Archives/edgar/data/789019/000119312526191507/msft-20260331.htm"
-            >研究使用的 SEC 文件<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
+            href="https://www.sec.gov/data-research/sec-markets-data/form-n-port-data-sets"
+            >美国证监会 N-PORT 数据集<svg aria-hidden="true" class="icon out-icon" viewBox="0 0 24 24">
               <path d="M5 19 19 5M6 5h13v13" /></svg
           ></a>
         </div>
-      </header>
-      <figure class="story-figure">
-        <img
-          src="/assets/ownership.webp"
-          width="1440"
-          height="640"
-          alt="剔除英伟达后，估计值由负转正。"
-        />
-        <figcaption>剔除英伟达后，估计值由负转正。</figcaption>
-      </figure>
-      <article class="story">
-        <h2>如何定义指标</h2>
-        <p>
-          我对齐两只基金的披露时间，从最早一期选定五只股票，在五个时期内计算指数基金持有量占两只基金合计持有量的比例。结果变量为下一完整自然月每日最高价与最低价之比的对数均值，以百分点表示。
-        </p>
-        <p>
-          控制股票和时期固定效应后，持仓比例每增加 10 个百分点，估计的价格区间变化为 −0.46
-          个百分点。剔除英伟达变为 +0.31，剔除亚马逊则为 −3.28。
-        </p>
-        <h2>符号变化意味着什么</h2>
-        <p>
-          五只股票和五个时期提供的独立变化有限。这项探索揭示了估计对样本构成的敏感程度。更广泛的研究需要扩大覆盖范围，并以发行在外总股数衡量持股比例。
-        </p>
-      </article>
+      </section>
       <a class="nav-next" href="/zh/projects/temporal-validation/"
-        ><span>下一个项目</span>同一交易规则在不同时段的表现
-        <svg aria-hidden="true" class="icon right-icon" viewBox="0 0 24 24">
+        ><span>下一篇</span>比赛规则的时间验证<svg
+          aria-hidden="true"
+          class="icon right-icon"
+          viewBox="0 0 24 24"
+        >
           <path d="M3 12h18m-7-7 7 7-7 7" /></svg
       ></a>
     </main>
